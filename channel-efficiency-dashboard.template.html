@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Channel efficiency</title>
 <style>
-:root { --bg: #F4F6FA; --surface: #FFFFFF; --surface-2: #FAFBFD; --ink: #12161F; --ink-soft: #3A4353; --muted: #626C7E; --faint: #6F7A8C; --border: #E3E7EE; --border-strong: #CFD5E0; --accent: #3B5BDB; --accent-soft: #EAEEFC; --good: #12A150; --good-soft: #E4F6EC; --warn: #C77700; --warn-soft: #FBF0DC; --bad: #D83A34; --bad-soft: #FBE7E6; --shadow: 0 1px 2px rgba(18,22,31,.04), 0 6px 22px rgba(18,22,31,.07); --radius: 16px; --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+:root { --bg: #F4F6FA; --surface: #FFFFFF; --surface-2: #FAFBFD; --ink: #12161F; --ink-soft: #3A4353; --muted: #626C7E; --faint: #6F7A8C;
+  --border: #E3E7EE; --border-strong: #CFD5E0; --accent: #3B5BDB; --accent-soft: #EAEEFC; --good: #12A150; --good-soft: #E4F6EC; --warn: #C77700;
+  --warn-soft: #FBF0DC; --bad: #D83A34; --bad-soft: #FBE7E6; --shadow: 0 1px 2px rgba(18,22,31,.04), 0 6px 22px rgba(18,22,31,.07); --radius: 16px;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0E1117; --surface: #161A22; --surface-2: #1B202A; --ink: #E9ECF3; --ink-soft: #C3CAD8; --muted: #98A2B4; --faint: #8590A3; --border: #262C38; --border-strong: #333B49; --accent: #7C97FF; --accent-soft: #1E2740; --good: #3ECB82; --good-soft: #14301F; --warn: #F0B54A; --warn-soft: #33280F; --bad: #FF7168; --bad-soft: #35191A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35); }
+  :root { --bg: #0E1117; --surface: #161A22; --surface-2: #1B202A; --ink: #E9ECF3; --ink-soft: #C3CAD8; --muted: #98A2B4; --faint: #8590A3;
+    --border: #262C38; --border-strong: #333B49; --accent: #7C97FF; --accent-soft: #1E2740; --good: #3ECB82; --good-soft: #14301F; --warn: #F0B54A;
+    --warn-soft: #33280F; --bad: #FF7168; --bad-soft: #35191A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35); }
 }
-:root[data-theme="dark"] { --bg: #0E1117; --surface: #161A22; --surface-2: #1B202A; --ink: #E9ECF3; --ink-soft: #C3CAD8; --muted: #98A2B4; --faint: #8590A3; --border: #262C38; --border-strong: #333B49; --accent: #7C97FF; --accent-soft: #1E2740; --good: #3ECB82; --good-soft: #14301F; --warn: #F0B54A; --warn-soft: #33280F; --bad: #FF7168; --bad-soft: #35191A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35); }
-:root[data-theme="light"] { --bg: #F4F6FA; --surface: #FFFFFF; --surface-2: #FAFBFD; --ink: #12161F; --ink-soft: #3A4353; --muted: #626C7E; --faint: #6F7A8C; --border: #E3E7EE; --border-strong: #CFD5E0; --accent: #3B5BDB; --accent-soft: #EAEEFC; --good: #12A150; --good-soft: #E4F6EC; --warn: #C77700; --warn-soft: #FBF0DC; --bad: #D83A34; --bad-soft: #FBE7E6; --shadow: 0 1px 2px rgba(18,22,31,.04), 0 4px 16px rgba(18,22,31,.06); }
+:root[data-theme="dark"] { --bg: #0E1117; --surface: #161A22; --surface-2: #1B202A; --ink: #E9ECF3; --ink-soft: #C3CAD8; --muted: #98A2B4;
+  --faint: #8590A3; --border: #262C38; --border-strong: #333B49; --accent: #7C97FF; --accent-soft: #1E2740; --good: #3ECB82; --good-soft: #14301F;
+  --warn: #F0B54A; --warn-soft: #33280F; --bad: #FF7168; --bad-soft: #35191A; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35); }
+:root[data-theme="light"] { --bg: #F4F6FA; --surface: #FFFFFF; --surface-2: #FAFBFD; --ink: #12161F; --ink-soft: #3A4353; --muted: #626C7E;
+  --faint: #6F7A8C; --border: #E3E7EE; --border-strong: #CFD5E0; --accent: #3B5BDB; --accent-soft: #EAEEFC; --good: #12A150; --good-soft: #E4F6EC;
+  --warn: #C77700; --warn-soft: #FBF0DC; --bad: #D83A34; --bad-soft: #FBE7E6; --shadow: 0 1px 2px rgba(18,22,31,.04), 0 4px 16px rgba(18,22,31,.06); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 20px 80px; }
@@ -18,7 +28,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; text-wrap
 header.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
 header.top h1 { font-size: 22px; }
 header.top .sub { color: var(--muted); font-size: 13px; margin-top: 4px; max-width: 640px; }
-.brand-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11px; font-weight: 650; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+.brand-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11px; font-weight: 650; color: var(--accent);
+  background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
 .brand-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .sample-flag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--warn); background: var(--warn-soft); padding: 4px 10px; border-radius: 999px; }
 .topnav { position:sticky;top:0;z-index:20;background:#3B5BDB;border-bottom:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(18,22,31,.12);overflow-x:auto;scrollbar-width:thin }
@@ -27,21 +38,30 @@ header.top .sub { color: var(--muted); font-size: 13px; margin-top: 4px; max-wid
 }
 :root[data-theme="dark"] .topnav { background:#26346E;border-bottom-color:rgba(255,255,255,.08) }
 .tn-in { display:flex;align-items:stretch;justify-content:center;gap:0;min-width:max-content;padding:0 12px }
-.topnav .sn-item { all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;padding:14px 9px 12px;font-size:13.5px;font-weight:650;color:rgba(255,255,255,.78);border-bottom:3px solid transparent;transition:color .12s }
+.topnav .sn-item { all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;padding:14px 9px 12px;font-size:13.5px;font-weight:650;
+  color:rgba(255,255,255,.78);border-bottom:3px solid transparent;transition:color .12s }
 .topnav .sn-item:hover { color:#fff }
 .topnav .sn-item:focus-visible { outline:2px solid #fff;outline-offset:-4px;border-radius:6px }
 .topnav .sn-item.on { color:#fff;border-bottom-color:#fff }
-.controls { position: relative; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.controls { position: relative; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .ctl-group { display: flex; align-items: center; gap: 8px; }
-.gi { display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;font-size:11px;line-height:1;font-weight:500;font-style:normal;letter-spacing:0;text-transform:none;color:var(--faint);cursor:help;border-radius:50%;vertical-align:1px }
+.gi { display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;font-size:11px;line-height:1;font-weight:500;font-style:normal;
+  letter-spacing:0;text-transform:none;color:var(--faint);cursor:help;border-radius:50%;vertical-align:1px }
 .gi:hover, .gi:focus-visible { color:var(--accent);outline:none;background:var(--accent-soft) }
-#giTip { position:fixed;z-index:9999;display:none;max-width:320px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font-size:12.5px;line-height:1.45;font-weight:400;letter-spacing:0;text-transform:none;white-space:pre-line;box-shadow:0 8px 28px rgba(0,0,0,.22);pointer-events:none }
+#giTip { position:fixed;z-index:9999;display:none;max-width:320px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);
+  font-size:12.5px;line-height:1.45;font-weight:400;letter-spacing:0;text-transform:none;white-space:pre-line;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);pointer-events:none }
 .ctl-label { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 650; }
 .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px; }
-.seg button { border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; transition: background .12s, color .12s; }
+.seg button { border: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px;
+  cursor: pointer; font-family: inherit; transition: background .12s, color .12s; }
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-select.qtr { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 30px 7px 11px; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; }
+select.qtr { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 30px 7px 11px; cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat; background-position: right 10px center; }
 .spacer { flex: 1 1 auto; }
 .flt-row { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
 .controls .seg button { padding: 6px 10px; }
@@ -67,12 +87,16 @@ select.qtr { font-family: inherit; font-size: 13px; font-weight: 600; color: var
   .controls .flt-row { flex-wrap: wrap; }
 }
 .period-wrap { position: relative; display: inline-block; }
-.period-btn { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-width: 120px; justify-content: space-between; }
+.period-btn { font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  min-width: 120px; justify-content: space-between; }
 .period-btn:hover { border-color: var(--border-strong); }
 .period-btn .pcaret { color: var(--muted); font-size: 11px; }
-.period-pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 10px; width: 232px; }
+.period-pop { position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: var(--shadow); padding: 10px; width: 232px; }
 .pp-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.pp-presets button { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; cursor: pointer; text-align: left; }
+.pp-presets button { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; cursor: pointer; text-align: left; }
 .pp-presets button:hover { border-color: var(--accent); color: var(--accent); }
 .pp-presets button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .pp-div { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 650; margin: 10px 2px 6px; }
@@ -80,7 +104,9 @@ select.qtr { font-family: inherit; font-size: 13px; font-weight: 600; color: var
 .pp-q { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); padding: 5px 6px; border-radius: 6px; cursor: pointer; }
 .pp-q:hover { background: var(--surface-2); }
 .pp-q input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
-.btn { font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; transition: border-color .12s, background .12s; display: inline-flex; align-items: center; gap: 6px; }
+.btn { font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; background: var(--surface-2); color: var(--ink-soft);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; transition: border-color .12s, background .12s; display: inline-flex;
+  align-items: center; gap: 6px; }
 .btn:hover { border-color: var(--border-strong); background: var(--surface); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.primary:hover { filter: brightness(1.05); }
@@ -121,7 +147,8 @@ select.qtr { font-family: inherit; font-size: 13px; font-weight: 600; color: var
 .tbl-scroll { overflow: auto; max-height: 76vh; }
 table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.grid th, table.grid td { padding: 9px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
-table.grid th { position: sticky; top: 0; background: var(--surface-2); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 650; cursor: pointer; user-select: none; }
+table.grid th { position: sticky; top: 0; background: var(--surface-2); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); font-weight: 650; cursor: pointer; user-select: none; }
 table.grid th:first-child, table.grid td:first-child { text-align: left; }
 table.grid th.sort-active { color: var(--accent); }
 table.grid th .arr { opacity: .5; font-size: 9px; }
@@ -136,7 +163,8 @@ table.grid tr.fmt-sub td.metric { color: var(--ink-soft); }
 .fmt-tag { padding-left: 22px; color: var(--faint); font-weight: 500; }
 table.grid tr.fmt-sub { display: none; }
 table.grid tr.fmt-sub.show { display: table-row; }
-.rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--muted); margin-right: 9px; font-family: var(--mono); }
+.rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; font-size: 11px;
+  font-weight: 700; background: var(--surface-2); color: var(--muted); margin-right: 9px; font-family: var(--mono); }
 .rank-badge.top { background: var(--good-soft); color: var(--good); }
 td.metric { font-variant-numeric: tabular-nums; }
 .effbar-cell { min-width: 118px; }
@@ -163,7 +191,8 @@ table.matrix tfoot tr.fbest .chip { font-size: 10.5px; }
 .field .affix { position: absolute; color: var(--muted); font-size: 13px; font-family: var(--mono); }
 .field .affix.pre { left: 11px; }
 .field .affix.suf { right: 11px; }
-.field input { width: 100%; font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
+.field input { width: 100%; font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
 .field input.haspre { padding-left: 24px; }
 .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .out-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; }
@@ -203,10 +232,12 @@ table.matrix tfoot tr.fbest .chip { font-size: 10.5px; }
 .modal .m-head h3 { font-size: 15px; }
 .modal .m-body { padding: 16px 18px; font-size: 13px; color: var(--ink-soft); }
 .modal .m-body p { margin: 0 0 10px; }
-.modal textarea { width: 100%; min-height: 150px; font-family: var(--mono); font-size: 12px; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--surface-2); color: var(--ink); resize: vertical; }
+.modal textarea { width: 100%; min-height: 150px; font-family: var(--mono); font-size: 12px; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; background: var(--surface-2); color: var(--ink); resize: vertical; }
 .modal .m-foot { padding: 12px 18px 16px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .x-btn { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; padding: 4px; }
-.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 200; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg);
+  padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 200; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .audit-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .af-group { display: flex; align-items: center; gap: 8px; }
@@ -234,8 +265,10 @@ table.grid:not(.mx-open) tr.mx-clip, .s-body:not(.mx-open) > .mx-clip { display:
 @media (prefers-color-scheme: dark) {
   :root { --vz-s1:#3987e5; --vz-s2:#d95926; --vz-s3:#199e70; --vz-de:#4d4c48; --vz-de2:#77766f; --vz-fc:#184f95; --vz-grid:#262b35; --vz-base:#3a404c; --vz-good:#0ca30c; --vz-bad:#e05252; }
 }
-:root[data-theme="dark"] { --vz-s1:#3987e5; --vz-s2:#d95926; --vz-s3:#199e70; --vz-de:#4d4c48; --vz-de2:#77766f; --vz-fc:#184f95; --vz-grid:#262b35; --vz-base:#3a404c; --vz-good:#0ca30c; --vz-bad:#e05252; }
-:root[data-theme="light"] { --vz-s1:#2a78d6; --vz-s2:#eb6834; --vz-s3:#1baf7a; --vz-de:#c9c8c1; --vz-de2:#9d9c95; --vz-fc:#9ec5f4; --vz-grid:#ecebe6; --vz-base:#c3c2b7; --vz-good:#006300; --vz-bad:#d03b3b; }
+:root[data-theme="dark"] { --vz-s1:#3987e5; --vz-s2:#d95926; --vz-s3:#199e70; --vz-de:#4d4c48; --vz-de2:#77766f; --vz-fc:#184f95; --vz-grid:#262b35;
+  --vz-base:#3a404c; --vz-good:#0ca30c; --vz-bad:#e05252; }
+:root[data-theme="light"] { --vz-s1:#2a78d6; --vz-s2:#eb6834; --vz-s3:#1baf7a; --vz-de:#c9c8c1; --vz-de2:#9d9c95; --vz-fc:#9ec5f4; --vz-grid:#ecebe6;
+  --vz-base:#c3c2b7; --vz-good:#006300; --vz-bad:#d03b3b; }
 .vz-svg { width:100%;height:auto;display:block;overflow:visible;font-family:var(--sans) }
 .vz-svg .vz-grid { stroke:var(--vz-grid);stroke-width:1;shape-rendering:crispEdges }
 .vz-svg .vz-base { stroke:var(--vz-base);stroke-width:1;shape-rendering:crispEdges }
@@ -247,7 +280,9 @@ table.grid:not(.mx-open) tr.mx-clip, .s-body:not(.mx-open) > .mx-clip { display:
 .vz-svg .vz-lab.sm { font-size:11px;font-weight:500;fill:var(--ink-soft) }
 .vz-svg .vz-band { fill:var(--ink);fill-opacity:0;pointer-events:all;outline:none }
 .vz-svg .vz-band.vz-hot { fill-opacity:.05 }
-.vz-tip { position:fixed;z-index:9999;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(15,20,30,.16);padding:10px 12px;font-size:12px;min-width:170px;max-width:330px;opacity:0;transition:opacity .08s;color:var(--ink);left:-999px;top:-999px }
+.vz-tip { position:fixed;z-index:9999;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  box-shadow:0 10px 30px rgba(15,20,30,.16);padding:10px 12px;font-size:12px;min-width:170px;max-width:330px;opacity:0;transition:opacity .08s;
+  color:var(--ink);left:-999px;top:-999px }
 .vz-tip.on { opacity:1 }
 .vz-tip .t-h { font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:600 }
 .vz-tip .t-r { display:flex;align-items:center;gap:8px;margin:4px 0 }
@@ -330,8 +365,11 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
 .faint { color:var(--faint) }
 .empty { color:var(--muted);padding:14px;text-align:left }
 .pp-presets.one { grid-template-columns:1fr }
-.pill-line { font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap;color:color-mix(in srgb, var(--c) 78%, var(--ink));background:color-mix(in srgb, var(--c) 16%, transparent) }
-.segsel { font:inherit;font-size:11.5px;font-weight:650;padding:2px 5px;border-radius:6px;cursor:pointer;color:color-mix(in srgb, var(--c) 78%, var(--ink));background:color-mix(in srgb, var(--c) 14%, var(--surface));border:1px solid color-mix(in srgb, var(--c) 35%, transparent) }
+.pill-line { font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap;color:color-mix(in srgb, var(--c) 78%, var(--ink));
+  background:color-mix(in srgb, var(--c) 16%, transparent) }
+.segsel { font:inherit;font-size:11.5px;font-weight:650;padding:2px 5px;border-radius:6px;cursor:pointer;
+  color:color-mix(in srgb, var(--c) 78%, var(--ink));background:color-mix(in srgb, var(--c) 14%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--c) 35%, transparent) }
 .segsel.moved { box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent) }
 .segsel option { color:var(--ink);background:var(--surface) }
 .fmt-toggle { border:0;background:none;font:inherit;width:22px;height:22px;padding:0;cursor:pointer;color:var(--muted);transition:transform .12s }
@@ -471,7 +509,9 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     </div>
     <div class="section">
       <div class="s-head">
-        <div><h2>Channel efficiency ranking</h2><div class="s-desc">Sorted by cost per value dollar: spend ÷ (realized + expected revenue), lower is better.</div></div>
+        <div><h2>Channel efficiency ranking</h2><div class="s-desc">
+          Sorted by cost per value dollar: spend ÷ (realized + expected revenue), lower is better.
+          <b>Action</b> compares it with the blended figure, so it ranks channels against each other. A channel over its CAC ceiling is Cut unless it is too thin to judge.</div></div>
         <div class="legend">
           <span class="lg"><span class="chip scale">Scale</span> add budget</span>
           <span class="lg"><span class="chip hold">Hold</span> keep, watch</span>
@@ -482,14 +522,19 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
       <div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="rankHead"></thead><tbody id="rankBody"></tbody><tfoot id="rankFoot"></tfoot></table></div></div>
     </div>
     <div class="section" style="margin-bottom:18px">
-      <div class="s-head"><div><h2>CAC fit by channel</h2><div class="s-desc">Each channel's CAC against the maximum the unit economics allow.</div></div></div>
+      <div class="s-head"><div><h2>CAC fit by channel</h2><div class="s-desc">
+        Each channel's CAC against the maximum the unit economics allow.
+        <b>CAC verdict</b> is a pass or fail on its own economics, not a ranking: a channel can be Efficient here and still be Cut above, when the others return far more per dollar.</div></div></div>
       <div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="mf-fit-head"></thead><tbody id="mf-fit"></tbody></table></div></div>
     </div>
     <div class="section" id="oppAuditSection" hidden>
       <div class="s-head audit-head">
         <div><h2>Opportunities: attribution audit</h2><div class="s-desc" id="oppAuditSummary"></div></div>
         <div class="af-group"><span class="af-label">Stage</span><div class="seg af-seg">
-          <button data-aud="opp" data-v="" aria-pressed="true">All</button><button data-aud="opp" data-v="won" aria-pressed="false">Won</button><button data-aud="opp" data-v="open" aria-pressed="false">Open</button><button data-aud="opp" data-v="lost" aria-pressed="false">Lost</button>
+          <button data-aud="opp" data-v="" aria-pressed="true">All</button>
+          <button data-aud="opp" data-v="won" aria-pressed="false">Won</button>
+          <button data-aud="opp" data-v="open" aria-pressed="false">Open</button>
+          <button data-aud="opp" data-v="lost" aria-pressed="false">Lost</button>
         </div></div>
       </div>
       <div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="oppAuditHead"></thead><tbody id="oppAuditBody"></tbody></table></div><div id="oppToggleWrap" class="tog-wrap"></div></div>
@@ -498,7 +543,9 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
       <div class="s-head audit-head">
         <div><h2>Self-serve customers</h2><div class="s-desc" id="selfAuditSummary"></div></div>
         <div class="af-group"><span class="af-label">Status</span><div class="seg af-seg">
-          <button data-aud="self" data-v="" aria-pressed="true">All</button><button data-aud="self" data-v="active" aria-pressed="false">Active</button><button data-aud="self" data-v="churned" aria-pressed="false">Churned</button>
+          <button data-aud="self" data-v="" aria-pressed="true">All</button>
+          <button data-aud="self" data-v="active" aria-pressed="false">Active</button>
+          <button data-aud="self" data-v="churned" aria-pressed="false">Churned</button>
         </div></div>
       </div>
       <div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="selfAuditHead"></thead><tbody id="selfAuditBody"></tbody></table></div><div id="selfToggleWrap" class="tog-wrap"></div></div>
@@ -507,7 +554,9 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
       <div class="s-head audit-head">
         <div><h2>Customers and revenue, all segments</h2><div class="s-desc" id="revAuditSummary"></div></div>
         <div class="af-group"><span class="af-label">Status</span><div class="seg af-seg">
-          <button data-aud="rev" data-v="" aria-pressed="true">All</button><button data-aud="rev" data-v="active" aria-pressed="false">Active</button><button data-aud="rev" data-v="churned" aria-pressed="false">Churned</button>
+          <button data-aud="rev" data-v="" aria-pressed="true">All</button>
+          <button data-aud="rev" data-v="active" aria-pressed="false">Active</button>
+          <button data-aud="rev" data-v="churned" aria-pressed="false">Churned</button>
         </div></div>
       </div>
       <div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="revAuditHead"></thead><tbody id="revAuditBody"></tbody></table></div><div id="revToggleWrap" class="tog-wrap"></div></div>
@@ -555,9 +604,7 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   var SPEND_DETAIL = null;  // @data
   var REV_DETAIL = null;  // @data
   var SELF_DETAIL = null;  // @data
-  var SPEND_MONTHLY = null;  // @data
   var SPEND_MONTHLY_CH = null;  // @data
-  var SPEND_STAGE_MO = null;  // @data
   var SPEND_STAGE_MO_CH = null;  // @data
   var TREND_REV = null;  // @data
   if (!CFG) { document.querySelector(".wrap").innerHTML = "<p>This is the empty template. Run ./run_demo.sh and open channel-efficiency-dashboard.html.</p>"; return; }
@@ -634,7 +681,8 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function mSet(){ return state.match==="all"?TIERS.slice():state.match; }
   function mHas(t){ return mSet().indexOf(t)>=0; }
   function setMatch(arr){ arr=TIERS.filter(function(x){ return arr.indexOf(x)>=0; }); state.match=(!arr.length||arr.length===TIERS.length)?"all":arr; }
-  function matchLabel(){ if(state.match==="all") return "All (credited)"; var a=mSet(); return a.length===1?TIER_NAME[a[0]]+" ("+creditPct(a[0])+")":a.map(function(t){ return TIER_NAME[t]; }).join(" + "); }
+  function matchLabel(){ if(state.match==="all") return "All (credited)"; var a=mSet();
+    return a.length===1?TIER_NAME[a[0]]+" ("+creditPct(a[0])+")":a.map(function(t){ return TIER_NAME[t]; }).join(" + "); }
   function selfMode(){ return mHas("primary") ? "full" : "zero"; }   // self-serve has no opportunity to tie: it counts as Primary
   // credit-weight an aggregate that carries its total, primary and influenced parts
   function mval(total, prim, inf, M){ if(M==="full") return total||0; if(M==="zero") return 0; total=total||0; prim=prim||0; inf=inf||0;
@@ -675,36 +723,51 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function rowWeight(kind,o){ var t=(segOf(kind,o)===SELF||o.match==="self-serve")?"primary":o.match; return mHas(t)?CFG.credit[t]:0; }
   // which split column a row belongs to, next to the total: _p primary, _i influenced, none for account-only
   function tierSfx(seg,match){ return seg===SELF?null:(match==="primary"||match==="self-serve")?"_p":match==="influenced"?"_i":null; }
-  var ADJ_DATA=null, ADJ_FIN=null, _trC=null;   // adjusted copies of state.data and FIN, rebuilt per render
+  var ADJ_DATA=null, ADJ_FIN=null, _trC=null, _moC={};   // adjusted copies of state.data and FIN, rebuilt per render
   function DATA(){ return ADJ_DATA||state.data; }
   function FINX(){ return ADJ_FIN||FIN; }
+  // A number typed over a built one scales every row behind it, so the edit follows its rows through each filter and move
+  function editRatio(o,f){ var b=REAL_DATA[o.seg][o.q][o.ch][f]; return b?state.data[o.seg][o.q][o.ch][f]/b:1; }
+  function spendOf(o){ return o.spend*editRatio(o,"spend"); }
   function add(cell,vals,sfx){ for(var f in vals){ cell[f]=(cell[f]||0)+vals[f]; if(sfx) cell[f+sfx]=(cell[f+sfx]||0)+vals[f]; } }
   // null = untouched; [[seg,-1]] = filtered out; [[old,-1],[new,1]] = reclassified
   function adjTargets(pass, oseg, nseg){ return pass ? (nseg===oseg?null:[[oseg,-1],[nseg,1]]) : [[oseg,-1]]; }
   function rebuildSegAdj(){
-    _trC=null;
+    _trC=null; _moC={};
     if(!hasSegOv() && !stageOn()){ ADJ_DATA=null; ADJ_FIN=null; return; }
     ADJ_DATA=clone(state.data); ADJ_FIN=clone(FIN);
     function each(kind,rows,fn){ rows.forEach(function(o){ var tg=adjTargets(stPass(o),o.seg,segOf(kind,o)); if(tg) tg.forEach(function(t){ fn(o,t[0],t[1]); }); }); }
-    each("opp",OPP_DETAIL,function(o,sg,s){ add(ADJ_DATA[sg][o.q][o.ch],{opps:s,wins:won(o)?s:0,pipeline:s*o.amt},tierSfx(sg,o.match)); });
-    each("lead",LEAD_DETAIL,function(o,sg,s){ add(ADJ_DATA[sg][o.q][o.ch],{leads:s*o.leads}); });
-    each("spend",SPEND_DETAIL,function(o,sg,s){ add(ADJ_DATA[sg][o.q][o.ch],{spend:s*o.spend}); });
+    each("opp",OPP_DETAIL,function(o,sg,s){ add(ADJ_DATA[sg][o.q][o.ch],{
+      opps:s*editRatio(o,"opps"),wins:won(o)?s*editRatio(o,"wins"):0,pipeline:s*o.amt*editRatio(o,"pipeline")},tierSfx(sg,o.match)); });
+    each("lead",LEAD_DETAIL,function(o,sg,s){ add(ADJ_DATA[sg][o.q][o.ch],{leads:s*o.leads*editRatio(o,"leads")}); });
+    each("spend",SPEND_DETAIL,function(o,sg,s){ add(ADJ_DATA[sg][o.q][o.ch],{spend:s*spendOf(o)}); });
     // revenue moves in the quarters it was booked in, the customer in the quarter it was acquired in
     each("rev",REV_DETAIL,function(o,sg,s){ var x=tierSfx(sg,o.match);
-      for(var m in o.rm) add(ADJ_DATA[sg][moQ(m)][o.ch],{revenue:s*o.rm[m]},x);
+      for(var m in o.rm) add(ADJ_DATA[sg][moQ(m)][o.ch],{revenue:s*o.rm[m]*editRatio({seg:o.seg,q:moQ(m),ch:o.ch},"revenue")},x);
       var F=ADJ_FIN[sg]=ADJ_FIN[sg]||{}, C=F[o.ch]=F[o.ch]||{}, act=o.st==="Active"?s:0;
       add(C[o.q]=C[o.q]||{},{active:act,churned:s-act},x); });
-    // clear float dust, and keep a manually edited cell from going negative when the built rows are taken out of it
-    SEGS.forEach(function(L){ QUARTERS.forEach(function(Q){ CHANNELS.forEach(function(c){ var x=ADJ_DATA[L][Q][c]; for(var f in x) x[f]=Math.max(0,Math.round(x[f]*100)/100); }); }); });
+    // clear float dust. Only spend can be below zero, after a platform credit
+    SEGS.forEach(function(L){ QUARTERS.forEach(function(Q){
+      CHANNELS.forEach(function(c){ var x=ADJ_DATA[L][Q][c];
+      for(var f in x){ x[f]=Math.round(x[f]*100)/100||0; if(f!=="spend") x[f]=Math.max(0,x[f]); } }); }); });
   }
 
   // ---------------- MONTHLY SERIES ----------------
   function moSel(){ return MONTHS.filter(function(m){ return inSel(moQ(m)); }); }
-  // spend: segment (or segment x channel) month times the share of the picked stages in that month
-  function spMo(sg,m){
-    function stF(x){ return stageOn()?stSel().reduce(function(t,k){ return t+((x||{})[k]||0); },0):1; }
-    if(!chOn()) return ((SPEND_MONTHLY[sg]||{})[m]||0)*stF((SPEND_STAGE_MO[sg]||{})[m]);
-    return chSet().reduce(function(t,ch){ var v=((SPEND_MONTHLY_CH[sg]||{})[ch]||{})[m]||0; return v?t+v*stF(((SPEND_STAGE_MO_CH[sg]||{})[ch]||{})[m]):t; },0); }
+  function daysIn(m){ if(m>CUTOFF.slice(0,7)) return 0; return m===CUTOFF.slice(0,7)?+CUTOFF.slice(8,10):new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).getUTCDate(); }
+  // One quarterly cell spread over its months. The months always add up to the cell, so typed numbers, moved rows and
+  // stages reach every monthly figure. The split follows the built months, or the days when there are none to follow.
+  function cellMonths(sg,ch,q){
+    var key=sg+"|"+ch+"|"+q; if(_moC[key]) return _moC[key];
+    var ms=MONTHS.filter(function(m){ return moQ(m)===q; }), cell=DATA()[sg][q][ch].spend;
+    var built=(SPEND_MONTHLY_CH[sg]||{})[ch]||{}, stages=(SPEND_STAGE_MO_CH[sg]||{})[ch]||{};
+    var w=ms.map(function(m){ var x=stages[m]||{}; return (built[m]||0)*(stageOn()?stSel().reduce(function(t,k){ return t+(x[k]||0); },0):1); });
+    function sum(a){ return a.reduce(function(t,v){ return t+v; },0); }
+    if(Math.abs(sum(w)-cell)>0.05&&!(sum(w)>0&&Math.min.apply(null,w)>=0)) w=ms.map(daysIn);
+    var all=sum(w), out={}; ms.forEach(function(m,i){ out[m]=Math.abs(all-cell)<=0.05?w[i]:w[i]*cell/all; });
+    return _moC[key]=out;
+  }
+  function spMo(sg,m){ return chSet().reduce(function(t,ch){ return t+cellMonths(sg,ch,moQ(m))[m]; },0); }
   function moSpend(segs,m){ return segs.reduce(function(t,sg){ return t+spMo(sg,m); },0); }
   function moOpps(segs,m){ return OPP_DETAIL.reduce(function(t,o){ var s=segOf("opp",o); return o.m===m&&s!==SELF&&segs.indexOf(s)>=0&&ctPass(o)?t+rowWeight("opp",o):t; },0); }
   function moCust(segs,m){ return REV_DETAIL.reduce(function(t,o){ return o.m===m&&segs.indexOf(segOf("rev",o))>=0&&ctPass(o)?t+rowWeight("rev",o):t; },0); }
@@ -721,33 +784,36 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function monthsLeft(o){ return Math.max(0,state.modelFit[segOf("rev",o)].life-o.tenure); }
   function expOf(o){ return o.runrate*monthsLeft(o); }
   function moExpected(segs,m){ return REV_DETAIL.reduce(function(t,o){ return o.m===m&&segs.indexOf(segOf("rev",o))>=0&&ctPass(o)?t+expOf(o)*rowWeight("rev",o):t; },0); }
-  // Finance books whole months, so customers and revenue stop at the last complete month while spend runs to the cutoff
+  // Finance books whole months, so customers and revenue stop at the last complete month while spend runs to the cutoff.
+  // Every cost per customer therefore divides by the customers the spend of the same months: spendBooked.
   var BOOKED=MONTHS.filter(function(m){ return SEGS.some(function(s){ var r=(TREND_REV[s]||{})[m]; return r&&r.realized>0; }); }).pop()||MONTHS[MONTHS.length-1];
+  function bookedSpend(sg,ch,q){ var x=cellMonths(sg,ch,q), t=0; for(var m in x) if(m<=BOOKED) t+=x[m]; return t; }
 
   // ---------------- AGGREGATION ----------------
   function eachCell(line, fn){ var D=DATA(); linesFor(line).forEach(function(L){ qsOf(state.qtr).forEach(function(Q){ chSet().forEach(function(c){ fn(D[L][Q][c],L,Q,c); }); }); }); }
   function derive(r) {
     var value=r.revenue+r.pipeline;
-    r.cpl = (r.leads && r.spend) ? r.spend/r.leads : null;
-    r.costOpp = (r.opps && r.spend) ? r.spend/r.opps : null;
+    r.cpl = (r.leads && r.spend>0) ? r.spend/r.leads : null;
+    r.costOpp = (r.opps && r.spend>0) ? r.spend/r.opps : null;
     r.oppWin = r.opps ? r.wins/r.opps : null;
-    r.cac = (r.customers && r.spend) ? r.spend/r.customers : null;
-    r.cpp = (r.spend && value>0) ? r.spend/value : null;       // cost per dollar of projected lifetime value
-    r.roas = r.spend ? value/r.spend : null;
+    r.cac = (r.customers && r.spendBooked>0) ? r.spendBooked/r.customers : null;   // same months on both sides
+    r.cpp = (r.spend>0 && value>0) ? r.spend/value : null;       // cost per dollar of projected lifetime value
+    r.roas = r.spend>0 ? value/r.spend : null;
     return r;
   }
   // one row per channel. revenue = realized; pipeline = expected
   function currentRows() {
-    var by={}; chSet().forEach(function(c){ by[c]={ channel:c, spend:0, leads:0, opps:0, wins:0, revenue:0, pipeline:0, customers:0 }; });
+    var by={}; chSet().forEach(function(c){ by[c]={ channel:c, spend:0, spendBooked:0, leads:0, opps:0, wins:0, revenue:0, pipeline:0, customers:0 }; });
     eachCell(state.line,function(r,L,Q,c){ var a=by[c], M=modeOf(L);
-      a.spend+=r.spend; a.leads+=r.leads; a.opps+=mval(r.opps,r.opps_p,r.opps_i,M); a.wins+=mval(r.wins,r.wins_p,r.wins_i,M); a.revenue+=mval(r.revenue,r.revenue_p,r.revenue_i,M);
+      a.spend+=r.spend; a.spendBooked+=bookedSpend(L,c,Q); a.leads+=r.leads; a.opps+=mval(r.opps,r.opps_p,r.opps_i,M);
+        a.wins+=mval(r.wins,r.wins_p,r.wins_i,M); a.revenue+=mval(r.revenue,r.revenue_p,r.revenue_i,M);
       var q=((FINX()[L]||{})[c]||{})[Q]; if(!q) return;
       a.customers+=mval(q.active,q.active_p,q.active_i,M)+mval(q.churned,q.churned_p,q.churned_i,M); });
     REV_DETAIL.forEach(function(o){ if(by[o.ch]&&inSel(o.q)&&stPass(o)&&inLine(segOf("rev",o))) by[o.ch].pipeline+=expOf(o)*rowWeight("rev",o); });
-    return chSet().map(function(c){ return derive(by[c]); }).filter(function(d){ return d.spend>0 || d.leads>0 || d.opps>0 || d.revenue>0 || d.pipeline>0; });
+    return chSet().map(function(c){ return derive(by[c]); }).filter(function(d){ return d.spend!==0 || d.leads>0 || d.opps>0 || d.revenue>0 || d.pipeline>0; });
   }
   function totals(rows) {
-    var t={ spend:0,leads:0,opps:0,wins:0,pipeline:0,revenue:0,customers:0 };
+    var t={ spend:0,spendBooked:0,leads:0,opps:0,wins:0,pipeline:0,revenue:0,customers:0 };
     rows.forEach(function (r){ for(var k in t) t[k]+=r[k]; });
     return derive(t);
   }
@@ -786,25 +852,37 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function band(v, ref, dir){ if(v==null||!ref) return ""; var d=(v/ref-1)*dir; return d>=RULE.band?" cell-good":d<=-RULE.band?" cell-bad":""; }
 
   // ---------------- FORMAT ----------------
-  function money(v){ if(v==null||!isFinite(v)) return "—"; var a=Math.abs(v), g=v<0?"−":""; if(a>=999500) return g+"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M"; if(a>=1e3) return g+"$"+(a<1e4?(a/1e3).toFixed(1):Math.round(a/1e3))+"k"; return g+"$"+Math.round(a); }
-  function moneyExact(v,d){ if(v==null||!isFinite(v)) return "—"; d=d||0; return "$"+v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function money(v){ if(v==null||!isFinite(v)) return "—"; var a=Math.abs(v), g=v<0?"−":"";
+    if(a>=999500) return g+"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M"; if(a>=1e3) return g+"$"+(a<1e4?(a/1e3).toFixed(1):Math.round(a/1e3))+"k";
+    return g+"$"+Math.round(a); }
+  function moneyExact(v,d){ if(v==null||!isFinite(v)) return "—"; d=d||0; return (v<0?"−":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
   function pct(v){ return v==null||!isFinite(v)?"—":(v*100).toFixed(1)+"%"; }
   function numf(v){ return v==null||!isFinite(v)?"—":Math.round(v).toLocaleString("en-US"); }
   function x2(v){ return v==null||!isFinite(v)?"—":v.toFixed(2)+"×"; }
   function esc(x){ return (x==null?"":String(x)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   // ---------------- MONTHS ----------------
-  function moLabel(m){ if(!/^\d{4}-\d{2}/.test(String(m))) return String(m); var y=m.slice(2,4), mm=+m.slice(5,7); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mm-1]+" "+y; }
+  function moLabel(m){ if(!/^\d{4}-\d{2}/.test(String(m))) return String(m); var y=m.slice(2,4), mm=+m.slice(5,7);
+    return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mm-1]+" "+y; }
   function moQ(m){ return "Q"+Math.ceil((+m.slice(5,7))/3)+" "+m.slice(0,4); }
   function monthAdd(m,k){ var y=+m.slice(0,4), mo=+m.slice(5,7)-1+k; y+=Math.floor(mo/12); mo=((mo%12)+12)%12; return y+"-"+("0"+(mo+1)).slice(-2); }
   // ================= CHART KIT: inline SVG, one axis per chart, thin marks, one shared tooltip =================
   var VZ={s1:'var(--vz-s1)',s2:'var(--vz-s2)',s3:'var(--vz-s3)',de:'var(--vz-de)',de2:'var(--vz-de2)',fc:'var(--vz-fc)'};
-  function vzM(n){ if(n==null||!isFinite(n)) return '—'; var a=Math.abs(n),g=n<0?'-':''; if(a>=1e6) return g+'$'+(+(a/1e6).toFixed(a>=1e7?1:2))+'M'; if(a>=1e4) return g+'$'+Math.round(a/1e3)+'K'; return g+'$'+Math.round(a).toLocaleString(); }
-  function vzMC(n){ if(n==null||!isFinite(n)) return '—'; var a=Math.abs(n),g=n<0?'-':''; if(a>=1e6) return g+'$'+(+(a/1e6).toFixed(1))+'M'; if(a>=1e3) return g+'$'+(+(a/1e3).toFixed(1))+'K'; return g+'$'+Math.round(a); }   // one compact style per axis once it reaches 10K
-  function vzN(n){ if(n==null||!isFinite(n)) return '—'; var a=Math.abs(n),g=n<0?'-':''; if(a>=1e6) return g+(+(a/1e6).toFixed(1))+'M'; if(a>=1e4) return g+Math.round(a/1e3)+'K'; return g+Math.round(a).toLocaleString(); }
+  function vzM(n){ if(n==null||!isFinite(n)) return '—'; var a=Math.abs(n),g=n<0?'-':''; if(a>=1e6) return g+'$'+(+(a/1e6).toFixed(a>=1e7?1:2))+'M';
+    if(a>=1e4) return g+'$'+Math.round(a/1e3)+'K'; return g+'$'+Math.round(a).toLocaleString(); }
+  function vzMC(n){ if(n==null||!isFinite(n)) return '—'; var a=Math.abs(n),g=n<0?'-':''; if(a>=1e6) return g+'$'+(+(a/1e6).toFixed(1))+'M';
+    if(a>=1e3) return g+'$'+(+(a/1e3).toFixed(1))+'K'; return g+'$'+Math.round(a); }   // one compact style per axis once it reaches 10K
+  function vzN(n){ if(n==null||!isFinite(n)) return '—'; var a=Math.abs(n),g=n<0?'-':''; if(a>=1e6) return g+(+(a/1e6).toFixed(1))+'M';
+    if(a>=1e4) return g+Math.round(a/1e3)+'K'; return g+Math.round(a).toLocaleString(); }
   function vzA(o){ return esc(JSON.stringify(o)); }
-  function vzNice(max,n){ n=n||4; if(!(max>0)) return {max:n,step:1,count:n}; var p=Math.pow(10,Math.floor(Math.log(max/n)/Math.LN10)); var c=[1,2,2.5,5,10,20,25,50,100]; for(var i=0;i<c.length;i++){ var st=c[i]*p, k=Math.ceil(max/st-1e-9); if(k<=n+1) return {max:k*st,step:st,count:Math.max(1,k)}; } return {max:max,step:max/n,count:n}; }
-  function vzMo(m,i){ if(!/^\d{4}-\d{2}/.test(String(m))) return String(m); var mm=+m.slice(5,7), lab=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mm-1]; return (mm===1||i===0)?lab+" '"+m.slice(2,4):lab; }
-  function vzColPath(x,y,w,yb,r){ var h=yb-y; if(h<=0.5) return ''; r=Math.min(r,w/2,h); return 'M'+x.toFixed(1)+','+yb.toFixed(1)+'V'+(y+r).toFixed(1)+'Q'+x.toFixed(1)+','+y.toFixed(1)+' '+(x+r).toFixed(1)+','+y.toFixed(1)+'H'+(x+w-r).toFixed(1)+'Q'+(x+w).toFixed(1)+','+y.toFixed(1)+' '+(x+w).toFixed(1)+','+(y+r).toFixed(1)+'V'+yb.toFixed(1)+'Z'; }
+  function vzNice(max,n){ n=n||4; if(!(max>0)) return {max:n,step:1,count:n}; var p=Math.pow(10,Math.floor(Math.log(max/n)/Math.LN10));
+    var c=[1,2,2.5,5,10,20,25,50,100]; for(var i=0;i<c.length;i++){
+    var st=c[i]*p, k=Math.ceil(max/st-1e-9); if(k<=n+1) return {max:k*st,step:st,count:Math.max(1,k)}; } return {max:max,step:max/n,count:n}; }
+  function vzMo(m,i){ if(!/^\d{4}-\d{2}/.test(String(m))) return String(m);
+    var mm=+m.slice(5,7), lab=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][mm-1];
+    return (mm===1||i===0)?lab+" '"+m.slice(2,4):lab; }
+  function vzColPath(x,y,w,yb,r){ var h=yb-y; if(h<=0.5) return ''; r=Math.min(r,w/2,h);
+    return 'M'+x.toFixed(1)+','+yb.toFixed(1)+'V'+(y+r).toFixed(1)+'Q'+x.toFixed(1)+','+y.toFixed(1)+' '+(x+r).toFixed(1)+','+y.toFixed(1)+'H'+
+    (x+w-r).toFixed(1)+'Q'+(x+w).toFixed(1)+','+y.toFixed(1)+' '+(x+w).toFixed(1)+','+(y+r).toFixed(1)+'V'+yb.toFixed(1)+'Z'; }
   // ---- one shared tooltip; marks carry data-vt (JSON). Values lead, labels follow; built with textContent ----
   var _vzT=null;
   function _vzTip(){ if(!_vzT){ _vzT=document.createElement('div'); _vzT.className='vz-tip'; _vzT.setAttribute('role','tooltip'); document.body.appendChild(_vzT); } return _vzT; }
@@ -816,43 +894,74 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
       var l=document.createElement('span'); l.className='t-l'; l.textContent=r.l||''; row.appendChild(l); t.appendChild(row); });
     if(d.n){ var nn=document.createElement('div'); nn.className='t-n'; nn.textContent=d.n; t.appendChild(nn); }
     t.classList.add('on'); vzTipAt(x,y); }
-  function vzTipAt(x,y){ var t=_vzTip(), w=t.offsetWidth, hh=t.offsetHeight, px=x+14, py=y+14; if(px+w>window.innerWidth-8) px=x-w-14; if(py+hh>window.innerHeight-8) py=y-hh-14; t.style.left=Math.max(8,px)+'px'; t.style.top=Math.max(8,py)+'px'; }
+  function vzTipAt(x,y){ var t=_vzTip(), w=t.offsetWidth, hh=t.offsetHeight, px=x+14, py=y+14; if(px+w>window.innerWidth-8) px=x-w-14;
+    if(py+hh>window.innerHeight-8) py=y-hh-14; t.style.left=Math.max(8,px)+'px'; t.style.top=Math.max(8,py)+'px'; }
   function vzTipHide(){ if(_vzT) _vzT.classList.remove('on'); }
   function _vzHit(e){ return (e.target&&e.target.closest)?e.target.closest('[data-vt]'):null; }
-  function _vzXh(m,on){ var xh=m.getAttribute('data-xh'); if(!xh) return; var p=xh.split('|'), ln=document.getElementById(p[0]); if(!ln) return; if(on){ ln.setAttribute('x1',p[1]); ln.setAttribute('x2',p[1]); } ln.style.opacity=on?1:0; }
-  document.addEventListener('pointerover',function(e){ var m=_vzHit(e); if(!m) return; try{ vzTipShow(e.clientX,e.clientY,JSON.parse(m.getAttribute('data-vt'))); }catch(_){} m.classList.add('vz-hot'); _vzXh(m,true); });
+  function _vzXh(m,on){ var xh=m.getAttribute('data-xh'); if(!xh) return; var p=xh.split('|'), ln=document.getElementById(p[0]); if(!ln) return;
+    if(on){ ln.setAttribute('x1',p[1]); ln.setAttribute('x2',p[1]); } ln.style.opacity=on?1:0; }
+  document.addEventListener('pointerover',function(e){
+    var m=_vzHit(e); if(!m) return; try{ vzTipShow(e.clientX,e.clientY,JSON.parse(m.getAttribute('data-vt'))); }catch(_){
+    } m.classList.add('vz-hot'); _vzXh(m,true); });
   document.addEventListener('pointermove',function(e){ if(_vzHit(e)) vzTipAt(e.clientX,e.clientY); });
-  document.addEventListener('pointerout',function(e){ var m=_vzHit(e); if(!m) return; if(e.relatedTarget&&m.contains(e.relatedTarget)) return; vzTipHide(); m.classList.remove('vz-hot'); _vzXh(m,false); });
-  document.addEventListener('focusin',function(e){ var m=_vzHit(e); if(!m) return; var b=m.getBoundingClientRect(); try{ vzTipShow(b.right,b.top,JSON.parse(m.getAttribute('data-vt'))); }catch(_){} m.classList.add('vz-hot'); _vzXh(m,true); });
+  document.addEventListener('pointerout',function(e){
+    var m=_vzHit(e); if(!m) return; if(e.relatedTarget&&m.contains(e.relatedTarget)) return; vzTipHide();
+    m.classList.remove('vz-hot'); _vzXh(m,false); });
+  document.addEventListener('focusin',function(e){
+    var m=_vzHit(e); if(!m) return; var b=m.getBoundingClientRect();
+    try{ vzTipShow(b.right,b.top,JSON.parse(m.getAttribute('data-vt'))); }catch(_){} m.classList.add('vz-hot'); _vzXh(m,true); });
   document.addEventListener('focusout',function(e){ var m=_vzHit(e); if(!m) return; vzTipHide(); m.classList.remove('vz-hot'); _vzXh(m,false); });
-  function vzLegend(items){ return '<div class="vz-legend">'+items.map(function(i){ var colDash=i.dash&&i.c&&i.line; return '<span><i class="'+(colDash?'ln':(i.dash?'dash':(i.line?'ln':'')))+'"'+(colDash?' style="background:repeating-linear-gradient(90deg,'+i.c+' 0 4px,transparent 4px 7px)"':(i.dash?'':' style="background:'+i.c+'"'))+'></i>'+esc(i.l)+'</span>'; }).join('')+'</div>'; }
-  function vzTable(head,rows){ return '<details class="vz-tv"><summary>View as table</summary><div class="tbl-scroll"><table class="grid"><thead><tr>'+head.map(function(h,i){ return '<th'+(i?'':' style="text-align:left"')+'>'+esc(h)+'</th>'; }).join('')+'</tr></thead><tbody>'+rows.map(function(r){ return '<tr>'+r.map(function(c,i){ return '<td'+(i?' class="metric"':' style="text-align:left"')+'>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div></details>'; }
-  function vzSpark(vals){ var v=(vals||[]).filter(function(x){ return x!=null&&isFinite(x); }); if(v.length<2) return ''; var W=124,H=30,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=(mx-mn)||1;
+  function vzLegend(items){ return '<div class="vz-legend">'+
+    items.map(function(i){ var colDash=i.dash&&i.c&&i.line;
+    return '<span><i class="'+(colDash?'ln':(i.dash?'dash':(i.line?'ln':'')))+'"'+
+    (colDash?' style="background:repeating-linear-gradient(90deg,'+i.c+' 0 4px,transparent 4px 7px)"':(i.dash?'':' style="background:'+i.c+'"'))+
+    '></i>'+esc(i.l)+'</span>'; }).join('')+'</div>'; }
+  function vzTable(head,rows){ return '<details class="vz-tv"><summary>View as table</summary><div class="tbl-scroll"><table class="grid"><thead><tr>'+
+    head.map(function(h,i){ return '<th'+(i?'':' style="text-align:left"')+'>'+esc(h)+'</th>'; }).join('')+'</tr></thead><tbody>'+
+    rows.map(function(r){ return '<tr>'+r.map(function(c,i){
+    return '<td'+(i?' class="metric"':' style="text-align:left"')+'>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
+    '</tbody></table></div></details>'; }
+  function vzSpark(vals){ var v=(vals||[]).filter(function(x){ return x!=null&&isFinite(x); }); if(v.length<2) return '';
+    var W=124,H=30,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=(mx-mn)||1;
     var P=v.map(function(x,i){ return [3+i*(W-8)/(v.length-1), H-5-(x-mn)/rg*(H-10)]; }), e=P[P.length-1];
-    return '<svg class="vz-spk" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+P.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="none" stroke="var(--vz-de2)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" r="3.2" fill="var(--vz-s1)" stroke="var(--surface)" stroke-width="1.5"/></svg>'; }
+    return '<svg class="vz-spk" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true"><path d="'+
+      P.map(function(p,i){ return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+
+      '" fill="none" stroke="var(--vz-de2)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+e[0].toFixed(1)+'" cy="'+
+      e[1].toFixed(1)+'" r="3.2" fill="var(--vz-s1)" stroke="var(--surface)" stroke-width="1.5"/></svg>'; }
   // stat tile contract: label · value · sub (· sparkline)
-  function vzStats(tiles){ return '<div class="vz-stats">'+tiles.map(function(t){ return '<div class="vz-st"'+(t.tip?' title="'+esc(t.tip)+'"':'')+'><div class="l">'+esc(t.l)+'</div><div class="v">'+t.v+'</div>'+(t.s?'<div class="s">'+t.s+'</div>':'')+(t.spark?vzSpark(t.spark):'')+'</div>'; }).join('')+'</div>'; }
+  function vzStats(tiles){ return '<div class="vz-stats">'+
+    tiles.map(function(t){ return '<div class="vz-st"'+(t.tip?' title="'+esc(t.tip)+'"':'')+'><div class="l">'+esc(t.l)+'</div><div class="v">'+t.v+
+    '</div>'+(t.s?'<div class="s">'+t.s+'</div>':'')+(t.spark?vzSpark(t.spark):'')+'</div>'; }).join('')+'</div>'; }
   // grouped columns over time on ONE y-axis (+ optional forecast after a divider)
   function vzCols(o){ var fmt=o.fmt||vzM, cats=o.cats, S=o.series, F=(o.fc&&o.fc.cats&&o.fc.cats.length)?o.fc:null;
     var n=cats.length+(F?F.cats.length:0); if(!n) return '<div class="vz-empty">No data for this selection.</div>';
     var W=Math.max(320,o.w||760),H=o.h||230,pl=54,pr=16,pt=14,pb=30,iw=W-pl-pr,ih=H-pt-pb, mx=0;
-    if(o.stack) cats.forEach(function(c,i){ var t=0; S.forEach(function(s){ t+=(s.vals[i]||0); }); if(t>mx) mx=t; }); else S.forEach(function(s){ s.vals.forEach(function(v){ if(v>mx) mx=v; }); }); if(F) F.vals.forEach(function(v){ if(v>mx) mx=v; });
+    if(o.stack) cats.forEach(function(c,i){ var t=0; S.forEach(function(s){ t+=(s.vals[i]||0); }); if(t>mx) mx=t; });
+      else S.forEach(function(s){ s.vals.forEach(function(v){ if(v>mx) mx=v; }); }); if(F) F.vals.forEach(function(v){ if(v>mx) mx=v; });
     var nc=vzNice(mx*1.04,4), Y=function(v){ return pt+ih-(v/nc.max)*ih; }, band=iw/n, k=S.length, gap=2, bw=Math.max(2,Math.min(24,(band*0.74-(k-1)*gap)/k));
     var every=Math.max(1,Math.ceil(n/Math.max(4,Math.floor(iw/46))));
     var g='<svg class="vz-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'">';
-    for(var t=0;t<=nc.count;t++){ var y=Y(nc.step*t).toFixed(1); g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="'+(t?'vz-grid':'vz-base')+'"/><text x="'+(pl-8)+'" y="'+(+y+3.5)+'" class="vz-ax" text-anchor="end">'+(fmt===vzM&&nc.max>=1e4?vzMC:fmt)(nc.step*t)+'</text>'; }
+    for(var t=0;t<=nc.count;t++){ var y=Y(nc.step*t).toFixed(1);
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="'+(t?'vz-grid':'vz-base')+'"/><text x="'+(pl-8)+'" y="'+(+y+3.5)+
+      '" class="vz-ax" text-anchor="end">'+(fmt===vzM&&nc.max>=1e4?vzMC:fmt)(nc.step*t)+'</text>'; }
     cats.forEach(function(c,i){ var x0=pl+band*i, cx=x0+band/2, gw=k*bw+(k-1)*gap, bx=cx-gw/2;
       if(o.stack){ var sw=Math.min(24,band*0.62), sx=cx-sw/2, acc=0, top=-1; S.forEach(function(s,j){ if((s.vals[i]||0)>0) top=j; });
-        S.forEach(function(s,j){ var v=s.vals[i]||0; if(v<=0) return; var yb=Y(acc)-(acc>0?2:0), yt=Y(acc+v); if(yb-yt>0.5) g+=(j===top?'<path d="'+vzColPath(sx,yt,sw,yb,4)+'" fill="'+s.c+'"/>':'<rect x="'+sx.toFixed(1)+'" y="'+yt.toFixed(1)+'" width="'+sw.toFixed(1)+'" height="'+(yb-yt).toFixed(1)+'" fill="'+s.c+'"/>'); acc+=v; }); }
+        S.forEach(function(s,j){ var v=s.vals[i]||0; if(v<=0) return; var yb=Y(acc)-(acc>0?2:0), yt=Y(acc+v);
+          if(yb-yt>0.5) g+=(j===top?'<path d="'+vzColPath(sx,yt,sw,yb,4)+'" fill="'+s.c+'"/>':'<rect x="'+sx.toFixed(1)+'" y="'+yt.toFixed(1)+
+          '" width="'+sw.toFixed(1)+'" height="'+(yb-yt).toFixed(1)+'" fill="'+s.c+'"/>'); acc+=v; }); }
       else S.forEach(function(s,j){ var v=s.vals[i]||0; if(v>0) g+='<path d="'+vzColPath(bx+j*(bw+gap),Y(v),bw,Y(0),4)+'" fill="'+s.c+'"/>'; });
       if(i%every===0) g+='<text x="'+cx.toFixed(1)+'" y="'+(H-9)+'" class="vz-ax" text-anchor="middle">'+vzMo(c,i)+'</text>'; });
-    if(F){ var dx=pl+band*cats.length; g+='<line x1="'+dx.toFixed(1)+'" x2="'+dx.toFixed(1)+'" y1="'+pt+'" y2="'+(pt+ih)+'" class="vz-div"/><text x="'+(dx+6).toFixed(1)+'" y="'+(pt+11)+'" class="vz-ax">Forecast →</text>';
+    if(F){ var dx=pl+band*cats.length; g+='<line x1="'+dx.toFixed(1)+'" x2="'+dx.toFixed(1)+'" y1="'+pt+'" y2="'+(pt+ih)+
+      '" class="vz-div"/><text x="'+(dx+6).toFixed(1)+'" y="'+(pt+11)+'" class="vz-ax">Forecast →</text>';
       F.cats.forEach(function(c,j){ var i=cats.length+j, cx=pl+band*i+band/2, v=F.vals[j]||0, fw=Math.min(24,band*0.5);
         if(v>0) g+='<path d="'+vzColPath(cx-fw/2,Y(v),fw,Y(0),4)+'" fill="'+F.c+'"/>';
         if(i%every===0) g+='<text x="'+cx.toFixed(1)+'" y="'+(H-9)+'" class="vz-ax" text-anchor="middle">'+vzMo(c,i)+'</text>'; }); }
-    cats.forEach(function(c,i){ var tip={h:moLabel(c),r:S.map(function(s){ return {c:s.c,box:1,v:fmt(s.vals[i]||0),l:s.name}; })}; if(o.tipExtra) (o.tipExtra(i)||[]).forEach(function(r){ tip.r.push(r); });
+    cats.forEach(function(c,i){ var tip={h:moLabel(c),r:S.map(function(s){ return {c:s.c,box:1,v:fmt(s.vals[i]||0),l:s.name}; })};
+      if(o.tipExtra) (o.tipExtra(i)||[]).forEach(function(r){ tip.r.push(r); });
       g+='<rect class="vz-band" x="'+(pl+band*i).toFixed(1)+'" y="'+pt+'" width="'+band.toFixed(1)+'" height="'+ih+'" data-vt="'+vzA(tip)+'" tabindex="0"/>'; });
-    if(F) F.cats.forEach(function(c,j){ var i=cats.length+j; g+='<rect class="vz-band" x="'+(pl+band*i).toFixed(1)+'" y="'+pt+'" width="'+band.toFixed(1)+'" height="'+ih+'" data-vt="'+vzA({h:moLabel(c)+' (forecast)',r:[{c:F.c,box:1,v:fmt(F.vals[j]||0),l:F.name}]})+'" tabindex="0"/>'; });
+    if(F) F.cats.forEach(function(c,j){ var i=cats.length+j;
+      g+='<rect class="vz-band" x="'+(pl+band*i).toFixed(1)+'" y="'+pt+'" width="'+band.toFixed(1)+'" height="'+ih+'" data-vt="'+
+      vzA({h:moLabel(c)+' (forecast)',r:[{c:F.c,box:1,v:fmt(F.vals[j]||0),l:F.name}]})+'" tabindex="0"/>'; });
     return g+'</svg>'; }
   // line over time on ONE y-axis, crosshair hover, end-dot + direct end label, optional threshold
   function vzLine(o){ var fmt=o.fmt||vzM, cats=o.cats, S=o.series, n=cats.length; if(!n) return '<div class="vz-empty">No data for this selection.</div>';
@@ -861,19 +970,30 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     var nc=vzNice(mx*1.08,4), Y=function(v){ return pt+ih-(v/nc.max)*ih; }, band=iw/n, X=function(i){ return pl+band*i+band/2; }, xid='vzxh-'+o.id;
     var every=Math.max(1,Math.ceil(n/Math.max(4,Math.floor(iw/46))));
     var g='<svg class="vz-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'">';
-    for(var t=0;t<=nc.count;t++){ var y=Y(nc.step*t).toFixed(1); g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="'+(t?'vz-grid':'vz-base')+'"/><text x="'+(pl-8)+'" y="'+(+y+3.5)+'" class="vz-ax" text-anchor="end">'+(fmt===vzM&&nc.max>=1e4?vzMC:fmt)(nc.step*t)+'</text>'; }
-    if(o.ref&&o.ref.v>0){ var ry=Y(o.ref.v).toFixed(1); g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ry+'" y2="'+ry+'" class="vz-ref"/><text x="'+(pl+6)+'" y="'+(+ry-6)+'" class="vz-ax">'+esc(o.ref.label)+'</text>'; }
+    for(var t=0;t<=nc.count;t++){ var y=Y(nc.step*t).toFixed(1);
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="'+(t?'vz-grid':'vz-base')+'"/><text x="'+(pl-8)+'" y="'+(+y+3.5)+
+      '" class="vz-ax" text-anchor="end">'+(fmt===vzM&&nc.max>=1e4?vzMC:fmt)(nc.step*t)+'</text>'; }
+    if(o.ref&&o.ref.v>0){ var ry=Y(o.ref.v).toFixed(1);
+      g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ry+'" y2="'+ry+'" class="vz-ref"/><text x="'+(pl+6)+'" y="'+(+ry-6)+'" class="vz-ax">'+
+      esc(o.ref.label)+'</text>'; }
     cats.forEach(function(c,i){ if(i%every===0) g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-9)+'" class="vz-ax" text-anchor="middle">'+vzMo(c,i)+'</text>'; });
     g+='<line id="'+xid+'" class="vz-xh" x1="0" x2="0" y1="'+pt+'" y2="'+(pt+ih)+'"/>'; var _lbl=[];
     S.forEach(function(s){ var segs=[],cur=[]; s.vals.forEach(function(v,i){ if(v==null){ if(cur.length) segs.push(cur); cur=[]; } else cur.push([X(i),Y(v)]); }); if(cur.length) segs.push(cur);
       segs.forEach(function(p){
-        if(o.area&&S.length===1&&p.length>1) g+='<path d="M'+p[0][0].toFixed(1)+','+Y(0).toFixed(1)+' '+p.map(function(q){ return 'L'+q[0].toFixed(1)+','+q[1].toFixed(1); }).join(' ')+' L'+p[p.length-1][0].toFixed(1)+','+Y(0).toFixed(1)+'Z" fill="'+s.c+'" fill-opacity="0.1"/>';
-        if(p.length>1) g+='<path d="'+p.map(function(q,j){ return (j?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1); }).join(' ')+'" fill="none" stroke="'+s.c+'" stroke-width="'+(s.w||2)+'"'+(s.dash?' stroke-dasharray="5 4"':'')+(s.op?' stroke-opacity="'+s.op+'"':'')+' stroke-linejoin="round" stroke-linecap="round"/>';
+        if(o.area&&S.length===1&&p.length>1) g+='<path d="M'+p[0][0].toFixed(1)+','+Y(0).toFixed(1)+' '+
+          p.map(function(q){ return 'L'+q[0].toFixed(1)+','+q[1].toFixed(1); }).join(' ')+' L'+p[p.length-1][0].toFixed(1)+','+Y(0).toFixed(1)+
+          'Z" fill="'+s.c+'" fill-opacity="0.1"/>';
+        if(p.length>1) g+='<path d="'+p.map(function(q,j){ return (j?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1); }).join(' ')+
+          '" fill="none" stroke="'+s.c+'" stroke-width="'+(s.w||2)+'"'+(s.dash?' stroke-dasharray="5 4"':'')+(s.op?' stroke-opacity="'+s.op+'"':'')+
+          ' stroke-linejoin="round" stroke-linecap="round"/>';
         else g+='<circle cx="'+p[0][0].toFixed(1)+'" cy="'+p[0][1].toFixed(1)+'" r="4" fill="'+s.c+'" stroke="var(--surface)" stroke-width="2"/>'; });
-      if(!s.nolab) for(var i=s.vals.length-1;i>=0;i--){ if(s.vals[i]!=null){ g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(s.vals[i]).toFixed(1)+'" r="4" fill="'+s.c+'" stroke="var(--surface)" stroke-width="2"/>'; _lbl.push({x:X(i)+9,y:Y(s.vals[i])+4,t:fmt(s.vals[i])}); break; } } });
+      if(!s.nolab) for(var i=s.vals.length-1;i>=0;i--){
+        if(s.vals[i]!=null){ g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(s.vals[i]).toFixed(1)+'" r="4" fill="'+s.c+
+        '" stroke="var(--surface)" stroke-width="2"/>'; _lbl.push({x:X(i)+9,y:Y(s.vals[i])+4,t:fmt(s.vals[i])}); break; } } });
     _lbl.sort(function(a,b){ return a.y-b.y; }); for(var li=1;li<_lbl.length;li++){ if(_lbl[li].x===_lbl[li-1].x&&_lbl[li].y-_lbl[li-1].y<13) _lbl[li].y=_lbl[li-1].y+13; }
     _lbl.forEach(function(l){ g+='<text x="'+l.x.toFixed(1)+'" y="'+l.y.toFixed(1)+'" class="vz-lab">'+l.t+'</text>'; });
-    cats.forEach(function(c,i){ var tip={h:moLabel(c),r:S.map(function(s){ return {c:s.c,v:(s.vals[i]==null?'—':fmt(s.vals[i])),l:s.name}; })}; if(o.tipExtra) (o.tipExtra(i)||[]).forEach(function(r){ tip.r.push(r); });
+    cats.forEach(function(c,i){ var tip={h:moLabel(c),r:S.map(function(s){ return {c:s.c,v:(s.vals[i]==null?'—':fmt(s.vals[i])),l:s.name}; })};
+      if(o.tipExtra) (o.tipExtra(i)||[]).forEach(function(r){ tip.r.push(r); });
       g+='<rect class="vz-band" x="'+(pl+band*i).toFixed(1)+'" y="'+pt+'" width="'+band.toFixed(1)+'" height="'+ih+'" data-vt="'+vzA(tip)+'" data-xh="'+xid+'|'+X(i).toFixed(1)+'" tabindex="0"/>'; });
     return g+'</svg>'; }
   // ranked horizontal bars (meter-list): name · bar · value; bars:[..] = paired thin bars on one row
@@ -881,9 +1001,12 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     var mx=o.max||Math.max.apply(null,rows.map(function(r){ return r.bars?Math.max.apply(null,r.bars.map(function(b){ return b.v||0; })):(r.v||0); }))||1;
     return '<div class="vz-hb" style="--lw:'+(o.lw||190)+'px">'+rows.map(function(r){
       var tip=r.tip||{h:r.label,r:[{c:r.c||VZ.s1,box:1,v:(r.txt||fmt(r.v)),l:o.vlabel||''}]};
-      var track=r.bars?r.bars.map(function(b){ return (b.v>0)?'<div class="vz-hb-b thin" style="width:'+Math.max(0.4,b.v/mx*100).toFixed(2)+'%;background:'+b.c+'"></div>':'<div class="vz-hb-b thin" style="width:0;min-width:0"></div>'; }).join('')
+      var track=r.bars?r.bars.map(function(b){ return (b.v>0)?'<div class="vz-hb-b thin" style="width:'+Math.max(0.4,b.v/mx*100).toFixed(2)+
+        '%;background:'+b.c+'"></div>':'<div class="vz-hb-b thin" style="width:0;min-width:0"></div>'; }).join('')
                       :'<div class="vz-hb-b" style="width:'+Math.max(0.4,(r.v||0)/mx*100).toFixed(2)+'%;background:'+(r.c||VZ.s1)+'"></div>';
-      return '<div class="vz-hb-row" data-vt="'+vzA(tip)+'" tabindex="0"><div class="vz-hb-l" title="'+esc(r.label)+'">'+esc(r.label)+(r.sub?'<span class="vz-hb-sub">'+esc(r.sub)+'</span>':'')+'</div><div class="vz-hb-t">'+track+'</div><div class="vz-hb-v">'+esc(r.txt!=null?r.txt:fmt(r.v))+'</div></div>';
+      return '<div class="vz-hb-row" data-vt="'+vzA(tip)+'" tabindex="0"><div class="vz-hb-l" title="'+esc(r.label)+'">'+esc(r.label)+
+        (r.sub?'<span class="vz-hb-sub">'+esc(r.sub)+'</span>':'')+'</div><div class="vz-hb-t">'+track+'</div><div class="vz-hb-v">'+
+        esc(r.txt!=null?r.txt:fmt(r.v))+'</div></div>';
     }).join('')+'</div>'; }
   // ---- universal column sort: click any header to sort high→low, again for low→high (native-sorted tables keep their own: thead[id]) ----
   function _vzSortVal(c){ if(!c) return null; var t=(c.getAttribute('data-sv')!=null?c.getAttribute('data-sv'):c.textContent||'').trim(); if(!t||t==='—'||t==='-') return null;
@@ -894,7 +1017,8 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   document.addEventListener('click',function(e){ var th=e.target.closest&&e.target.closest('table.grid thead th'); if(!th||th.closest('thead[id]')||th.closest('table.nosort')) return;
     var tr=th.parentNode, idx=[].indexOf.call(tr.children,th), table=th.closest('table'), tb=table.tBodies[0]; if(!tb) return;
     var _first=null; [].some.call(tb.rows,function(r){ var v=_vzSortVal(r.cells[idx]); if(v!==null){ _first=v; return true; } return false; });
-    var cur=th.getAttribute('aria-sort'), dir=cur?(cur==='descending'?'ascending':'descending'):(typeof _first==='number'?'descending':'ascending'); [].forEach.call(tr.children,function(h){ h.removeAttribute('aria-sort'); }); th.setAttribute('aria-sort',dir);
+    var cur=th.getAttribute('aria-sort'), dir=cur?(cur==='descending'?'ascending':'descending'):(typeof _first==='number'?'descending':'ascending');
+      [].forEach.call(tr.children,function(h){ h.removeAttribute('aria-sort'); }); th.setAttribute('aria-sort',dir);
     var rows=[].slice.call(tb.rows).filter(function(r){ return !r.classList.contains('vz-total'); }), tot=[].slice.call(tb.rows).filter(function(r){ return r.classList.contains('vz-total'); });
     rows.sort(function(a,b){ var x=_vzSortVal(a.cells[idx]), y=_vzSortVal(b.cells[idx]); if(x===null&&y===null) return 0; if(x===null) return 1; if(y===null) return -1;
       var c=(typeof x==='number'&&typeof y==='number')?x-y:(typeof x==='number'?-1:(typeof y==='number'?1:String(x).localeCompare(String(y)))); return dir==='ascending'?c:-c; });
@@ -903,39 +1027,47 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function _vzPct(v,dec){ if(v==null||!isFinite(v)) return '—'; return (v>=0?'+':'−')+Math.abs(v).toFixed(dec==null?1:dec)+'%'; }
   function _vzDay(iso){ var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return M[+iso.slice(5,7)-1]+' '+(+iso.slice(8,10)); }
   function _vzChg(p,goodUp){ if(p==null||!isFinite(p)) return '<span class="vz-chg mut">—</span>'; var good=(p>=0)===(goodUp!==false), w=Math.min(64,Math.max(3,Math.abs(p)*0.9));
-    return '<span class="vz-chg '+(Math.abs(p)<2?'mut':(good?'good':'bad'))+'"><i style="width:'+w.toFixed(0)+'px;background:currentColor;opacity:.55"></i>'+(p>=0?'&#9650; ':'&#9660; ')+Math.abs(p).toFixed(0)+'%</span>'; }
+    return '<span class="vz-chg '+(Math.abs(p)<2?'mut':(good?'good':'bad'))+'"><i style="width:'+w.toFixed(0)+
+      'px;background:currentColor;opacity:.55"></i>'+(p>=0?'&#9650; ':'&#9660; ')+Math.abs(p).toFixed(0)+'%</span>'; }
   // small columns with the value on the cap; a month still running gets a light fill and a dashed outline
   function vzMiniCols(items,o){ o=o||{}; var W=o.w||320,H=o.h||132,pt=20,pb=22,ih=H-pt-pb,n=items.length,band=W/n,mx=Math.max.apply(null,items.map(function(i){ return i.v||0; }))||1;
     var g='<svg class="vz-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.aria||'')+'"><line x1="0" x2="'+W+'" y1="'+(pt+ih)+'" y2="'+(pt+ih)+'" class="vz-base"/>';
     items.forEach(function(it,i){ var bw=Math.min(o.bw||34,band*0.6), x=band*i+band/2-bw/2, y=pt+ih-(it.v||0)/mx*ih;
-      if(it.v>0) g+=it.proj?'<path d="'+vzColPath(x,y,bw,pt+ih,4)+'" fill="'+VZ.fc+'" fill-opacity="0.5" stroke="'+VZ.s1+'" stroke-width="1.2" stroke-dasharray="3 3"/>':'<path d="'+vzColPath(x,y,bw,pt+ih,4)+'" fill="'+(it.c||VZ.de)+'"/>';
-      g+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" class="vz-lab sm" text-anchor="middle">'+esc(it.t||'')+'</text><text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" class="vz-ax" text-anchor="middle">'+esc(it.l)+'</text>';
+      if(it.v>0) g+=it.proj?'<path d="'+vzColPath(x,y,bw,pt+ih,4)+'" fill="'+VZ.fc+'" fill-opacity="0.5" stroke="'+VZ.s1+
+        '" stroke-width="1.2" stroke-dasharray="3 3"/>':'<path d="'+vzColPath(x,y,bw,pt+ih,4)+'" fill="'+(it.c||VZ.de)+'"/>';
+      g+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(y-6).toFixed(1)+'" class="vz-lab sm" text-anchor="middle">'+esc(it.t||'')+'</text><text x="'+
+        (x+bw/2).toFixed(1)+'" y="'+(H-6)+'" class="vz-ax" text-anchor="middle">'+esc(it.l)+'</text>';
       g+='<rect class="vz-band" x="'+(band*i).toFixed(1)+'" y="0" width="'+band.toFixed(1)+'" height="'+(pt+ih)+'" data-vt="'+vzA(it.tip||{h:it.l,r:[{v:it.t||'',l:''}]})+'" tabindex="0"/>'; });
     return g+'</svg>'; }
 
   // ---------------- METRIC DEFINITIONS: what it is / where it comes from / how to read it ----------------
   var _spend = "What: paid media spend for the selected segment and period.\nSource: spend export of each ad platform, split across segments by each campaign's own lead mix.\nRead: the denominator of every efficiency metric. Judge it against the pipeline and revenue it produced.";
   var _roas = "What: projected lifetime revenue per dollar spent.\nSource: (Realized + Expected revenue) ÷ Spend, credit-weighted.\nRead: above 1.0× recovers the spend. Compare each channel with the blended row.";
-  var _cac = "What: cost to acquire one customer.\nSource: Spend ÷ customers acquired (won accounts, or paying sign-ups for self-serve), credit-weighted.\nRead: must stay under Max CAC (LTV ÷ target ratio).";
+  var _cac = "What: cost to acquire one customer.\nSource: Spend ÷ customers acquired (won accounts, or paying sign-ups for self-serve), credit-weighted. Both sides stop at the last month finance has booked ("+
+    moLabel(BOOKED)+"), so spend whose customers are not booked yet is left out.\nRead: must stay under Max CAC (LTV ÷ target ratio).";
   var _creditTxt = TIERS.map(function(t){ return TIER_NAME[t]+" "+creditPct(t); }).join(" · ");
   var METRIC_DEF = {
     "Total spend":_spend, "Spend":_spend,
     "Leads":"What: form fills tied to a paid campaign.\nSource: CRM campaign members carrying a paid UTM. Workflow signals are not leads.\nRead: pair it with CPL and cost per opp. Cheap leads that never become opps point to poor quality.",
-    "Opps":"What: new-business opportunities tied to paid media, credit-weighted.\nSource: CRM opportunities whose account had a paid touch in the "+CFG.tieDays+" days before creation. "+_creditTxt+".\nRead: the main output for rep-led segments. Watch Cost/Opp and Opp→Win next to it.",
-    "Customers":"What: customers acquired in the period: won accounts, or paying sign-ups for self-serve.\nSource: finance actuals. Accounts that paid for the first time, or came back after a long gap, credited to the touch that tied them.\nRead: the denominator of CAC.",
+    "Opps":"What: new-business opportunities tied to paid media, credit-weighted.\nSource: CRM opportunities whose account had a paid touch in the "+
+      CFG.tieDays+" days before creation. "+_creditTxt+".\nRead: the main output for rep-led segments. Watch Cost/Opp and Opp→Win next to it.",
+    "Customers":"What: customers acquired in the period: won accounts, or paying sign-ups for self-serve.\nSource: finance actuals. "+
+      "Accounts that paid for the first time, or came back after a long gap, credited to the touch that tied them.\nRead: the denominator of CAC.",
+    "Booked spend":"What: spend in the months whose customers finance has booked, through "+moLabel(BOOKED)+
+      ".\nSource: the same spend as elsewhere, cut at that month.\nRead: divide it by Customers to get CAC.",
     "Projected revenue":"What: projected lifetime revenue = Realized + Expected.\nSource: Realized from finance actuals. Expected = run-rate × remaining lifetime.\nRead: a forward projection, not booked cash.",
     "Realized revenue":"What: revenue booked in the period, credit-weighted.\nSource: finance actuals, churned customers included.\nRead: the hard number. Expected is the softer projection on top.",
     "Realized $":"What: revenue booked in the period, credit-weighted.\nSource: finance actuals, churned customers included.\nRead: the hard number. Add Expected $ for lifetime value.",
     "Expected $":"What: modeled future revenue from customers acquired in the period who still pay.\nSource: run-rate × remaining months of lifetime (LTV & Unit Economics tab), customer by customer.\nRead: moves with the lifetime you set.",
     "Blended ROAS":_roas, "Return":_roas,
-    "Cost / value $":"What: spend per dollar of projected lifetime revenue.\nSource: Spend ÷ (Realized + Expected).\nRead: lower is better.",
-    "Cost/Value $":"What: spend per dollar of projected lifetime revenue.\nSource: Spend ÷ (Realized + Expected).\nRead: lower is better. The ranking sorts on it.",
+    "Cost / value $":"What: spend per dollar of projected lifetime revenue.\nSource: Spend ÷ (Realized + Expected). Spend runs to the data cutoff, so it reads high while the last month is not booked.\nRead: lower is better.",
+    "Cost/Value $":"What: spend per dollar of projected lifetime revenue.\nSource: Spend ÷ (Realized + Expected). Spend runs to the data cutoff, so it reads high while the last month is not booked.\nRead: lower is better. The ranking sorts on it.",
     "Cost/Opp":"What: spend per opportunity.\nSource: Spend ÷ opps (credit-weighted).\nRead: lower is better.",
     "Opp→Win":"What: win rate of tied opps.\nSource: won opps ÷ all tied opps (credit-weighted).\nRead: young quarters look low because their deals are still open.",
     "CAC":_cac, "Blended CAC":_cac, "Cost / customer":_cac,
     "CAC headroom":"What: room between CAC and the most you can afford.\nSource: Max CAC − actual CAC.\nRead: negative means over-paying.",
-    "Actual LTV:CAC":"What: gross profit returned per acquisition dollar, by cohort.\nSource: for customers acquired in the period, (realized to date + Expected) × gross margin ÷ spend.\nRead: compare with the target ratio. Recent quarters lean on the projection.",
-    "LTV:CAC":"What: gross profit returned per acquisition dollar, by cohort.\nSource: for customers acquired in the period, (realized to date + Expected) × gross margin ÷ spend.\nRead: compare with the target ratio.",
+    "Actual LTV:CAC":"What: gross profit returned per acquisition dollar, by cohort.\nSource: for customers acquired in the period, (realized to date + Expected) × the gross margin of their own segment, ÷ spend of the booked months.\nRead: compare with the target ratio. Recent quarters lean on the projection.",
+    "LTV:CAC":"What: gross profit returned per acquisition dollar, by cohort.\nSource: for customers acquired in the period, (realized to date + Expected) × the gross margin of their own segment, ÷ spend of the booked months.\nRead: compare with the target ratio.",
     "CAC payback":"What: months of gross profit needed to recover CAC.\nSource: CAC ÷ (monthly revenue per customer × gross margin).\nRead: red when it is longer than the expected lifetime.",
     "Payback":"What: months of gross profit needed to recover CAC.\nSource: CAC ÷ (monthly revenue per customer × gross margin).\nRead: shorter is better.",
     "Max CAC":"What: the most you can afford per customer.\nSource: LTV ÷ target LTV:CAC (LTV & Unit Economics tab).\nRead: your CAC ceiling.",
@@ -943,7 +1075,7 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     "Amount":"What: monthly value of the opportunity.\nSource: CRM amount field.",
     "Credit":"What: attribution credit of the row.\nSource: "+_creditTxt+".\nRead: how much the row counts toward credited totals.",
     "CPL":"What: cost per lead.\nSource: Spend ÷ leads.\nRead: lower is better, next to cost per opp.",
-    "Ad Format":"What: the ad type of the touch.\nSource: ad id in utm_content, else the ad set's other ads, else the channel. Touches with no signal stay Unknown.",
+    "Ad Format":"What: the ad type of the touch.\nSource: ad id in utm_content, else the campaign's main format that quarter. Touches with no signal stay Unknown.",
     "Conversion Pt":"What: the offer the lead converted on.\nSource: CRM campaign type.",
     "Run-rate $/mo":"What: average monthly revenue of the account.\nSource: realized ÷ months with revenue. Zero once churned.\nRead: drives Expected.",
     "Tenure (mo)":"What: months with revenue.\nSource: finance actuals.\nRead: lifetime − tenure = months left in Expected."
@@ -952,15 +1084,16 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
 
   // ================= PERFORMANCE SUMMARY TAB =================
   function renderKPIs(t) {
-    var selfOnly = state.line===SELF, value = t.revenue+t.pipeline, M = _monthMetrics(linesFor(state.line));
+    var selfOnly = state.line===SELF, value = t.revenue+t.pipeline, M = _monthMetrics(linesFor(state.line)), cut = moSel().some(function(m){ return m>BOOKED; });
     var where = segName(state.line)+(chOn()?" · "+chLabel():"")+" · "+qLabel();
     document.getElementById("kpiRow").innerHTML = [
       { l:"Total spend", v:money(t.spend), s:esc(where), tt:moneyExact(t.spend), spark:M.spend },
       { l:"Projected revenue", v:money(value), s:"realized + expected", tt:"realized "+moneyExact(t.revenue)+" + expected "+moneyExact(t.pipeline)+" = "+moneyExact(value), spark:M.projected },
-      { l:"Realized revenue", v:money(t.revenue), s:numf(t.customers)+" customers acquired", tt:moneyExact(t.revenue), spark:M.realized },
+      { l:"Realized revenue", v:money(t.revenue), s:numf(t.customers)+" customers, credit-weighted", tt:moneyExact(t.revenue), spark:M.realized },
       { l:"Blended ROAS", v:x2(t.roas), s:"projected revenue ÷ spend", tt:moneyExact(value)+" ÷ "+moneyExact(t.spend), spark:M.roas },
       { l:"Cost / value $", v:moneyExact(t.cpp,2), s:"spend ÷ projected revenue", tt:moneyExact(t.spend)+" ÷ "+moneyExact(value), spark:M.cpv },
-      { l:selfOnly?"Cost / customer":"Blended CAC", v:money(t.cac), s:"ceiling "+money(CUR_CEIL), tt:moneyExact(t.spend)+" ÷ "+numf(t.customers)+" customers", spark:M.cac }
+      { l:selfOnly?"Cost / customer":"Blended CAC", v:money(t.cac), s:"ceiling "+money(CUR_CEIL)+(cut?" · through "+moLabel(BOOKED):""),
+        tt:moneyExact(t.spendBooked)+" of spend through "+moLabel(BOOKED)+" ÷ "+numf(t.customers)+" customers", spark:M.cac }
     ].map(function (k){
       return '<div class="kpi" title="'+esc(k.tt)+'"><div class="k-label">'+k.l+infoI(k.l)+'</div><div class="k-val">'+k.v+'</div><div class="k-sub">'+k.s+'</div>'+vzSpark(k.spark)+'</div>';
     }).join("");
@@ -978,7 +1111,7 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     { key:"oppWin", label:"Opp→Win", fmt:function(r){return pct(r.oppWin);} },
     { key:"cac", label:"CAC", fmt:function(r){return money(r.cac);} },
     { key:"roas", label:"Return", fmt:function(r){return x2(r.roas);} },
-    { key:"rec", label:"Action" }
+    { key:"rec", label:"Action (cost per value)" }
   ];
   // ad-format sub-rows under a channel, added up from the same detail rows as the raw tables. "Unknown" stays in the
   // channel total without a row of its own. Customers and revenue carry no ad format, so those cells stay empty.
@@ -986,16 +1119,19 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     var by={};
     function at(o){ var f=o.fmt||"Unknown"; return by[f]=by[f]||{ spend:0, leads:0, opps:0, wins:0 }; }
     function take(kind,rows,fn){ rows.forEach(function(o){ if(o.ch===ch&&inSel(o.q)&&stPass(o)&&inLine(segOf(kind,o))) fn(at(o),o); }); }
-    take("spend",SPEND_DETAIL,function(a,o){ a.spend+=o.spend; });
+    take("spend",SPEND_DETAIL,function(a,o){ a.spend+=spendOf(o); });
     take("lead",LEAD_DETAIL,function(a,o){ a.leads+=o.leads; });
     take("opp",OPP_DETAIL,function(a,o){ var w=rowWeight("opp",o); a.opps+=w; if(won(o)) a.wins+=w; });
     var names=Object.keys(by).filter(function(f){ return f!=="Unknown"; }); if(names.length<2) return "";
     return names.sort(function(a,b){ return by[b].spend-by[a].spend; }).map(function(f){
-      var x=by[f], v={ spend:x.spend?money(x.spend):"—", leads:x.leads?numf(x.leads):"—", opps:x.opps?numf(x.opps):"—", costOpp:x.spend&&x.opps?money(x.spend/x.opps):"—", oppWin:x.opps?pct(x.wins/x.opps):"—" };
-      return '<tr class="fmt-sub" data-fp="eff:'+esc(ch)+'"><td><span class="fmt-tag">&#8627; '+esc(f)+'</span></td>'+COLS.slice(1).map(function(c){ return '<td class="metric">'+(v[c.key]||"")+'</td>'; }).join("")+'</tr>';
+      var x=by[f], v={ spend:x.spend?money(x.spend):"—", leads:x.leads?numf(x.leads):"—", opps:x.opps?numf(x.opps):"—",
+        costOpp:x.spend&&x.opps?money(x.spend/x.opps):"—", oppWin:x.opps?pct(x.wins/x.opps):"—" };
+      return '<tr class="fmt-sub" data-fp="eff:'+esc(ch)+'"><td><span class="fmt-tag">&#8627; '+esc(f)+'</span></td>'+
+        COLS.slice(1).map(function(c){ return '<td class="metric">'+(v[c.key]||"")+'</td>'; }).join("")+'</tr>';
     }).join("");
   }
-  function fmtToggle(key){ return ' <button type="button" class="fmt-toggle" data-fmttoggle="'+esc(key)+'" aria-expanded="false" title="Show ad formats" aria-label="Show ad formats">&#9656;</button>'; }
+  function fmtToggle(key){ return ' <button type="button" class="fmt-toggle" data-fmttoggle="'+esc(key)+
+    '" aria-expanded="false" title="Show ad formats" aria-label="Show ad formats">&#9656;</button>'; }
   function renderRank(rows, t) {
     document.getElementById("rankHead").innerHTML = "<tr>"+COLS.map(function (c){
       var on = state.sortKey===c.key;
@@ -1013,10 +1149,12 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     document.getElementById("rankBody").innerHTML = sorted.map(function (r,i){
       var fr = fmtRows(r.channel), rc = rec[r.channel];
       return "<tr>"+COLS.map(function (c){
-        if (c.key==="channel") return '<td>'+(byCost?'<span class="rank-badge'+(i<3?" top":"")+'">'+(i+1)+'</span>':'')+'<span class="ch-name">'+esc(r.channel)+'</span>'+(fr?fmtToggle("eff:"+r.channel):'')+'</td>';
+        if (c.key==="channel") return '<td>'+(byCost?'<span class="rank-badge'+(i<3?" top":"")+'">'+(i+1)+'</span>':'')+'<span class="ch-name">'+
+          esc(r.channel)+'</span>'+(fr?fmtToggle("eff:"+r.channel):'')+'</td>';
         if (c.key==="rec") return '<td><span class="chip '+rc+'">'+REC_LABEL[rc]+'</span></td>';
         if (c.key==="cpp"){ var cls=band(r.cpp,t.cpp,-1), bar=r.cpp!=null?Math.max(6,100-r.cpp/maxCpp*94):0;
-          return '<td class="metric effbar-cell'+cls+'">'+c.fmt(r)+'<div class="effbar"><span style="width:'+bar+'%;background:'+(cls===" cell-good"?"var(--good)":cls?"var(--bad)":"var(--faint)")+'"></span></div></td>'; }
+          return '<td class="metric effbar-cell'+cls+'">'+c.fmt(r)+'<div class="effbar"><span style="width:'+bar+'%;background:'+
+            (cls===" cell-good"?"var(--good)":cls?"var(--bad)":"var(--faint)")+'"></span></div></td>'; }
         var x = c.key==="roas" ? band(r.roas,t.roas,1) : c.key==="costOpp" ? band(r.costOpp,t.costOpp,-1) : c.key==="oppWin" ? band(r.oppWin,t.oppWin,1)
           : c.key==="cac"&&r.cac!=null ? (r.cac>ceilOf(r.channel)?" cell-bad":r.cac<=ceilOf(r.channel)*RULE.cac_efficient?" cell-good":"") : "";
         return '<td class="metric'+x+'">'+c.fmt(r)+'</td>';
@@ -1031,21 +1169,32 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     if(!(t.spend>0)){ el.innerHTML='<p class="muted">No spend in this selection.</p>'; return; }
     function chip(r){ var rc=recommend(r,t); return '<span class="chip '+rc+'">'+REC_LABEL[rc]+'</span>'; }
     function cost(r){ return selfOnly?r.cac:r.costOpp; }
-    items.push('Blended cost per '+unit+' is <b>'+moneyExact(cost(t))+'</b> on <b>'+money(t.spend)+'</b> of spend, '+(selfOnly?'acquiring <b>'+numf(t.customers)+'</b> customers':'producing <b>'+numf(t.opps)+'</b> credited opps')+' and <b>'+money(t.pipeline+t.revenue)+'</b> of realized + expected revenue (<b>'+x2(t.roas)+'</b> return).');
-    if(t.cac!=null&&CUR_CEIL){ var ok=t.cac<=CUR_CEIL; items.push('Blended CAC is <b style="color:var(--'+(ok?'good':'bad')+')">'+moneyExact(t.cac)+'</b> against a ceiling of '+moneyExact(CUR_CEIL)+' (LTV ÷ target ratio): '+(ok?'inside':'<b>over</b>')+' the limit.'); }
+    items.push('Blended cost per '+unit+' is <b>'+moneyExact(cost(t))+'</b> on <b>'+money(selfOnly?t.spendBooked:t.spend)+'</b> of spend'+
+      (selfOnly?' through '+moLabel(BOOKED):'')+', '+
+      (selfOnly?'acquiring <b>'+numf(t.customers)+'</b> customers':'producing <b>'+numf(t.opps)+'</b> credited opps')+' and <b>'+
+      money(t.pipeline+t.revenue)+'</b> of realized + expected revenue (<b>'+x2(t.roas)+'</b> return).');
+    if(t.cac!=null&&CUR_CEIL){ var ok=t.cac<=CUR_CEIL;
+      items.push('Blended CAC is <b style="color:var(--'+(ok?'good':'bad')+')">'+moneyExact(t.cac)+'</b> against a ceiling of '+moneyExact(CUR_CEIL)+
+      ' (LTV ÷ target ratio): '+(ok?'inside':'<b>over</b>')+' the limit.'); }
     // first half of the months in view against the second half, complete months only
     var mos=moSel().filter(function(m){ return m<=BOOKED; }), h=Math.floor(mos.length/2);
     function unitCost(ms){ var s=0,n=0; ms.forEach(function(m){ s+=moSpend(segs,m); n+=selfOnly?moCust(segs,m):moOpps(segs,m); }); return n>0?s/n:null; }
     if(h>=2){ var c1=unitCost(mos.slice(0,h)), c2=unitCost(mos.slice(-h)); if(c1&&c2){ var chg=(c2-c1)/c1*100;
-      items.push('Cost per '+unit+' went <b style="color:var(--'+(chg<0?'good':'bad')+')">'+(chg<0?'down ':'up ')+Math.abs(chg).toFixed(0)+'%</b>, from '+moneyExact(c1)+' in the first '+h+' complete months to '+moneyExact(c2)+' in the last '+h+'.'); } }
+      items.push('Cost per '+unit+' went <b style="color:var(--'+(chg<0?'good':'bad')+')">'+(chg<0?'down ':'up ')+Math.abs(chg).toFixed(0)+
+        '%</b>, from '+moneyExact(c1)+' in the first '+h+' complete months to '+moneyExact(c2)+' in the last '+h+'.'); } }
     var by=function(k){ return rows.filter(function(r){ return recommend(r,t)===k; }).sort(function(a,b){ return a.cpp-b.cpp; }); }, scale=by("scale"), cut=by("cut");
     var priced=rows.filter(function(r){ return cost(r)!=null; }).sort(function(a,b){ return cost(a)-cost(b); });
-    if(scale.length) items.push('<b>Scale:</b> '+scale.slice(0,3).map(function(r){ return esc(r.channel)+' '+chip(r)+(cost(r)!=null?' ('+moneyExact(cost(r))+' per '+unit+')':''); }).join(', ')+', well below the blended cost per value dollar.');
+    if(scale.length) items.push('<b>Scale:</b> '+
+      scale.slice(0,3).map(function(r){ return esc(r.channel)+' '+chip(r)+(cost(r)!=null?' ('+moneyExact(cost(r))+' per '+unit+')':''); }).join(', ')+
+      ', well below the blended cost per value dollar.');
     else if(priced.length) items.push('Lowest cost per '+unit+': <b>'+esc(priced[0].channel)+'</b> at '+moneyExact(cost(priced[0]))+' '+chip(priced[0])+'.');
-    if(cut.length) items.push('<b>Cut or fix:</b> '+cut.slice(0,3).map(function(r){ return esc(r.channel)+' '+chip(r); }).join(', ')+': over the CAC ceiling, returning less than it costs, or spending with no customers.');
+    if(cut.length) items.push('<b>Cut or fix:</b> '+cut.slice(0,3).map(function(r){ return esc(r.channel)+' '+chip(r); }).join(', ')+
+      ': over the CAC ceiling, returning less than it costs, or spending with no customers.');
     if(!selfOnly){ var n={}, credited=0, tot=0; TIERS.forEach(function(k){ n[k]=0; });
       OPP_DETAIL.forEach(function(o){ if(!inLine(segOf("opp",o))||!inSel(o.q)||!ctPass(o)||!mHas(o.match)) return; n[o.match]++; tot++; credited+=CFG.credit[o.match]; });
-      if(tot) items.push('Of '+numf(tot)+' tied opps: '+mSet().map(function(k){ return '<b>'+numf(n[k])+'</b> '+TIER_NAME[k].toLowerCase()+' (&times;'+creditPct(k)+')'; }).join(', ')+' = <b>'+credited.toFixed(1)+' credited opps</b>.'); }
+      if(tot) items.push('Of '+numf(tot)+' tied opps: '+
+        mSet().map(function(k){ return '<b>'+numf(n[k])+'</b> '+TIER_NAME[k].toLowerCase()+' (&times;'+creditPct(k)+')'; }).join(', ')+' = <b>'+
+        credited.toFixed(1)+' credited opps</b>.'); }
     el.innerHTML='<p class="muted">Reading '+_readingStd()+'.</p><ul>'+items.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
   }
   function _readingStd(){ return [segName(state.line), chOn()?chLabel():null, qLabel(), matchLabel(), stageLabel()].filter(Boolean).map(function(p){ return '<b>'+esc(p)+'</b>'; }).join(' · '); }
@@ -1060,7 +1209,8 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     var mos=moSel().filter(function(m){ return m<=BOOKED; });
     function s(fn){ return mos.map(function(m){ return fn(segs,m); }); }
     var sp=s(moSpend), re=s(moRealized), ex=s(moExpected), cu=s(moCust), va=re.map(function(v,i){ return v+ex[i]; });
-    return {spend:sp, realized:re, projected:va, roas:sp.map(function(x,i){ return x>0?va[i]/x:null; }), cpv:sp.map(function(x,i){ return va[i]>0?x/va[i]:null; }), cac:sp.map(function(x,i){ return cu[i]>0?x/cu[i]:null; })};
+    return {spend:sp, realized:re, projected:va, roas:sp.map(function(x,i){ return x>0?va[i]/x:null; }),
+      cpv:sp.map(function(x,i){ return va[i]>0?x/va[i]:null; }), cac:sp.map(function(x,i){ return cu[i]>0?x/cu[i]:null; })};
   }
   // The selected period cut in half by days: second half against first half. Monthly figures are spread evenly over the
   // days they cover. The running month covers only the days up to the cutoff, and customers stop at the last booked month.
@@ -1091,20 +1241,39 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     function fd(t){ var i=iso(t); return _vzDay(i)+(multiY?', '+i.slice(0,4):''); }
     var R=[fd(start)+' to '+fd(mid-DAY), fd(mid)+' to '+fd(end)], many=M.length>12, bw=many?10:(M.length>6?22:30);
     function axl(m){ return !many?moLabel(m).split(' ')[0]:(+m.slice(5,7)-1)%3===0?moLabel(m).split(' ')[0]+' \u2019'+m.slice(2,4):''; }
-    function row2(a,b,d){ return '<div class="pc-row"><span>First half</span><span><b>'+a+'</b></span></div><div class="pc-row"><span>Second half</span><span><b>'+b+'</b> '+_vzChg(d)+'</span></div>'; }
-    function cols(val,fmt,tip,aria){ return vzMiniCols(M.map(function(x){ return {l:axl(x.m),v:val(x),t:many?'':fmt(val(x)),c:x.half===2?VZ.s1:VZ.de,proj:x.partial,tip:{h:moLabel(x.m)+(x.partial?' (to date)':''),r:tip(x)}}; }),{bw:bw,aria:aria}); }
-    var h='<div class="section"><div class="s-head"><div><h2>'+esc(qLabel())+': second half vs first half</h2><div class="s-desc">'+fd(start)+' to '+fd(end)+(toDate?' (data cutoff)':'')+', cut into halves of '+H[0].d+' and '+H[1].d+' days. Follows every filter.</div></div></div><div class="s-body"><div class="vz-pace3">';
-    h+='<div class="vz-pcard st-'+st[1]+'"><div class="pc-l">Spend, second half vs first</div><div class="pc-big">'+_vzPct(dS)+'<small>'+vzM(H[1].s)+'</small></div><div>'+_statusTag(st[1],st[0])+'</div>'+
-      '<div class="pc-txt">Second half: <b>'+vzM(H[1].s)+'</b>, <b>'+vzN(u[1])+'</b> '+unitN+'s'+(cp[1]?' at <b>'+vzM(cp[1])+'</b> each':'')+'. First half: '+vzM(H[0].s)+', '+vzN(u[0])+(cp[0]?' at '+vzM(cp[0]):'')+'.'+(dC!=null?' Cost per '+unitN+' is '+(dC<0?'down ':'up ')+Math.abs(dC).toFixed(0)+'%.':'')+'</div>'+
+    function row2(a,b,d){ return '<div class="pc-row"><span>First half</span><span><b>'+a+
+      '</b></span></div><div class="pc-row"><span>Second half</span><span><b>'+b+'</b> '+_vzChg(d)+'</span></div>'; }
+    function cols(val,fmt,tip,aria){ return vzMiniCols(M.map(function(x){
+      return {l:axl(x.m),v:val(x),t:many?'':fmt(val(x)),c:x.half===2?VZ.s1:VZ.de,proj:x.partial,tip:{
+      h:moLabel(x.m)+(x.partial?' (to date)':''),r:tip(x)}}; }),{bw:bw,aria:aria}); }
+    var h='<div class="section"><div class="s-head"><div><h2>'+esc(qLabel())+': second half vs first half</h2><div class="s-desc">'+fd(start)+' to '+
+      fd(end)+(toDate?' (data cutoff)':'')+', cut into halves of '+H[0].d+' and '+H[1].d+
+      ' days. Follows every filter.</div></div></div><div class="s-body"><div class="vz-pace3">';
+    h+='<div class="vz-pcard st-'+st[1]+'"><div class="pc-l">Spend, second half vs first</div><div class="pc-big">'+_vzPct(dS)+'<small>'+vzM(H[1].s)+
+      '</small></div><div>'+_statusTag(st[1],st[0])+'</div>'+
+      '<div class="pc-txt">Second half: <b>'+vzM(H[1].s)+'</b>, <b>'+vzN(u[1])+'</b> '+unitN+'s'+(cp[1]?' at <b>'+vzM(cp[1])+'</b> each':'')+
+        '. First half: '+vzM(H[0].s)+', '+vzN(u[0])+(cp[0]?' at '+vzM(cp[0]):'')+'.'+
+        (dC!=null?' Cost per '+unitN+' is '+(dC<0?'down ':'up ')+Math.abs(dC).toFixed(0)+'%.':'')+'</div>'+
       (toDate&&!isSS?'<div class="pc-foot">The most recent leads may not have become opps yet, so the second half can still improve.</div>':'')+'</div>';
-    h+='<div class="vz-pcard"><div class="pc-l">Spend by month</div>'+cols(function(x){ return x.s; },vzM,function(x){ return [{v:vzM(x.s),l:'spend'},{v:vzN(x.u),l:unitN+'s'},{v:vzM(per(x.s,x.u)),l:'cost per '+unitN}]; },'Spend by month')+row2(vzM(H[0].s),vzM(H[1].s),dS)+
+    h+='<div class="vz-pcard"><div class="pc-l">Spend by month</div>'+
+      cols(function(x){ return x.s; },vzM,function(x){
+      return [{v:vzM(x.s),l:'spend'},{v:vzN(x.u),l:unitN+'s'},{v:vzM(per(x.s,x.u)),l:'cost per '+unitN}]; },'Spend by month')+
+      row2(vzM(H[0].s),vzM(H[1].s),dS)+
       '<div class="pc-note">Gray = first half, blue = second half'+(M.some(function(x){ return x.partial; })?', dashed = month to date':'')+'.</div></div>';
-    h+='<div class="vz-pcard"><div class="pc-l">'+(isSS?'New customers':'Opps (credited)')+' by month</div>'+cols(function(x){ return x.u; },vzN,function(x){ return [{v:vzN(x.u),l:unitN+'s'},{v:vzM(per(x.s,x.u)),l:'cost per '+unitN}]; },unitN+'s by month')+row2(vzN(u[0]),vzN(u[1]),dU)+
+    h+='<div class="vz-pcard"><div class="pc-l">'+(isSS?'New customers':'Opps (credited)')+' by month</div>'+
+      cols(function(x){ return x.u; },vzN,function(x){
+      return [{v:vzN(x.u),l:unitN+'s'},{v:vzM(per(x.s,x.u)),l:'cost per '+unitN}]; },unitN+'s by month')+row2(vzN(u[0]),vzN(u[1]),dU)+
       '<div class="pc-note">Cost per '+unitN+': '+vzM(cp[0])+' &rarr; '+vzM(cp[1])+' '+_vzChg(dC,false)+'</div></div></div>';
-    h+='<div class="vz-block" style="margin-bottom:4px"><div class="tbl-scroll"><table class="grid nosort"><thead><tr><th style="text-align:left">Half</th><th style="text-align:left">Dates</th><th>Days</th><th>Spend</th><th>Spend / day</th>'+(isSS?'':'<th>Opps (credited)</th><th>Cost per opp</th>')+'<th>New customers</th><th>Cost per customer</th></tr></thead><tbody>'+
-      [0,1].map(function(i){ var x=H[i]; return '<tr><td style="text-align:left">'+(i?'Second':'First')+'</td><td style="text-align:left">'+R[i]+'</td>'+[x.d,vzM(x.s),vzM(x.s/x.d)].concat(isSS?[]:[vzN(x.o),vzM(cp[i])]).concat([vzN(x.c),vzM(cc[i])]).map(function(v){ return '<td class="metric">'+v+'</td>'; }).join('')+'</tr>'; }).join('')+
-      '<tr class="vz-total"><td style="text-align:left">Change</td><td></td><td></td>'+[_vzChg(dS),''].concat(isSS?[]:[_vzChg(dU),_vzChg(dC,false)]).concat([_vzChg(chg(H[1].c,H[0].c)),_vzChg(chg(cc[1],cc[0]),false)]).map(function(v){ return '<td class="metric">'+v+'</td>'; }).join('')+'</tr>'+
-      '</tbody></table></div>'+(isSS?'':'<div class="pc-note" style="margin-top:6px">Customers are booked through '+moLabel(BOOKED)+', and cost per customer uses the spend of those months only. Customers trail opps: some of the second half\u2019s deals are still open.</div>')+'</div>';
+    h+='<div class="vz-block" style="margin-bottom:4px"><div class="tbl-scroll"><table class="grid nosort"><thead><tr><th style="text-align:left">Half</th><th style="text-align:left">Dates</th><th>Days</th><th>Spend</th><th>Spend / day</th>'+
+      (isSS?'':'<th>Opps (credited)</th><th>Cost per opp</th>')+'<th>New customers</th><th>Cost per customer</th></tr></thead><tbody>'+
+      [0,1].map(function(i){ var x=H[i]; return '<tr><td style="text-align:left">'+(i?'Second':'First')+'</td><td style="text-align:left">'+R[i]+
+        '</td>'+[x.d,vzM(x.s),vzM(x.s/x.d)].concat(isSS?[]:[vzN(x.o),vzM(cp[i])]).concat([vzN(x.c),vzM(cc[i])]).map(function(v){
+        return '<td class="metric">'+v+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '<tr class="vz-total"><td style="text-align:left">Change</td><td></td><td></td>'+
+        [_vzChg(dS),''].concat(isSS?[]:[_vzChg(dU),_vzChg(dC,false)]).concat([_vzChg(chg(H[1].c,H[0].c)),
+        _vzChg(chg(cc[1],cc[0]),false)]).map(function(v){ return '<td class="metric">'+v+'</td>'; }).join('')+'</tr>'+
+      '</tbody></table></div>'+(isSS?'':'<div class="pc-note" style="margin-top:6px">Customers are booked through '+moLabel(BOOKED)+
+        ', and cost per customer uses the spend of those months only. Customers trail opps: some of the second half\u2019s deals are still open.</div>')+'</div>';
     el.innerHTML=h+'</div></div>';
   }
   function _statusTag(ac,txt){ return '<span class="vz-act '+ac+'">'+{good:'&#9650;',bad:'&#10005;',warn:'&#9670;',mut:'&#9679;'}[ac]+' '+esc(txt)+'</span>'; }
@@ -1123,26 +1292,32 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     var nowExp=mos.map(function(m){ var i=fMos.indexOf(m); return i>=0?fExp[i]:0; }), hasNow=nowExp.some(function(v){ return v>0; });
     var keep=fMos.map(function(m){ return m>MONTHS[MONTHS.length-1]; }); fExp=fExp.filter(function(_,i){ return keep[i]; }); fMos=fMos.filter(function(_,i){ return keep[i]; });
     document.getElementById("trendTitle").textContent="Spend, revenue"+(hasOpp?", cost per customer and cost per opp":" and cost per customer")+" by month";
-    document.getElementById("trendDesc").innerHTML="Revenue is what customers acquired through paid media since "+moLabel(MONTHS[0])+" booked in each month. The forecast covers every one of them who still pays, whatever the period. Hover a month for its figures.";
+    document.getElementById("trendDesc").innerHTML="Revenue is what customers acquired through paid media since "+moLabel(MONTHS[0])+
+      " booked in each month. The forecast covers every one of them who still pays, whatever the period. Hover a month for its figures.";
     var W=Math.max(320,Math.round(el.clientWidth||900));
     var h='<div class="vz-block"><div class="vz-h">Ad spend, with revenue from paid-acquired customers stacked on top</div>'+
       vzLegend([{c:VZ.de,l:'Ad spend'},{c:VZ.s1,l:'Revenue, paid-acquired customers'}].concat((fMos.length||hasNow)?[{c:VZ.fc,l:'Expected revenue (forecast)'}]:[]))+
-      vzCols({w:W,h:260,stack:true,cats:mos,series:[{name:'Ad spend',c:VZ.de,vals:spend},{name:'Revenue, paid-acquired',c:VZ.s1,vals:realized}].concat(hasNow?[{name:'Expected revenue (month not booked yet)',c:VZ.fc,vals:nowExp}]:[]),
+      vzCols({w:W,h:260,stack:true,cats:mos,series:
+        [{name:'Ad spend',c:VZ.de,vals:spend},{name:'Revenue, paid-acquired',c:VZ.s1,vals:realized}].concat(hasNow?
+        [{name:'Expected revenue (month not booked yet)',c:VZ.fc,vals:nowExp}]:[]),
         fc:fMos.length?{name:'Expected revenue',c:VZ.fc,cats:fMos,vals:fExp}:null,
         tipExtra:function(i){ return [{v:spend[i]>0?x2((realized[i]+nowExp[i])/spend[i]):'—',l:nowExp[i]?'expected revenue ÷ spend to date':'revenue ÷ spend'}]; },
         aria:'Monthly ad spend and revenue from paid-acquired customers'})+'</div>';
     var cSer=[{name:'Cost per new customer',c:VZ.s1,vals:cpcS}].concat(hasOpp?[{name:'Cost per opp',c:VZ.s2,vals:cpoS}]:[]);
     h+='<div class="vz-block" style="margin-bottom:6px"><div class="vz-h">Cost per new customer'+(hasOpp?' and cost per opp':'')+'</div>'+
-      '<div class="vz-sub">The same monthly spend, divided by new customers'+(hasOpp?' and by credited opps. Opps are measured against all the spend in view, because sign-up campaigns source them too':'')+'.</div>'+
+      '<div class="vz-sub">The same monthly spend, divided by new customers'+
+        (hasOpp?' and by credited opps. Opps are measured against all the spend in view, because sign-up campaigns source them too':'')+'.</div>'+
       vzLegend(cSer.map(function(x){ return {c:x.c,l:x.name,line:1}; }).concat(CUR_CEIL?[{dash:1,l:'CAC ceiling '+vzM(CUR_CEIL)}]:[]))+
       vzLine({id:'trB',w:W,h:230,cats:mos,series:cSer,area:!hasOpp,ref:CUR_CEIL?{v:CUR_CEIL,label:'CAC ceiling '+vzM(CUR_CEIL)}:null,
-        tipExtra:function(i){ return [{v:vzM(spend[i]),l:'spend'},{v:numf(custN[i]),l:'new customers'}].concat(hasOpp?[{v:numf(oppsN[i]),l:'opps'}]:[]); },
+        tipExtra:function(i){ return [{v:vzM(spend[i]),l:'spend'},{v:mos[i]>BOOKED?'not booked yet':numf(custN[i]),l:'new customers'}].concat(hasOpp?[{v:numf(oppsN[i]),l:'opps'}]:[]); },
         aria:'Monthly cost per new customer'+(hasOpp?' and cost per opp':'')})+'</div>';
     h+=vzTable(['Month','Ad spend','Revenue (paid-acquired)','Revenue ÷ spend','New customers','Cost per customer'].concat(hasOpp?['Opps','Cost per opp']:[]),
-      mos.map(function(m,i){ return [moLabel(m),moneyExact(spend[i]),moneyExact(realized[i]),spend[i]>0?x2(realized[i]/spend[i]):'—',numf(custN[i]),moneyExact(cpcS[i])].concat(hasOpp?[numf(oppsN[i]),moneyExact(cpoS[i])]:[]); }));
+      mos.map(function(m,i){ return [moLabel(m),moneyExact(spend[i])].concat(m>BOOKED?['—','—','—']:
+        [moneyExact(realized[i]),spend[i]>0?x2(realized[i]/spend[i]):'—',numf(custN[i])]).concat([moneyExact(cpcS[i])]).concat(hasOpp?
+        [numf(oppsN[i]),moneyExact(cpoS[i])]:[]); }));
     el.innerHTML=h;
     var act=0, tot=0; REV_DETAIL.forEach(function(o){ if(!inSel(o.q)||!ctPass(o)||segs.indexOf(segOf("rev",o))<0) return; var w=rowWeight("rev",o); tot+=w; if(o.st==="Active") act+=w; });
-    document.getElementById("trendCustNote").innerHTML=tot?numf(tot)+' customers acquired in the period · <b>'+Math.round(act/tot*100)+'%</b> still active':'';
+    document.getElementById("trendCustNote").innerHTML=tot?numf(tot)+' customers acquired in the period, credit-weighted · <b>'+Math.round(act/tot*100)+'%</b> still active':'';
   }
 
   // ---- audit tables: opportunities (rep-led segments), self-serve customers, all customers. One is shown at a time ----
@@ -1153,22 +1328,36 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     opp: { rows:function(){ return OPP_DETAIL.filter(function(o){ return segOf("opp",o)!==SELF; }); }, kind:"opp", noun:"opps", sort:{key:"amt",dir:-1}, open:false, status:"",
       pass:function(o,v){ return !v||(v==="won"?won(o):v==="lost"?lost(o):!won(o)&&!lost(o)); },
       first:function(a,b){ return won(b)-won(a)||b.amt-a.amt; },
-      cols:[ {key:"n",label:"Opportunity",cell:_td}, {key:"seg",label:"Segment"}, {key:"ch",label:"Channel",cell:_tc}, {key:"match",label:"Match",cell:_tp}, {key:"src",label:"UTM source",cell:_tp}, {key:"med",label:"UTM medium",cell:_tp},
+      cols:[ {key:"n",label:"Opportunity",cell:_td}, {key:"seg",label:"Segment"}, {key:"ch",label:"Channel",cell:_tc}, {
+        key:"match",label:"Match",cell:_tp}, {key:"src",label:"UTM source",cell:_tp}, {key:"med",label:"UTM medium",cell:_tp},
         {key:"camp",label:"Campaign",cell:_td}, {key:"cp",label:"Conversion pt",cell:_tp}, {key:"amt",label:"Amount",num:true}, {key:"st",label:"Stage",cell:_tp}, {key:"q",label:"Qtr",cell:_tp} ],
       sum:function(r){ var w=r.filter(won); function a(x){ return money(x.reduce(function(s,o){ return s+o.amt; },0)); }
-        return "<b>"+numf(r.length)+"</b> opps · <b>"+a(r)+"</b> per month in pipeline · <b>"+numf(w.length)+"</b> won ("+a(w)+" per month). Each is tied to an account with paid activity in the "+CFG.tieDays+" days before it was created.<br><span class=\"faint\"><b>primary</b> = its primary contact filled a paid form · <b>account-only</b> = somebody else at the account did · <b>influenced</b> = only workflow signals at the account.</span>"; } },
-    self: { rows:function(){ return SELF_DETAIL.filter(function(o){ return segOf("rev",o)===SELF; }); }, kind:"rev", noun:"customers", sort:{key:"rev",dir:-1}, open:false, status:"", pass:ST("active","churned"), first:function(a,b){ return b.rev-a.rev; },
-      cols:[ {key:"n",label:"Customer",cell:_td}, {key:"ch",label:"Channel",cell:_tc}, {key:"src",label:"UTM source",cell:_tp}, {key:"med",label:"UTM medium",cell:_tp}, {key:"camp",label:"Campaign",cell:_td}, {key:"cp",label:"Conversion pt",cell:_tp},
+        return "<b>"+numf(r.length)+"</b> opps · <b>"+a(r)+"</b> per month in pipeline · <b>"+numf(w.length)+"</b> won ("+a(w)+
+          " per month). Each is tied to an account with paid activity in the "+CFG.tieDays+
+          " days before it was created.<br><span class=\"faint\"><b>primary</b> = its primary contact filled a paid form · <b>account-only</b> = somebody else at the account did · <b>influenced</b> = only workflow signals at the account.</span>"; } },
+    self: { rows:function(){ return SELF_DETAIL.filter(function(o){ return segOf("rev",o)===SELF; }); }, kind:"rev", noun:"customers", sort:{
+      key:"rev",dir:-1}, open:false, status:"", pass:ST("active","churned"), first:function(a,b){ return b.rev-a.rev; },
+      cols:[ {key:"n",label:"Customer",cell:_td}, {key:"ch",label:"Channel",cell:_tc}, {key:"src",label:"UTM source",cell:_tp}, {
+        key:"med",label:"UTM medium",cell:_tp}, {key:"camp",label:"Campaign",cell:_td}, {key:"cp",label:"Conversion pt",cell:_tp},
         {key:"rev",label:"Revenue",num:true}, {key:"st",label:"Status",cell:_tp}, {key:"q",label:"Acq. qtr",cell:_tp} ],
-      sum:function(r){ return "<b>"+numf(r.length)+"</b> self-serve customers · <b>"+money(r.reduce(function(s,o){ return s+o.rev; },0))+"</b> realized to date · <b>"+numf(r.filter(function(o){ return o.st==="Active"; }).length)+"</b> still active. Paid sign-ups with no opportunity."; } },
-    rev: { rows:function(){ return REV_DETAIL; }, kind:"rev", noun:"customers", sort:{key:"realized",dir:-1}, open:false, status:"", pass:ST("active","churned"), first:function(a,b){ return b.realized-a.realized; },
-      cols:[ {key:"n",label:"Customer",cell:_td}, {key:"seg",label:"Segment"}, {key:"ch",label:"Channel",cell:_tc}, {key:"cp",label:"Conversion pt",cell:_tp}, {key:"realized",label:"Realized $",num:true}, {key:"expected",label:"Expected $",num:true}, {key:"st",label:"Status",cell:_tp}, {key:"q",label:"Acq. qtr",cell:_tp} ],
+      sum:function(r){ return "<b>"+numf(r.length)+"</b> self-serve customers · <b>"+money(r.reduce(function(s,o){ return s+o.rev; },0))+
+        "</b> realized to date · <b>"+numf(r.filter(function(o){ return o.st==="Active"; }).length)+
+        "</b> still active. Paid sign-ups with no opportunity."; } },
+    rev: { rows:function(){ return REV_DETAIL; }, kind:"rev", noun:"customers", sort:{
+      key:"realized",dir:-1}, open:false, status:"", pass:ST("active","churned"), first:function(a,b){ return b.realized-a.realized; },
+      cols:[ {key:"n",label:"Customer",cell:_td}, {key:"seg",label:"Segment"}, {key:"ch",label:"Channel",cell:_tc}, {
+        key:"cp",label:"Conversion pt",cell:_tp}, {key:"realized",label:"Realized $",num:true}, {key:"expected",label:"Expected $",num:true}, {
+        key:"st",label:"Status",cell:_tp}, {key:"q",label:"Acq. qtr",cell:_tp} ],
       sum:function(r){ function a(f){ return money(r.reduce(function(s,o){ return s+f(o); },0)); }
-        return "<b>"+numf(r.length)+"</b> customers across the segments in view · <b>"+a(function(o){ return o.realized; })+"</b> realized to date · <b>"+a(expOf)+"</b> expected · <b>"+numf(r.filter(function(o){ return o.st==="Active"; }).length)+"</b> active. Amounts are before attribution credit."; } }
+        return "<b>"+numf(r.length)+"</b> customers across the segments in view · <b>"+a(function(o){ return o.realized; })+
+          "</b> realized to date · <b>"+a(expOf)+"</b> expected · <b>"+numf(r.filter(function(o){ return o.st==="Active"; }).length)+
+          "</b> active. Amounts are before attribution credit."; } }
   };
   function colVal(kind,key,o){ return key==="expected"?expOf(o):key==="seg"?segOf(kind,o):key==="credit"?rowCredit(kind,o):key==="fmt"?(o.fmt||"Unknown"):o[key]; }
   function rowCredit(kind,o){ return (segOf(kind,o)===SELF||o.match==="self-serve")?CFG.credit.primary:CFG.credit[o.match]; }
-  function sortRows(rows,kind,col,dir){ return rows.sort(function(a,b){ var x=colVal(kind,col.key,a), y=colVal(kind,col.key,b); return dir*(col.num?(x||0)-(y||0):String(x==null?"":x).localeCompare(String(y==null?"":y))); }); }
+  function sortRows(rows,kind,col,dir){ return rows.sort(function(a,b){
+    var x=colVal(kind,col.key,a), y=colVal(kind,col.key,b);
+    return dir*(col.num?(x||0)-(y||0):String(x==null?"":x).localeCompare(String(y==null?"":y))); }); }
   function renderAudit(id){
     var A=AUD[id], body=document.getElementById(id+"AuditBody");
     var rows=A.rows().filter(function(o){ return inLine(segOf(A.kind,o))&&inSel(o.q)&&ctPass(o)&&rowWeight(A.kind,o)>0&&A.pass(o,A.status); });
@@ -1177,7 +1366,9 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     document.getElementById(id+"AuditSummary").innerHTML=rows.length?A.sum(rows):"No "+A.noun+" match these filters.";
     // collapsed: the five that matter most. Expanded: every row in the chosen order
     var shown=A.open?sortRows(rows,A.kind,A.cols.filter(function(c){ return c.key===A.sort.key; })[0],A.sort.dir):rows.sort(A.first).slice(0,5);
-    body.innerHTML=shown.map(function(o){ return "<tr>"+A.cols.map(function(c){ return c.num?_tm(money(colVal(A.kind,c.key,o))):c.key==="seg"?'<td>'+pill(segOf(A.kind,o))+'</td>':c.cell(o[c.key]); }).join("")+"</tr>"; }).join("")||'<tr><td colspan="'+A.cols.length+'" class="empty">No '+A.noun+' match these filters.</td></tr>';
+    body.innerHTML=shown.map(function(o){ return "<tr>"+
+      A.cols.map(function(c){ return c.num?_tm(money(colVal(A.kind,c.key,o))):c.key==="seg"?'<td>'+pill(segOf(A.kind,o))+'</td>':c.cell(o[c.key]);
+      }).join("")+"</tr>"; }).join("")||'<tr><td colspan="'+A.cols.length+'" class="empty">No '+A.noun+' match these filters.</td></tr>';
     document.getElementById(id+"ToggleWrap").innerHTML=rows.length>5?'<button class="btn wide" data-toggle="'+id+'">'+(A.open?"▲ Show top 5":"▼ Show all "+numf(rows.length)+" "+A.noun)+'</button>':'';
   }
   function auditVisibility(){
@@ -1204,7 +1395,7 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function offerBreak(ch) {
     var A=POINTS.map(function(){ return { spend:0, leads:0, opps:0, pipeline:0, revenue:0 }; });
     function take(kind,rows,fn){ rows.forEach(function(o){ if(o.ch===ch&&stPass(o)&&inLine(segOf(kind,o))) fn(A[cpIdx(o.cp)],o); }); }
-    take("spend",SPEND_DETAIL,function(a,o){ if(inSel(o.q)) a.spend+=o.spend; });
+    take("spend",SPEND_DETAIL,function(a,o){ if(inSel(o.q)) a.spend+=spendOf(o); });
     take("lead",LEAD_DETAIL,function(a,o){ if(inSel(o.q)) a.leads+=o.leads; });
     take("opp",OPP_DETAIL,function(a,o){ if(inSel(o.q)){ var w=rowWeight("opp",o); a.opps+=w; a.pipeline+=w*o.amt; } });
     take("rev",REV_DETAIL,function(a,o){ var w=rowWeight("rev",o); for(var m in o.rm) if(inSel(moQ(m))) a.revenue+=w*o.rm[m]; });
@@ -1227,10 +1418,13 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
           return '<td class="metric grp muted-cell">'+(v?o.magFmt(v):"—")+'</td><td></td>'; }).join("")+'</tr>'; }).join("");
       return '<tr><td><span class="ch-name">'+esc(d.ch)+'</span>'+(subs?fmtToggle(o.mag+":"+d.ch):'')+'</td>'+d.cells.map(function (c,i){
         var v=c[o.met], mean=col[i].reduce(function(s,x){ return s+x; },0)/(col[i].length||1);
-        return '<td class="metric grp muted-cell">'+(c[o.mag]?o.magFmt(c[o.mag]):"—")+'</td><td class="metric'+(col[i].length>1?band(v,mean,isMax?1:-1):"")+'">'+(v!=null?o.metFmt(v)+(v===rowBest?' ★':''):"—")+'</td>';
+        return '<td class="metric grp muted-cell">'+(c[o.mag]?o.magFmt(c[o.mag]):"—")+'</td><td class="metric'+
+          (col[i].length>1?band(v,mean,isMax?1:-1):"")+'">'+(v!=null?o.metFmt(v)+(v===rowBest?' ★':''):"—")+'</td>';
       }).join("")+'</tr>'+subs;
     }).join("");
-    h+='</tbody><tfoot><tr class="ftot"><td>Total</td>'+N.map(function(i){ return '<td class="metric grp">'+o.magFmt(data.reduce(function(s,d){ return s+d.cells[i][o.mag]; },0))+'</td><td></td>'; }).join("")+'</tr>';
+    h+='</tbody><tfoot><tr class="ftot"><td>Total</td>'+
+      N.map(function(i){ return '<td class="metric grp">'+o.magFmt(data.reduce(function(s,d){ return s+d.cells[i][o.mag]; },0))+
+      '</td><td></td>'; }).join("")+'</tr>';
     return h+'<tr class="fbest"><td>Best channel</td>'+N.map(function (i){ var b=best(col[i]), w=b!=null&&data.filter(function(d){ return d.cells[i][o.met]===b; })[0];
       return '<td class="grp" colspan="2" style="text-align:left">'+(w?'<span class="chip strong">'+esc(w.ch)+' · '+o.metFmt(b)+'</span>':'—')+'</td>'; }).join("")+'</tr></tfoot></table>';
   }
@@ -1244,13 +1438,23 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     return A;
   }
   var SO = [
-    { id:"so-leads", title:"Leads: volume and CPL by conversion point", desc:"Paid leads by channel and conversion point, with cost per lead. ★ = the channel's cheapest point. Open a channel to see its ad formats.", mag:"leads", magLabel:"Leads", magFmt:numf, met:"cpl", metLabel:"CPL", metFmt:money, best:"min", fmtSource:"leads" },
-    { id:"so-opps", title:"Opportunities: volume and cost per opp by conversion point", desc:"Credited opps and cost per opp. ★ = the channel's lowest cost per opp. Self-serve has no opps.", mag:"opps", magLabel:"Opps", magFmt:function(v){ return v<10?v.toFixed(1):numf(v); }, met:"costOpp", metLabel:"Cost/Opp", metFmt:money, best:"min", fmtSource:"opps" },
-    { id:"so-pipe", title:"Pipeline: monthly value and cost per pipeline $ by conversion point", desc:"Credited monthly value of the opps created, and spend per dollar of it.", mag:"pipeline", magLabel:"Pipeline", magFmt:money, met:"costPipe", metLabel:"Cost/Pipe", metFmt:function(v){ return moneyExact(v,2); }, best:"min", fmtSource:"pipeline" },
-    { id:"so-return", title:"Return: revenue and ROAS by conversion point", desc:"Revenue booked in the period by customers who came through each point, over its spend. ★ = the channel's highest return.", mag:"revenue", magLabel:"Revenue", magFmt:money, met:"roas", metLabel:"Return", metFmt:x2, best:"max", fmtSource:"wonamt" }
+    { id:"so-leads", title:"Leads: volume and CPL by conversion point",
+      desc:"Paid leads by channel and conversion point, with cost per lead. ★ = the channel's cheapest point. Open a channel to see its ad formats.",
+      mag:"leads", magLabel:"Leads", magFmt:numf, met:"cpl", metLabel:"CPL", metFmt:money, best:"min", fmtSource:"leads" },
+    { id:"so-opps", title:"Opportunities: volume and cost per opp by conversion point",
+      desc:"Credited opps and cost per opp. ★ = the channel's lowest cost per opp. Self-serve has no opps.", mag:"opps", magLabel:"Opps",
+      magFmt:function(v){ return v<10?v.toFixed(1):numf(v); }, met:"costOpp", metLabel:"Cost/Opp", metFmt:money, best:"min", fmtSource:"opps" },
+    { id:"so-pipe", title:"Pipeline: monthly value and cost per pipeline $ by conversion point",
+      desc:"Credited monthly value of the opps created, and spend per dollar of it.", mag:"pipeline", magLabel:"Pipeline", magFmt:money,
+      met:"costPipe", metLabel:"Cost/Pipe", metFmt:function(v){ return moneyExact(v,2); }, best:"min", fmtSource:"pipeline" },
+    { id:"so-return", title:"Return: revenue and ROAS by conversion point",
+      desc:"Revenue booked in the period by customers who came through each point, over its spend. Spend runs to the data cutoff, revenue to the last booked month. ★ = the channel's highest return.",
+      mag:"revenue", magLabel:"Revenue", magFmt:money, met:"roas", metLabel:"Return", metFmt:x2, best:"max", fmtSource:"wonamt" }
   ];
   function buildStageOffer() {
-    document.getElementById("tab-stageoffer").innerHTML = SO.map(function(o){ return '<div class="section" style="margin-bottom:18px"><div class="s-head"><div><h2>'+o.title+'</h2><div class="s-desc">'+o.desc+'</div></div></div><div class="s-body"><div class="tbl-scroll" id="'+o.id+'"></div></div></div>'; }).join("")+'<div id="soIns"></div>';
+    document.getElementById("tab-stageoffer").innerHTML = SO.map(function(o){
+      return '<div class="section" style="margin-bottom:18px"><div class="s-head"><div><h2>'+o.title+'</h2><div class="s-desc">'+o.desc+
+      '</div></div></div><div class="s-body"><div class="tbl-scroll" id="'+o.id+'"></div></div></div>'; }).join("")+'<div id="soIns"></div>';
   }
   function soUpdate() {
     var data=currentRows().map(function(r){ return { ch:r.channel, cells:offerBreak(r.channel) }; });
@@ -1258,18 +1462,24 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     soInsights(data);
   }
   function soInsights(data){
-    var A=POINTS.map(function(n,i){ var a={n:n,spend:0,leads:0,opps:0,revenue:0}; data.forEach(function(d){ ["spend","leads","opps","revenue"].forEach(function(f){ a[f]+=d.cells[i][f]; }); }); return a; }), T={spend:0,opps:0};
+    var A=POINTS.map(function(n,i){ var a={n:n,spend:0,leads:0,opps:0,revenue:0};
+      data.forEach(function(d){ ["spend","leads","opps","revenue"].forEach(function(f){ a[f]+=d.cells[i][f]; }); }); return a; }), T={spend:0,opps:0};
     A.forEach(function(a){ T.spend+=a.spend; T.opps+=a.opps; });
     var box=document.getElementById("soIns"), items=[]; if(!(T.spend>0)){ box.innerHTML=""; return; }
     function rank(ok,f){ return A.filter(ok).sort(function(a,b){ return f(a)-f(b); }); }
-    var cpo=rank(function(a){ return a.opps>=RULE.min_opps&&a.spend>0; },function(a){ return a.spend/a.opps; }), cpl=rank(function(a){ return a.leads>=RULE.min_leads&&a.spend>0; },function(a){ return a.spend/a.leads; }), ret=rank(function(a){ return a.spend>=RULE.min_spend; },function(a){ return -a.revenue/a.spend; });
-    if(cpo.length){ var b=cpo[0], w=cpo[cpo.length-1]; items.push('<b>Cheapest opps come from '+esc(b.n)+'</b> at <b>'+moneyExact(b.spend/b.opps)+'</b> each'+(cpo.length>1?', against '+moneyExact(w.spend/w.opps)+' through '+esc(w.n):'')+'.'); }
+    var cpo=rank(function(a){ return a.opps>=RULE.min_opps&&a.spend>0; },function(a){ return a.spend/a.opps; }),
+      cpl=rank(function(a){ return a.leads>=RULE.min_leads&&a.spend>0; },function(a){ return a.spend/a.leads; }),
+      ret=rank(function(a){ return a.spend>=RULE.min_spend; },function(a){ return -a.revenue/a.spend; });
+    if(cpo.length){ var b=cpo[0], w=cpo[cpo.length-1];
+      items.push('<b>Cheapest opps come from '+esc(b.n)+'</b> at <b>'+moneyExact(b.spend/b.opps)+'</b> each'+
+      (cpo.length>1?', against '+moneyExact(w.spend/w.opps)+' through '+esc(w.n):'')+'.'); }
     if(cpl.length) items.push('Lowest cost per lead: <b>'+esc(cpl[0].n)+'</b> at '+moneyExact(cpl[0].spend/cpl[0].leads)+'. Read it next to cost per opp.');
     if(ret.length&&ret[0].revenue>0) items.push('Best return: <b>'+esc(ret[0].n)+'</b> at <b>'+x2(ret[0].revenue/ret[0].spend)+'</b> of realized revenue per dollar.');
     if(T.opps>0){ var gap=A.map(function(a){ return {n:a.n, ss:a.spend/T.spend*100, os:a.opps/T.opps*100}; }).sort(function(a,b){ return (b.ss-b.os)-(a.ss-a.os); }), hi=gap[0], lo=gap[gap.length-1];
       if(hi.ss-hi.os>=RULE.point_gap) items.push('<b>Over-funded for its opps:</b> '+esc(hi.n)+' takes <b>'+hi.ss.toFixed(0)+'%</b> of spend and produces '+hi.os.toFixed(0)+'% of opps.');
       if(lo.os-lo.ss>=RULE.point_gap) items.push('<b>Under-funded:</b> '+esc(lo.n)+' produces <b>'+lo.os.toFixed(0)+'%</b> of opps on '+lo.ss.toFixed(0)+'% of spend.'); }
-    box.innerHTML=items.length?'<div class="section ins-card"><div class="s-head"><div><h2>What the data says</h2><div class="s-desc">Generated from the current view.</div></div></div><div class="ins"><p class="muted">Reading '+_readingStd()+'.</p><ul>'+items.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></div></div>':'';
+    box.innerHTML=items.length?'<div class="section ins-card"><div class="s-head"><div><h2>What the data says</h2><div class="s-desc">Generated from the current view.</div></div></div><div class="ins"><p class="muted">Reading '+
+      _readingStd()+'.</p><ul>'+items.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul></div></div>':'';
   }
 
   // ================= RAW DATA TAB: the four source tables every number is built from =================
@@ -1279,30 +1489,48 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     spend:{ title:"1 · Spend", noun:"spend rows", mag:"spend", rows:SPEND_DETAIL, filters:["seg","ch","fmt","cp","q"], search:["camp"],
       cols:L_DIM.concat([ L_UTM[0], { key:"q", label:"Quarter" }, { key:"spend", label:"Spend", num:true } ]),
       desc:"Ad spend by segment, channel, ad format, conversion point, campaign and quarter.",
-      note:"Each campaign's quarter is split across segments and conversion points by its own leads, to the cent. Monthly charts keep the built segments when you reclassify a row here." },
+      note:"Each campaign's quarter is split across segments and conversion points by its own leads, to the cent. These are the built rows: numbers typed under Edit data do not change them." },
     lead:{ title:"2 · Leads", noun:"lead groups", mag:"leads", rows:LEAD_DETAIL, filters:["seg","ch","fmt","cp","q"], search:["camp","src","term","content"],
       cols:L_DIM.concat(L_UTM).concat([ { key:"q", label:"Qtr" }, { key:"leads", label:"Leads", num:true, count:true } ]),
       desc:"Form fills only, grouped by segment, channel, ad format, conversion point, UTM values and quarter.",
       note:"Grouped rather than one row per lead: the count is the measure." },
     opp:{ title:"3 · Opportunities", noun:"opportunities", mag:"amt", rows:OPP_DETAIL, filters:["seg","ch","fmt","cp","match","st","q"], search:["n","camp","src","term","content"],
-      cols:[ { key:"n", label:"Opportunity" } ].concat(L_DIM).concat([ { key:"match", label:"Attribution" }, { key:"credit", label:"Credit", num:true } ]).concat(L_UTM).concat([ { key:"amt", label:"Amount", num:true }, { key:"st", label:"Stage" }, { key:"q", label:"Qtr" }, { key:"m", label:"Month" } ]),
+      cols:[ { key:"n", label:"Opportunity" } ].concat(L_DIM).concat([ { key:"match", label:"Attribution" }, {
+        key:"credit", label:"Credit", num:true } ]).concat(L_UTM).concat([ { key:"amt", label:"Amount", num:true }, { key:"st", label:"Stage" }, {
+        key:"q", label:"Qtr" }, { key:"m", label:"Month" } ]),
       desc:"One row per opportunity tied to paid media, with the touch that tied it.", note:"Amount is monthly recurring value, before credit." },
     rev:{ title:"4 · Revenue &amp; customers", noun:"customers", mag:"realized", rows:REV_DETAIL, filters:["seg","ch","cp","rst","q"], search:["n","camp"],
-      cols:[ { key:"n", label:"Customer / account" }, L_DIM[0], L_DIM[1], L_DIM[3], { key:"match", label:"Attribution" }, { key:"credit", label:"Credit", num:true }, { key:"realized", label:"Realized $", num:true }, { key:"expected", label:"Expected $", num:true }, { key:"runrate", label:"Run-rate $/mo", num:true }, { key:"tenure", label:"Tenure (mo)", num:true, count:true }, { key:"st", label:"Status" }, { key:"q", label:"Acq. Qtr" } ],
-      desc:"One row per paying account acquired through paid media, rep-led and self-serve.", note:"Realized is booked to date. Expected uses the lifetimes set on the LTV &amp; Unit Economics tab. Both are before credit." }
+      cols:[ { key:"n", label:"Customer / account" }, L_DIM[0], L_DIM[1], L_DIM[3], { key:"match", label:"Attribution" }, {
+        key:"credit", label:"Credit", num:true }, { key:"realized", label:"Realized $", num:true }, {
+        key:"expected", label:"Expected $", num:true }, { key:"runrate", label:"Run-rate $/mo", num:true }, {
+        key:"tenure", label:"Tenure (mo)", num:true, count:true }, { key:"st", label:"Status" }, { key:"q", label:"Acq. Qtr" } ],
+      desc:"One row per paying account acquired through paid media, rep-led and self-serve.",
+        note:"Realized is booked to date. Expected uses the lifetimes set on the LTV &amp; Unit Economics tab. Both are before credit." }
   };
-  var SC_FDEF = { seg:{ label:"Segment" }, ch:{ label:"Channel" }, fmt:{ label:"Ad Format" }, cp:{ label:"Conversion Pt" }, q:{ label:"Quarter" }, match:{ label:"Attribution", fixed:TIERS }, st:{ label:"Stage", fixed:["won","open","lost"] }, rst:{ label:"Status", fixed:["Active","Churned"] } };
+  var SC_FDEF = { seg:{ label:"Segment" }, ch:{ label:"Channel" }, fmt:{ label:"Ad Format" }, cp:{ label:"Conversion Pt" }, q:{
+    label:"Quarter" }, match:{ label:"Attribution", fixed:TIERS }, st:{ label:"Stage", fixed:["won","open","lost"] }, rst:{
+    label:"Status", fixed:["Active","Churned"] } };
   var SC_KINDS = Object.keys(SC_CFG), scF = {}, scSort = {}, scOpen = {};
   SC_KINDS.forEach(function(k){ scF[k]={}; scSort[k]={ key:SC_CFG[k].mag, dir:-1 }; scOpen[k]=false; });
-  function scOpts(kind,f){ if(SC_FDEF[f].fixed) return SC_FDEF[f].fixed; if(f==="seg") return SEGS; if(f==="q") return QUARTERS; var v={}; SC_CFG[kind].rows.forEach(function(o){ v[colVal(kind,f,o)]=1; }); return Object.keys(v).sort(); }
+  function scOpts(kind,f){ if(SC_FDEF[f].fixed) return SC_FDEF[f].fixed; if(f==="seg") return SEGS; if(f==="q") return QUARTERS; var v={};
+    SC_CFG[kind].rows.forEach(function(o){ v[colVal(kind,f,o)]=1; }); return Object.keys(v).sort(); }
   function scText(f,v){ return f==="seg"?SEG[v].name:v.charAt(0).toUpperCase()+v.slice(1); }
   function buildScorecard() {
-    document.getElementById("tab-scorecard").innerHTML = '<p class="s-desc" style="margin:2px 2px 16px">Every number on the other tabs adds up from these four tables. They follow the filters above (Attribution applies to opportunities and revenue only), and each has its own filters, sorting and export. Change a row\'s segment and the whole page follows.</p>'+
+    document.getElementById("tab-scorecard").innerHTML = '<p class="s-desc" style="margin:2px 2px 16px">Every number on the other tabs adds up from these four tables. '+
+      'They follow the filters above (Attribution applies to opportunities and revenue only), and each has its own filters, sorting and export. Change a row\'s segment and the whole page follows.</p>'+
       SC_KINDS.map(function(kind){ var c=SC_CFG[kind];
-        return '<div class="section"><div class="s-head" style="flex-direction:column;align-items:stretch;gap:8px"><div><h2>'+c.title+'</h2><div class="s-desc">'+c.desc+'</div></div><div id="sc-'+kind+'Count" class="sc-count"></div>'+
-          '<div class="audit-filters sc-filters">'+c.filters.map(function(f){ return '<label class="af-group"><span class="af-label">'+SC_FDEF[f].label+'</span><select class="qtr" data-scf="'+kind+'" data-sck="'+f+'"><option value="">All</option>'+scOpts(kind,f).map(function(v){ return '<option value="'+esc(v)+'">'+esc(scText(f,v))+'</option>'; }).join("")+'</select></label>'; }).join("")+
-          '<label class="af-group sc-search"><span class="af-label">Search</span><input type="text" data-scf="'+kind+'" data-sck="search" placeholder="campaign, name, term…"></label><button class="btn" data-scexp="'+kind+'">&#11015; Export CSV</button></div></div>'+
-          '<div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="sc-'+kind+'Head"></thead><tbody id="sc-'+kind+'Body"></tbody></table></div><div id="sc-'+kind+'Tog" style="margin-top:9px"></div><div class="s-desc" style="margin-top:8px">'+c.note+'</div></div></div>'; }).join("");
+        return '<div class="section"><div class="s-head" style="flex-direction:column;align-items:stretch;gap:8px"><div><h2>'+c.title+
+          '</h2><div class="s-desc">'+c.desc+'</div></div><div id="sc-'+kind+'Count" class="sc-count"></div>'+
+          '<div class="audit-filters sc-filters">'+c.filters.map(function(f){
+            return '<label class="af-group"><span class="af-label">'+SC_FDEF[f].label+'</span><select class="qtr" data-scf="'+kind+'" data-sck="'+f+
+            '"><option value="">All</option>'+scOpts(kind,f).map(function(v){
+            return '<option value="'+esc(v)+'">'+esc(scText(f,v))+'</option>'; }).join("")+'</select></label>'; }).join("")+
+          '<label class="af-group sc-search"><span class="af-label">Search</span><input type="text" data-scf="'+kind+
+            '" data-sck="search" placeholder="campaign, name, term…"></label><button class="btn" data-scexp="'+kind+
+            '">&#11015; Export CSV</button></div></div>'+
+          '<div class="s-body"><div class="tbl-scroll"><table class="grid"><thead id="sc-'+kind+'Head"></thead><tbody id="sc-'+kind+
+            'Body"></tbody></table></div><div id="sc-'+kind+'Tog" style="margin-top:9px"></div><div class="s-desc" style="margin-top:8px">'+c.note+
+            '</div></div></div>'; }).join("");
   }
   function scApply(kind){
     var c=SC_CFG[kind], f=scF[kind], q=(f.search||"").toLowerCase();
@@ -1317,48 +1545,65 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   }
   function scCell(c,o,kind){ var v=colVal(kind,c.key,o);
     if(c.key==="seg"){ var moved=v!==o.seg;
-      return '<td><select class="segsel'+(moved?" moved":"")+'" style="--c:'+SEG[v].color+'" aria-label="Segment" data-segkey="'+esc(segKey(kind,o))+'" data-segorig="'+o.seg+'" title="'+(moved?"moved from "+esc(SEG[o.seg].name):"Segment")+'">'+SEGS.map(function(s){ return '<option value="'+s+'"'+(s===v?" selected":"")+'>'+esc(SEG[s].name)+'</option>'; }).join("")+'</select></td>'; }
+      return '<td><select class="segsel'+(moved?" moved":"")+'" style="--c:'+SEG[v].color+'" aria-label="Segment" data-segkey="'+esc(segKey(kind,o))+
+        '" data-segorig="'+o.seg+'" title="'+(moved?"moved from "+esc(SEG[o.seg].name):"Segment")+'">'+
+        SEGS.map(function(s){ return '<option value="'+s+'"'+(s===v?" selected":"")+'>'+esc(SEG[s].name)+'</option>'; }).join("")+'</select></td>'; }
     if(c.key==="credit") return _tm(Math.round(v*100)+"%");
     if(c.num) return _tm(c.count?numf(v):money(v));
     return c.key==="ch"?_tc(v):(c.key==="n"||c.key==="camp")?_td(v):_tp(v); }
   function scRender(kind){
     var c=SC_CFG[kind], st=scSort[kind], open=scOpen[kind], rows=sortRows(scApply(kind),kind,c.cols.filter(function(x){ return x.key===st.key; })[0],st.dir);
-    document.getElementById("sc-"+kind+"Head").innerHTML="<tr>"+c.cols.map(function(x){ var on=st.key===x.key; return '<th class="'+(x.num?"metric":"")+(on?" sort-active":"")+'" data-sctbl="'+kind+'" data-sckey="'+x.key+'">'+x.label+infoI(x.label)+(on?' <span class="arr">'+(st.dir>0?"▲":"▼")+'</span>':"")+'</th>'; }).join("")+"</tr>";
-    document.getElementById("sc-"+kind+"Body").innerHTML=rows.slice(0,open?rows.length:10).map(function(o){ return "<tr>"+c.cols.map(function(x){ return scCell(x,o,kind); }).join("")+"</tr>"; }).join("")||'<tr><td colspan="'+c.cols.length+'" class="empty">No rows match these filters.</td></tr>';
+    document.getElementById("sc-"+kind+"Head").innerHTML="<tr>"+
+      c.cols.map(function(x){ var on=st.key===x.key;
+      return '<th class="'+(x.num?"metric":"")+(on?" sort-active":"")+'" data-sctbl="'+kind+'" data-sckey="'+x.key+'">'+x.label+infoI(x.label)+
+      (on?' <span class="arr">'+(st.dir>0?"▲":"▼")+'</span>':"")+'</th>'; }).join("")+"</tr>";
+    document.getElementById("sc-"+kind+"Body").innerHTML=rows.slice(0,open?rows.length:10).map(function(o){
+      return "<tr>"+c.cols.map(function(x){ return scCell(x,o,kind); }).join("")+"</tr>"; }).join("")||'<tr><td colspan="'+c.cols.length+
+      '" class="empty">No rows match these filters.</td></tr>';
     document.getElementById("sc-"+kind+"Tog").innerHTML=rows.length>10?'<button class="btn" data-sctog="'+kind+'">'+(open?"▴ Show top 10":"▾ Show all "+numf(rows.length)+" rows")+'</button>':"";
     var sum=rows.reduce(function(s,o){ return s+o[c.mag]; },0);
-    document.getElementById("sc-"+kind+"Count").innerHTML="<b>"+numf(rows.length)+"</b> "+c.noun+" &middot; <b>"+(kind==="lead"?numf(sum)+"</b> leads":moneyExact(sum)+"</b> "+{spend:"spend",opp:"monthly value",rev:"realized"}[kind]);
+    document.getElementById("sc-"+kind+"Count").innerHTML="<b>"+numf(rows.length)+"</b> "+c.noun+" &middot; <b>"+
+      (kind==="lead"?numf(sum)+"</b> leads":moneyExact(sum)+"</b> "+{spend:"spend",opp:"monthly value",rev:"realized"}[kind]);
   }
   function scorecardUpdate(){ SC_KINDS.forEach(scRender); }
   // UTM values come from the open web: a leading = + - @ would run as a formula in a spreadsheet
   function csvCell(v){ return '"'+String(v==null?"":v).replace(/^(?=[=+\-@\t])/,typeof v==="number"?"":"'").replace(/"/g,'""')+'"'; }
   function scExport(kind){ var c=SC_CFG[kind];
-    download("raw_"+kind+".csv",[c.cols.map(function(x){ return csvCell(x.label); }).join(",")].concat(scApply(kind).map(function(o){ return c.cols.map(function(x){ return csvCell(colVal(kind,x.key,o)); }).join(","); })).join("\n")); }
+    download("raw_"+kind+".csv",[c.cols.map(function(x){ return csvCell(x.label); }).join(",")].concat(scApply(kind).map(function(o){
+      return c.cols.map(function(x){ return csvCell(colVal(kind,x.key,o)); }).join(","); })).join("\n")); }
 
   // ================= RETURN ON EFFORT + CAC FIT (Performance Summary) =================
   function tile(l,v,s,good){ return '<div class="tile '+(good==null?"":good?"g":"r")+'"><div class="tl">'+l+infoI(l)+'</div><div class="tv">'+v+'</div><div class="ts">'+s+'</div></div>'; }
   // Realized to date plus expected of the customers ACQUIRED in the period, whenever they paid. LTV:CAC uses this instead of
   // the revenue booked in the period, so an early quarter is not credited with older customers' revenue and a recent one is
   // not punished for having little history.
-  function cohortRevExp(ch){
-    return REV_DETAIL.reduce(function(t,o){ return inLine(segOf("rev",o))&&ctPass(o)&&inSel(o.q)&&(!ch||o.ch===ch)?t+(o.realized+expOf(o))*rowWeight("rev",o):t; },0);
+  // Every customer counts at the gross margin of its own segment: a blended margin would price large contracts at a
+  // self-serve margin.
+  function cohortGP(ch){
+    return REV_DETAIL.reduce(function(t,o){ var s=segOf("rev",o);
+      return inLine(s)&&ctPass(o)&&inSel(o.q)&&(!ch||o.ch===ch)?t+(o.realized+expOf(o))*state.modelFit[s].gm*rowWeight("rev",o):t; },0);
   }
   function renderCacReport(rows, t) {
-    var e=econFor(state.line), room=t.cac!=null?e.maxCAC-t.cac:null, ratio=t.spend?cohortRevExp()*e.gm/t.spend:null, pay=t.cac&&e.monthlyGP?t.cac/e.monthlyGP:null;
+    var e=econFor(state.line), room=t.cac!=null?e.maxCAC-t.cac:null, ratio=t.spendBooked>0?cohortGP()/t.spendBooked:null, pay=t.cac&&e.monthlyGP?t.cac/e.monthlyGP:null;
     document.getElementById("mf-tiles").innerHTML =
       tile("Blended CAC", money(t.cac), "ceiling "+money(e.maxCAC), room==null?null:room>=0)+
       tile("CAC headroom", money(room), room==null?"no customers in view":Math.abs(Math.round(room/(e.maxCAC||1)*100))+"% "+(room>=0?"under":"over")+" the ceiling", room==null?null:room>=0)+
       tile("Actual LTV:CAC", ratio!=null?ratio.toFixed(1)+"×":"—", "target "+e.ratio.toFixed(1)+"×", ratio==null?null:ratio>=e.ratio)+
       tile("CAC payback", pay!=null?pay.toFixed(1)+" mo":"—", "lifetime "+e.life.toFixed(1)+" mo", pay==null?null:pay<=e.life);
-    document.getElementById("mf-fit-head").innerHTML="<tr>"+["Channel","Spend","Customers","CAC","Max CAC","Headroom","LTV:CAC","Payback","Verdict"].map(function(h){ return '<th>'+h+infoI(h)+'</th>'; }).join("")+"</tr>";
+    document.getElementById("mf-fit-head").innerHTML="<tr>"+
+      ["Channel","Booked spend","Customers","CAC","Max CAC","Headroom","LTV:CAC","Payback","CAC verdict"].map(function(h){
+      return '<th>'+h+infoI(h)+'</th>'; }).join("")+"</tr>";
     document.getElementById("mf-fit").innerHTML = rows.filter(function(r){ return r.spend>0; }).sort(function(a,b){ return (a.cac==null)-(b.cac==null)||a.cac-b.cac; }).map(function (r) {
       var e=econFor(state.line,r.channel), v=verdict(r.cac,e.maxCAC), hr=r.cac!=null?e.maxCAC-r.cac:null;
-      return '<tr>'+_tc(r.channel)+_tm(money(r.spend))+_tm(numf(r.customers))+_tm(money(r.cac))+_tm(money(e.maxCAC))+'<td class="metric'+(hr==null?"":hr<0?" cell-bad":" cell-good")+'">'+money(hr)+'</td>'+
-        _tm((cohortRevExp(r.channel)*e.gm/r.spend).toFixed(1)+"×")+_tm(r.cac&&e.monthlyGP?(r.cac/e.monthlyGP).toFixed(1)+" mo":"—")+'<td><span class="chip '+v[0]+'">'+v[1]+'</span></td></tr>';
+      return '<tr>'+_tc(r.channel)+_tm(money(r.spendBooked))+_tm(numf(r.customers))+_tm(money(r.cac))+_tm(money(e.maxCAC))+'<td class="metric'+
+        (hr==null?"":hr<0?" cell-bad":" cell-good")+'">'+money(hr)+'</td>'+
+        _tm(r.spendBooked>0?(cohortGP(r.channel)/r.spendBooked).toFixed(1)+"×":"—")+_tm(r.cac&&e.monthlyGP?(r.cac/e.monthlyGP).toFixed(1)+" mo":"—")+
+          '<td><span class="chip '+v[0]+'">'+v[1]+'</span></td></tr>';
     }).join("")||'<tr><td colspan="9" class="empty">No spend for this selection.</td></tr>';
   }
   function verdict(cac, ceiling) {
-    return cac==null ? ["nowin","No customers"] : cac<=ceiling*RULE.cac_efficient ? ["strong","Efficient"] : cac<=ceiling ? ["pass","Within ceiling"] : cac<=ceiling*RULE.cac_at_risk ? ["risk","At risk"] : ["over","Over ceiling"];
+    return cac==null ? ["nowin","No customers"] : cac<=ceiling*RULE.cac_efficient ? ["strong","Efficient"] : cac<=ceiling ?
+      ["pass","Within ceiling"] : cac<=ceiling*RULE.cac_at_risk ? ["risk","At risk"] : ["over","Over ceiling"];
   }
 
   // ================= LTV & UNIT ECONOMICS TAB =================
@@ -1376,8 +1621,13 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   }
   function renderLtvTab(){
     var el=document.getElementById("ltvBody");
-    if(!el.firstChild) el.innerHTML='<div id="ltvViz"></div><div class="section" style="margin-bottom:18px"><div class="s-head"><div><h2>Unit economics: what a channel can afford to spend</h2><div class="s-desc">Edit the inputs. LTV and the maximum CAC recompute live and set the ceiling used on the other tabs.</div></div></div><div class="mf-cards">'+SEGS.map(ecoCardHTML).join("")+'</div></div>'+
-      '<div class="section" style="margin-bottom:18px"><div class="s-head"><div><h2>How these are calculated</h2></div></div><div class="formulas"><div><code>LTV = Monthly revenue × Gross margin × Lifetime (months)</code></div><div><code>Max allowable CAC = LTV ÷ Target LTV:CAC</code></div><div><code>Payback (months) = CAC ÷ (Monthly revenue × Gross margin)</code></div><div><code>Break-even ROAS = 1 ÷ Gross margin</code></div><div>A channel whose CAC is above the ceiling is marked <b>Cut</b> on the Performance Summary.</div></div></div>';
+    if(!el.firstChild) el.innerHTML='<div id="ltvViz"></div><div class="section" style="margin-bottom:18px"><div class="s-head"><div>'+
+      '<h2>Unit economics: what a channel can afford to spend</h2><div class="s-desc">Edit the inputs. LTV and the maximum CAC recompute live and set the ceiling used on the other tabs.</div></div></div><div class="mf-cards">'+
+      SEGS.map(ecoCardHTML).join("")+'</div></div>'+
+      '<div class="section" style="margin-bottom:18px"><div class="s-head"><div><h2>How these are calculated</h2></div></div>'+
+      '<div class="formulas"><div><code>LTV = Monthly revenue × Gross margin × Lifetime (months)</code></div>'+
+      '<div><code>Max allowable CAC = LTV ÷ Target LTV:CAC</code></div><div><code>Payback (months) = CAC ÷ (Monthly revenue × Gross margin)</code></div>'+
+      '<div><code>Break-even ROAS = 1 ÷ Gross margin</code></div><div>A channel whose CAC is above the ceiling is marked <b>Cut</b> on the Performance Summary.</div></div></div>';
     mfUpdate(); renderLtvViz();
   }
   function mfUpdate() {
@@ -1397,11 +1647,17 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
       bars:[{v:e.ltv,c:VZ.s1},{v:e.maxCAC,c:VZ.s2},{v:cac||0,c:over?'var(--bad)':VZ.de}],
       tip:{h:SEG[L].name,r:[{c:VZ.s1,box:1,v:vzM(e.ltv),l:'LTV'},{c:VZ.s2,box:1,v:vzM(e.maxCAC),l:'max allowable CAC'},{v:vzM(cac),l:'actual CAC, all time'},{v:ratio(L),l:'LTV ÷ actual CAC'}]}}; });
     var ser=SEGS.map(function(L){ return {name:SEG[L].name,c:SEG[L].color,vals:months.map(function(n){ return E[L].monthlyGP*n; })}; });
-    el.innerHTML='<div class="section"><div class="s-head"><div><h2>LTV at a glance</h2><div class="s-desc">Lifetime value, the most each segment can pay for a customer, and what it has paid over all time. Red = above the ceiling.</div></div></div><div class="s-body">'+
-      vzStats(SEGS.map(function(L){ var a=act[L]; return {l:SEG[L].name+' LTV:CAC', v:ratio(L), s:'target '+E[L].ratio+'× · payback '+(a.cac&&E[L].monthlyGP?(a.cac/E[L].monthlyGP).toFixed(1)+' mo':'—')}; }))+
-      '<div class="vz-row2"><div><div class="vz-h">LTV vs max CAC vs actual CAC</div>'+vzLegend([{c:VZ.s1,l:'LTV'},{c:VZ.s2,l:'Max allowable CAC'},{c:VZ.de,l:'Actual CAC'}])+vzHBars(bars,{lw:150})+'</div>'+
-      '<div><div class="vz-h">How LTV grows with customer lifetime</div>'+vzLegend(ser.map(function(x){ return {c:x.c,l:x.name,line:1}; }))+vzLine({id:'ltvL',w:HW,h:220,cats:months.map(function(n){ return n+' mo'; }),series:ser,aria:'LTV by lifetime month'})+
-      '<div class="vz-sub">LTV if the average customer stays that many months. Set today: '+SEGS.map(function(L){ return esc(SEG[L].name)+' '+E[L].life; }).join(' · ')+' months.</div></div></div></div></div>';
+    el.innerHTML='<div class="section"><div class="s-head"><div><h2>LTV at a glance</h2>'+
+      '<div class="s-desc">Lifetime value, the most each segment can pay for a customer, and what it has paid over all time. Red = above the ceiling.</div></div></div><div class="s-body">'+
+      vzStats(SEGS.map(function(L){ var a=act[L]; return {
+        l:SEG[L].name+' LTV:CAC', v:ratio(L), s:'target '+E[L].ratio+'× · payback '+
+        (a.cac&&E[L].monthlyGP?(a.cac/E[L].monthlyGP).toFixed(1)+' mo':'—')}; }))+
+      '<div class="vz-row2"><div><div class="vz-h">LTV vs max CAC vs actual CAC</div>'+
+        vzLegend([{c:VZ.s1,l:'LTV'},{c:VZ.s2,l:'Max allowable CAC'},{c:VZ.de,l:'Actual CAC'}])+vzHBars(bars,{lw:150})+'</div>'+
+      '<div><div class="vz-h">How LTV grows with customer lifetime</div>'+vzLegend(ser.map(function(x){ return {c:x.c,l:x.name,line:1}; }))+
+        vzLine({id:'ltvL',w:HW,h:220,cats:months.map(function(n){ return n+' mo'; }),series:ser,aria:'LTV by lifetime month'})+
+      '<div class="vz-sub">LTV if the average customer stays that many months. Set today: '+
+        SEGS.map(function(L){ return esc(SEG[L].name)+' '+E[L].life; }).join(' · ')+' months.</div></div></div></div></div>';
   }
 
   // ---------------- MAIN REFRESH ----------------
@@ -1421,16 +1677,24 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     if(old>0){ r[f+"_p"]*=v/old; r[f+"_i"]*=v/old; } else { r[f+"_p"]=v; r[f+"_i"]=0; } }
   function toCSV() {
     var lines = [CSV_COLS.join(",")];
-    SEGS.forEach(function (L){ QUARTERS.forEach(function (Q){ CHANNELS.forEach(function (c){ var r=state.data[L][Q][c]; lines.push([L,Q,c].concat(CSV_FIELDS.map(function(f){ return r[f]; })).map(csvCell).join(",")); }); }); });
+    SEGS.forEach(function (L){ QUARTERS.forEach(function (Q){
+      CHANNELS.forEach(function (c){ var r=state.data[L][Q][c];
+      lines.push([L,Q,c].concat(CSV_FIELDS.map(function(f){ return r[f]; })).map(csvCell).join(",")); }); }); });
     return lines.join("\n");
   }
-  function splitCsvLine(line){ var res=[],cur="",q=false; for(var i=0;i<line.length;i++){ var ch=line[i]; if(ch==='"'){ if(q&&line[i+1]==='"'){ cur+='"'; i++; } else q=!q; } else if(ch===","&&!q){ res.push(cur); cur=""; } else cur+=ch; } res.push(cur); return res; }
+  function splitCsvLine(line){ var res=[],cur="",q=false;
+    for(var i=0;i<line.length;i++){ var ch=line[i];
+    if(ch==='"'){ if(q&&line[i+1]==='"'){ cur+='"'; i++; } else q=!q; } else if(ch===","&&!q){ res.push(cur); cur=""; } else cur+=ch;
+    } res.push(cur); return res; }
   function parseCSV(text){
     var out=clone(state.data), applied=0;
     text.trim().split(/\r?\n/).forEach(function(line){ var x=splitCsvLine(line).map(function(s){ return s.trim(); }), L=x[0].toUpperCase();
-      var ch=CHANNELS.filter(function(c){ return c.toLowerCase()===(x[2]||"").toLowerCase(); })[0], nums=x.slice(3,9).map(Number);
-      if(!SEG[L]||QUARTERS.indexOf(x[1])<0||!ch||nums.length<6||!nums.every(function(n){ return isFinite(n)&&n>=0; })) return;
-      CSV_FIELDS.forEach(function(f,i){ setCell(out[L][x[1]][ch],f,nums[i]); }); applied++; });
+      var ch=CHANNELS.filter(function(c){ return c.toLowerCase()===(x[2]||"").toLowerCase(); })[0], cells=x.slice(3,9);
+      // a blank cell is no number, not a zero: it leaves the value as it was
+      var nums=cells.map(function(s){ return s===""?null:Number(s); });
+      if(!SEG[L]||QUARTERS.indexOf(x[1])<0||!ch||nums.length<6||!nums.every(function(n,i){ return n===null||(isFinite(n)&&(n>=0||CSV_FIELDS[i]==="spend")); })) return;
+      if(nums.every(function(n){ return n===null; })) return;
+      CSV_FIELDS.forEach(function(f,i){ if(nums[i]!==null) setCell(out[L][x[1]][ch],f,nums[i]); }); applied++; });
     return { data:out, applied:applied };
   }
   function download(filename, text) {
@@ -1444,7 +1708,8 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     document.getElementById("modalTitle").textContent = title;
     document.getElementById("modalBody").innerHTML = bodyHTML;
     var foot = document.getElementById("modalFoot"); foot.innerHTML = "";
-    footButtons.forEach(function (b){ var btn=document.createElement("button"); btn.className="btn"+(b.primary?" primary":""); btn.textContent=b.label; btn.onclick=b.onClick; foot.appendChild(btn); });
+    footButtons.forEach(function (b){ var btn=document.createElement("button"); btn.className="btn"+(b.primary?" primary":"");
+      btn.textContent=b.label; btn.onclick=b.onClick; foot.appendChild(btn); });
     modalBack.classList.add("open");
   }
   function closeModal(){ modalBack.classList.remove("open"); }
@@ -1452,7 +1717,8 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   modalBack.addEventListener("click", function(e){ if(e.target===modalBack) closeModal(); });
   function openImport(){
     openModal("Import CSV",
-      '<p>Paste rows as <b>'+CSV_COLS.join(", ")+'</b> (header optional). Segment = '+SEGS.join(", ")+'. Rows you leave out keep their values.</p><textarea id="csvIn" aria-label="CSV rows"></textarea>'+
+      '<p>Paste rows as <b>'+CSV_COLS.join(", ")+'</b> (header optional). Segment = '+SEGS.join(", ")+
+        '. Rows you leave out and cells you leave blank keep their values.</p><textarea id="csvIn" aria-label="CSV rows"></textarea>'+
       '<p class="muted" style="margin-top:10px">Export first for a file with every row, edit it, then paste it back.</p>',
       [{label:"Cancel",onClick:closeModal},{label:"Load data",primary:true,onClick:function(){
         var res=parseCSV(document.getElementById("csvIn").value); if(!res.applied){ toast("No matching rows found"); return; }
@@ -1462,11 +1728,20 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   function openEdit(){
     var L = state.line==="ALL"||state.line==="MANAGED" ? linesFor(state.line)[0] : state.line, qs=qsOf(state.qtr), Q=qs[qs.length-1], F=["spend","leads","opps","wins","revenue"];
     openModal("Edit "+segName(L)+", "+Q,
-      '<p class="muted" style="margin-bottom:8px">You are editing <b>'+esc(segName(L))+'</b> in <b>'+Q+'</b>. Pick one segment and one quarter in the filter bar to edit another. Edits are kept in this browser and feed the Performance Summary. Expected revenue stays modeled.</p>'+
+      '<p class="muted" style="margin-bottom:8px">You are editing <b>'+esc(segName(L))+'</b> in <b>'+Q+
+        '</b>. Pick one segment and one quarter in the filter bar to edit another. Edits are kept in this browser.</p>'+
+        '<p class="muted" style="margin-bottom:8px"><b>Spend</b> edits apply on every tab except Raw Data: monthly charts, conversion points and ad formats are scaled with them. '+
+        'Spend typed where the build had none has no campaign, so it stays out of the Conversions tab and the ad formats. '+
+        '<b>Leads, opps, wins and revenue</b> edits change the tiles and the ranking only. The charts, tables of customers and Conversions tab keep the built rows, and expected revenue stays modeled.</p>'+
       '<div class="tbl-scroll" style="max-height:50vh"><table class="grid nosort"><thead><tr><th style="text-align:left">Channel</th><th>Spend</th><th>Leads</th><th>Opps</th><th>Wins</th><th>Realized $</th></tr></thead><tbody>'+
-      CHANNELS.map(function (c){ return '<tr><td style="text-align:left">'+esc(c)+'</td>'+F.map(function (f){ return '<td class="metric"><input type="number" min="0" step="any" class="cell-in" aria-label="'+esc(c)+' '+f+'" data-key="'+esc(c)+'" data-field="'+f+'" value="'+state.data[L][Q][c][f]+'"></td>'; }).join("")+'</tr>'; }).join("")+'</tbody></table></div>',
+      CHANNELS.map(function (c){ return '<tr><td style="text-align:left">'+esc(c)+'</td>'+
+        F.map(function (f){ return '<td class="metric"><input type="number"'+(f==="spend"?"":' min="0"')+' step="any" class="cell-in" aria-label="'+
+        esc(c)+' '+f+'" data-key="'+esc(c)+'" data-field="'+f+'" value="'+state.data[L][Q][c][f]+'"></td>'; }).join("")+'</tr>';
+        }).join("")+'</tbody></table></div>',
       [{label:"Cancel",onClick:closeModal},{label:"Save numbers",primary:true,onClick:function(){
-        document.querySelectorAll("#modalBody .cell-in").forEach(function (i){ var v=parseFloat(i.value); if(isFinite(v)&&v>=0) setCell(state.data[L][Q][i.getAttribute("data-key")],i.getAttribute("data-field"),v); });
+        document.querySelectorAll("#modalBody .cell-in").forEach(function (i){
+          var v=parseFloat(i.value); var f=i.getAttribute("data-field");
+          if(isFinite(v)&&(v>=0||f==="spend")) setCell(state.data[L][Q][i.getAttribute("data-key")],f,v); });
         refresh(); closeModal(); toast("Saved");
       }}]);
   }
@@ -1475,22 +1750,34 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
 
   // ---------------- TABS ----------------
   var _N = {
-    source:['Sources','<b>Leads, opportunities and accounts</b> come from the CRM, <b>revenue</b> from finance actuals, <b>ad spend</b> from the ad platforms. All stop on the same <b>data cutoff</b>. A quarter can be locked '+CFG.lockDays+' days after it ends, and its spend and leads never change after that.'],
-    leads:['Leads','One paid campaign-member response = one lead. Form fills only: workflow signals are not leads. Channel from utm_source and utm_medium, dated by the response.'],
-    segment:['Segment','A lead belongs to the segment of the team it was <b>routed to</b>, else its rep\u2019s team. Never routed = '+esc(SEG[SELF].name)+'. Opportunities use their record type. <b>Spend follows each campaign\u2019s lead mix.</b>'],
-    attribution:['Attribution','An opportunity ties to a paid touch at its account in the <b>'+CFG.tieDays+' days</b> before it was created. Credit: '+_creditTxt+'. Self-serve counts as Primary. Leads are never weighted.'],
-    revenue:['Revenue','<b>Realized</b> = booked revenue, churned customers included. <b>Expected</b> = run-rate × months left at the segment\u2019s lifetime, for customers still paying. Finance books whole months, so revenue and customers run through '+moLabel(BOOKED)+'.'],
-    spend:['Spend','Campaign &rarr; segment and conversion point by its own leads that quarter. A campaign with no leads goes by its name, then by its channel.'],
+    source:['Sources','<b>Leads, opportunities and accounts</b> come from the CRM, <b>revenue</b> from finance actuals, <b>ad spend</b> from the ad platforms. All stop on the same <b>data cutoff</b>. A quarter can be locked '+
+      CFG.lockDays+' days after it ends, and its spend and leads never change after that.'],
+    leads:['Leads','One paid campaign-member response = one lead. Form fills only: workflow signals are not leads. A touch is paid only when its utm_medium says so: organic social and email never count. Dated by the response.'],
+    segment:['Segment','A lead belongs to the segment of the team it was <b>routed to</b>, else its rep\u2019s team. Never routed = '+
+      esc(SEG[SELF].name)+'. Opportunities use their record type. <b>Spend follows each campaign\u2019s lead mix.</b>'],
+    attribution:['Attribution','An opportunity ties to a paid touch at its account in the <b>'+CFG.tieDays+
+      ' days</b> before it was created. Credit: '+_creditTxt+
+      '. Primary goes to the primary contact\u2019s latest form fill, the other tiers to the account\u2019s latest touch. '+
+      'Self-serve counts as Primary and goes to the <b>earliest</b> form fill in the window. Leads are never weighted.'],
+    revenue:['Revenue','<b>Realized</b> = booked revenue, churned customers included. '+
+      '<b>Expected</b> = run-rate × months left at the segment\u2019s lifetime, for customers still paying. Finance books whole months, so revenue and customers run through '+
+      moLabel(BOOKED)+'. Every CAC uses the spend of those same months.'],
+    spend:['Spend','Campaign &rarr; segment and conversion point by its own leads that quarter. A campaign with no leads goes by its name, then by its channel. '+
+      'Platform credits are subtracted. A <b>typed</b> spend figure scales the months, conversion points and ad formats behind it, and leaves the Raw Data tab as built.'],
     stage:['Funnel stage','Stage token in the campaign name, else a keyword, else the conversion point. Campaigns with none of these show only under All stages.'],
     format:['Ad format','Resolved from the ad id in utm_content. Touches with no ad signal stay in the channel total and are left out of the breakdown.'],
     ltvnote:['LTV','This tab has no filters: actual CAC is all time, credited, every channel and stage. Its inputs set the ceiling and the Expected revenue used on the other tabs, and are saved in this browser.'],
     raw:['Raw data','Export any table to rebuild the numbers in a spreadsheet.']
   };
   var TABS = { efficiency:"Performance Summary", stageoffer:"Conversions", ltv:"LTV & Unit Economics", scorecard:"Raw Data", methodology:"Methodology" };
-  var TAB_NOTES = { efficiency:['source','leads','segment','attribution','revenue','spend','stage'], stageoffer:['leads','segment','attribution','spend','format'], ltv:['ltvnote','revenue'], scorecard:['raw','attribution','format'], methodology:[] };
+  var TAB_NOTES = { efficiency:['source','leads','segment','attribution','revenue','spend','stage'],
+    stageoffer:['leads','segment','attribution','spend','format'], ltv:['ltvnote','revenue'],
+    scorecard:['raw','attribution','format'], methodology:[] };
   function setTab(name){
     state.tab = name;
-    document.querySelectorAll("#sideNav .sn-item").forEach(function (b){ var on=b.getAttribute("data-tab")===name; b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+    document.querySelectorAll("#sideNav .sn-item").forEach(function (b){
+      var on=b.getAttribute("data-tab")===name; b.classList.toggle("on",on); if(on) b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current"); });
     for(var t in TABS) document.getElementById("tab-"+t).hidden = t!==name;
     document.querySelector(".controls").hidden = name==="ltv"||name==="methodology";
     var keys=TAB_NOTES[name]; document.getElementById("dataNotes").hidden=!keys.length;
@@ -1500,8 +1787,13 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   }
 
   // ---------------- FILTER BAR ----------------
-  function checks(id,items){ document.getElementById(id).innerHTML=items.map(function(i){ return '<label class="pp-q"><input type="checkbox" value="'+esc(i[0])+'">'+esc(i[0]in TIER_NAME?TIER_NAME[i[0]]:i[0])+(i[1]?' <span class="muted">· '+i[1]+'</span>':'')+'</label>'; }).join(""); }
-  document.getElementById("lineSeg").innerHTML=SEGS.map(function(s){ return [s,SEG[s].name]; }).concat(MANAGED.length>1?[["MANAGED","Managed"]]:[]).concat([["ALL","All"]]).map(function(x){ return '<button type="button" data-line="'+x[0]+'" aria-pressed="'+(x[0]===state.line)+'"'+(x[0]==="MANAGED"?' title="'+esc(segName("MANAGED"))+'"':'')+'>'+esc(x[1])+'</button>'; }).join("");
+  function checks(id,items){ document.getElementById(id).innerHTML=items.map(function(i){
+    return '<label class="pp-q"><input type="checkbox" value="'+esc(i[0])+'">'+esc(i[0]in TIER_NAME?TIER_NAME[i[0]]:i[0])+
+    (i[1]?' <span class="muted">· '+i[1]+'</span>':'')+'</label>'; }).join(""); }
+  document.getElementById("lineSeg").innerHTML=SEGS.map(function(s){
+    return [s,SEG[s].name]; }).concat(MANAGED.length>1?[["MANAGED","Managed"]]:[]).concat([["ALL","All"]]).map(function(x){
+    return '<button type="button" data-line="'+x[0]+'" aria-pressed="'+(x[0]===state.line)+'"'+
+    (x[0]==="MANAGED"?' title="'+esc(segName("MANAGED"))+'"':'')+'>'+esc(x[1])+'</button>'; }).join("");
   document.getElementById("lineSeg").addEventListener("click", function(e){ var b=e.target.closest("button"); if(!b) return; state.line=b.getAttribute("data-line");
     this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); }); refresh(); });
   checks("ppQuarters",QUARTERS.slice().reverse().map(function(q){ return [q]; }));
@@ -1524,10 +1816,13 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   simple("match",matchLabel,function(){ return state.match!=="all"; },mSet,setMatch);
   simple("stage",stageLabel,stageOn,stSel,setStages);
   // a click anywhere closes every dropdown it is not inside; Escape closes them all
-  function _closePops(keep){ document.querySelectorAll(".controls .period-pop").forEach(function(p){ var w=p.parentElement; if(keep&&w.contains(keep)) return; p.hidden=true; w.querySelector(".period-btn").setAttribute("aria-expanded","false"); }); }
+  function _closePops(keep){ document.querySelectorAll(".controls .period-pop").forEach(function(p){
+    var w=p.parentElement; if(keep&&w.contains(keep)) return; p.hidden=true;
+    w.querySelector(".period-btn").setAttribute("aria-expanded","false"); }); }
   document.addEventListener("click", function(e){ _closePops(e.target); }, true);
   document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ _closePops(null); closeModal(); } });
-  (function(){ var nav=document.getElementById("sideNav"); function setH(){ document.documentElement.style.setProperty("--navh", nav.offsetHeight+"px"); } setH(); window.addEventListener("resize", setH);
+  (function(){ var nav=document.getElementById("sideNav");
+    function setH(){ document.documentElement.style.setProperty("--navh", nav.offsetHeight+"px"); } setH(); window.addEventListener("resize", setH);
     nav.addEventListener("click",function(e){ var b=e.target.closest(".sn-item"); if(b) setTab(b.getAttribute("data-tab")); }); })();
 
   // ---------------- PAGE EVENTS ----------------
@@ -1560,10 +1855,13 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
   document.addEventListener("click", function (e){
     function hit(a){ var x=e.target.closest("["+a+"]"); return x&&{ el:x, v:x.getAttribute(a) }; } var h;
     if((h=hit("data-aud"))){ AUD[h.v].status=h.el.getAttribute("data-v"); [].forEach.call(h.el.parentNode.children,function(x){ x.setAttribute("aria-pressed",String(x===h.el)); }); renderAudit(h.v); }
-    else if((h=hit("data-audkey"))){ var p=h.v.split(":"), A=AUD[p[0]], num=A.cols.some(function(c){ return c.key===p[1]&&c.num; }); A.sort={ key:p[1], dir:A.sort.key===p[1]?-A.sort.dir:num?-1:1 }; A.open=true; renderAudit(p[0]); }
+    else if((h=hit("data-audkey"))){ var p=h.v.split(":"), A=AUD[p[0]], num=A.cols.some(function(c){ return c.key===p[1]&&c.num; });
+      A.sort={ key:p[1], dir:A.sort.key===p[1]?-A.sort.dir:num?-1:1 }; A.open=true; renderAudit(p[0]); }
     else if((h=hit("data-toggle"))){ AUD[h.v].open=!AUD[h.v].open; renderAudit(h.v); }
-    else if((h=hit("data-fmttoggle"))){ var open=h.el.getAttribute("aria-expanded")==="true"; h.el.setAttribute("aria-expanded",String(!open)); document.querySelectorAll("tr.fmt-sub").forEach(function(tr){ if(tr.getAttribute("data-fp")===h.v) tr.classList.toggle("show",!open); }); }
-    else if((h=hit("data-sckey"))){ var t=h.el.getAttribute("data-sctbl"), c=SC_CFG[t].cols.filter(function(x){ return x.key===h.v; })[0]; scSort[t]={ key:h.v, dir:scSort[t].key===h.v?-scSort[t].dir:c.num?-1:1 }; scRender(t); }
+    else if((h=hit("data-fmttoggle"))){ var open=h.el.getAttribute("aria-expanded")==="true"; h.el.setAttribute("aria-expanded",String(!open));
+      document.querySelectorAll("tr.fmt-sub").forEach(function(tr){ if(tr.getAttribute("data-fp")===h.v) tr.classList.toggle("show",!open); }); }
+    else if((h=hit("data-sckey"))){ var t=h.el.getAttribute("data-sctbl"), c=SC_CFG[t].cols.filter(function(x){ return x.key===h.v; })[0];
+      scSort[t]={ key:h.v, dir:scSort[t].key===h.v?-scSort[t].dir:c.num?-1:1 }; scRender(t); }
     else if((h=hit("data-sctog"))){ scOpen[h.v]=!scOpen[h.v]; scRender(h.v); }
     else if((h=hit("data-scexp"))) scExport(h.v);
   });
@@ -1582,14 +1880,19 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     "segment":"Which customer segment to show. A lead's segment is the team it was routed to, and ad spend follows the leads.\nManaged = "+MANAGED.map(segName).join(" + ")+".",
     "channel":"Paid channel, read from utm_source and utm_medium. Pick one or more.",
     "period":"The quarters included. Every number on the tab follows it.",
-    "attribution":"Which credit tiers count. Pick one or more. Each keeps its credit: "+_creditTxt+".\nPrimary = the opportunity's primary contact filled a paid form. Account-only = somebody else at the account did. Influenced = only workflow signals.",
+    "attribution":"Which credit tiers count. Pick one or more. Each keeps its credit: "+_creditTxt+
+      ".\nPrimary = the opportunity's primary contact filled a paid form. Account-only = somebody else at the account did. Influenced = only workflow signals.",
     "funnel":"TOFU = awareness, MOFU = content offers, BOFU = demo, trial and sign-up. Read from the campaign name or its conversion point.",
     "what the data says":"Generated from the current filters each time one changes.",
     "return on effort: where you stand":"Blended CAC and returns for the current filters against the ceiling set on the LTV & Unit Economics tab.",
     "channel efficiency ranking":"Channels sorted by cost per dollar of projected revenue. Colours mark figures at least "+Math.round(RULE.band*100)+"% away from the blended one.",
     "cac fit by channel":"Spend ÷ customers per channel against the most you can afford to pay for one.",
-    "action":"Scale: cost per value dollar at or below "+RULE.scale_cost+"× the blended one. Cut: at or above "+RULE.cut_cost+"×, a CAC over the ceiling, a return under 1×, or real spend with no customers. Thin: too small to judge.",
-    "verdict":"Whether CAC is under the ceiling or over it.",
+    "action (cost per value)":"Compares channels with each other.\nScale: cost per value dollar at or below "+RULE.scale_cost+
+      "× the blended one. Cut: at or above "+RULE.cut_cost+
+      "×, a CAC over the ceiling, a return under 1×, or real spend with no customers. Thin: too small to judge.",
+    "cac verdict":"Compares a channel with its own ceiling, not with the other channels.\nEfficient: CAC at or below "+
+      Math.round(RULE.cac_efficient*100)+"% of the ceiling. At risk: up to "+Math.round(RULE.cac_at_risk*100-100)+
+      "% over it. The Action column above ranks channels on cost per value dollar and can disagree.",
     "match":"How the opportunity ties to paid media: primary, account-only or influenced.",
     "utm source":"Where the click came from.",
     "utm medium":"The channel type, such as cpc or paid-social.",
@@ -1611,10 +1914,12 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     var t=[].map.call(el.childNodes,function(n){ return n.nodeType===3||n.nodeType===1&&!/arr/.test(n.className)?n.textContent:''; }).join('').replace(/\s+/g,' ').trim().toLowerCase();
     return GLOSS[t]?t:null; }
   function _giDecorate(){ document.querySelectorAll(_GI_SEL).forEach(function(el){ if(el.getAttribute('data-gi')) return; el.setAttribute('data-gi','1'); var k=_giKey(el); if(!k) return;
-    var s=document.createElement('span'); s.className='gi'; s.tabIndex=0; s.setAttribute('role','button'); s.setAttribute('aria-label','Definition'); s.setAttribute('data-tip',GLOSS[k]); s.textContent='ⓘ'; el.appendChild(s); }); }
+    var s=document.createElement('span'); s.className='gi'; s.tabIndex=0; s.setAttribute('role','button'); s.setAttribute('aria-label','Definition');
+      s.setAttribute('data-tip',GLOSS[k]); s.textContent='ⓘ'; el.appendChild(s); }); }
   (function(){ var tip=document.createElement('div'); tip.id='giTip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
     function at(e){ return e.target.closest&&e.target.closest('.gi,.metric-i'); }
-    function show(t){ tip.textContent=t.getAttribute('data-tip'); tip.style.display='block'; var r=t.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, y=r.bottom+8; if(y+h>window.innerHeight-8) y=Math.max(8,r.top-h-8);
+    function show(t){ tip.textContent=t.getAttribute('data-tip'); tip.style.display='block';
+      var r=t.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, y=r.bottom+8; if(y+h>window.innerHeight-8) y=Math.max(8,r.top-h-8);
       tip.style.left=Math.min(window.innerWidth-w-10,Math.max(10,r.left+r.width/2-w/2))+'px'; tip.style.top=y+'px'; }
     function hide(){ tip.style.display='none'; }
     document.addEventListener('mouseover',function(e){ var t=at(e); if(t) show(t); else hide(); });
@@ -1623,7 +1928,8 @@ tr.vz-total td { font-weight:650;border-top:1px solid var(--border-strong) }
     document.addEventListener('click',function(e){ var t=at(e); if(t){ e.stopPropagation(); e.preventDefault(); show(t); } },true);   // a definition never sorts its column
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
     window.addEventListener('scroll',hide,{passive:true});
-    var pend=0; new MutationObserver(function(){ if(pend) return; pend=setTimeout(function(){ pend=0; _giDecorate(); },30); }).observe(document.querySelector('.wrap'),{childList:true,subtree:true}); _giDecorate(); })();
+    var pend=0; new MutationObserver(function(){ if(pend) return; pend=setTimeout(function(){ pend=0; _giDecorate(); },30);
+      }).observe(document.querySelector('.wrap'),{childList:true,subtree:true}); _giDecorate(); })();
 })();
 </script>
 </body>

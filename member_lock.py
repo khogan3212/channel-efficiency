@@ -29,9 +29,9 @@ def save(quarter, touches, locked_on):
     return len(rows)
 
 
-def apply(touches, created_lo):
+def apply(touches):
     """touches: resolved live rows. Returns them with every locked-quarter member replaced by its snapshot.
-    created_lo: the caller's own lower bound, so the snapshot does not add rows it would not have asked for."""
+    The caller cuts the result to its own dates, live and locked rows alike."""
     snap = snapshots()
     if not snap:
         return touches
@@ -45,6 +45,6 @@ def apply(touches, created_lo):
             out.append(t)
         # else: a new arrival into a locked quarter -> ignored
     for mid, q in owner.items():                   # deleted or re-tagged in the CRM since -> kept
-        if mid not in seen and snap[q][mid]["created"] >= created_lo.isoformat():
+        if mid not in seen:
             out.append(snap[q][mid])
     return sorted(out, key=lambda t: t["id"])

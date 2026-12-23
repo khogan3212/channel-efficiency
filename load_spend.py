@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Ad spend for the live window -> build/spend_raw_new.json, one row per channel x campaign x month x landing offer x format.
+A credit or refund is a negative row and lowers its campaign's month, which can end up below zero.
 Locked quarters come from locked/spend_<Q>.json and are never pulled again, so a platform restating last quarter's
 spend cannot move a closed number."""
 from collections import defaultdict
@@ -24,7 +25,7 @@ def rows_for(lo, hi):
         fmt = (r["ad_format"] or "").strip() or "Unknown"
         cents[(ch, r["campaign"].strip(), r["date"][:7], norm_offer(r["landing_offer"]), fmt)] += round(float(r["spend"]) * 100)
     return [{"ch": k[0], "camp": k[1], "month": k[2], "q": W.q_of_month(k[2]), "cp": k[3], "fmt": k[4], "spend": v / 100}
-            for k, v in sorted(cents.items()) if v > 0]
+            for k, v in sorted(cents.items()) if v]
 
 
 def main():

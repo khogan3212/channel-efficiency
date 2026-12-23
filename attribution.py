@@ -31,11 +31,20 @@ def is_test_record(name):
 
 
 # ---- channel ----------------------------------------------------------------------------------------------------
+def is_paid_medium(med):
+    """Only the medium can say a click was paid for. The source cannot: linkedin / social and linkedin / email are free."""
+    words = [w for w in re.split(r"[^a-z0-9]+", nz(med)) if w]
+    if any(w in config.UNPAID_MEDIUM_WORDS for w in words):
+        return False
+    return any(w.startswith("paid") or w in config.PAID_MEDIUM_WORDS for w in words)
+
+
 def channel_of(src, med):
+    """The paid channel of a touch, or None when it was not paid for."""
     s, m = nz(src), nz(med)
     s = "" if s in config.BLANK_UTM else s
     m = "" if m in config.BLANK_UTM else m
-    if not s and not m:
+    if not is_paid_medium(m):
         return None
     for rule in config.CHANNEL_RULES:
         if (s in rule.get("source_is", ()) or m in rule.get("medium_is", ())
@@ -117,7 +126,8 @@ def tie_opp(touches, opp_date, primary_contacts):
 
     A touch counts when it happened 0 to TIE_WINDOW_DAYS before the opportunity was created. A real form fill always
     beats a workflow signal: primary contact, then anyone at the account, then workflow signals alone. The most recent
-    touch of the winning kind gives the opportunity its channel, campaign and conversion point."""
+    touch OF THE WINNING TIER gives the opportunity its channel, campaign and conversion point: a primary credit goes to
+    the primary contact's own form fill, even when a colleague filled one later."""
     lo = opp_date - timedelta(days=config.TIE_WINDOW_DAYS)
     live = [t for t in touches if lo <= t["date"] <= opp_date]
     if not live:
@@ -127,8 +137,8 @@ def tie_opp(touches, opp_date, primary_contacts):
     inbound = [t for t in live if not t["workflow"]]
     if not inbound:
         return "influenced", latest(live)
-    tier = "primary" if any(t["contact"] in primary_contacts for t in inbound) else "account-only"
-    return tier, latest(inbound)
+    own = [t for t in inbound if t["contact"] in primary_contacts]
+    return ("primary", latest(own)) if own else ("account-only", latest(inbound))
 
 
 def tie_format(touch, touches, opp_date):

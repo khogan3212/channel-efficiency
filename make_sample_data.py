@@ -8,7 +8,7 @@ import json
 import math
 import os
 import random
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 
 import paths
 

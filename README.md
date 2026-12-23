@@ -1,5 +1,9 @@
 # Channel efficiency
 
+**[Open the live dashboard](https://khogan3212.github.io/channel-efficiency/sample-dashboard.html)**
+
+![The dashboard: spend, revenue and customer cost for the selected quarters](images/screenshot.png)
+
 A Python pipeline and a one-page dashboard that answer one question: which paid channels produce pipeline and customers at a cost the business can afford?
 
 Ad spend and CRM campaign members go in. The pipeline works out each lead's segment, channel, conversion point and funnel stage, ties opportunities to paid leads, joins revenue, freezes closed quarters, checks its own output, and writes a self-contained HTML page.
@@ -11,9 +15,11 @@ This is a work project that was refreshed weekly. This version keeps the pipelin
 Python 3.9 or later, no packages.
 
 ```
-./run_demo.sh                               # about 5 seconds, writes demo/channel-efficiency-dashboard.html
-python3 -m unittest discover -s tests       # about 20 seconds, offline
+./run_demo.sh                               # writes demo/channel-efficiency-dashboard.html
+python3 -m unittest discover -s tests       # offline
 ```
+
+`tests/test_page.py` opens the sample page in headless Chrome and checks its arithmetic. It is skipped where Chrome is not installed.
 
 To look without running anything, open `sample-dashboard.html`. It is the page the demo builds.
 
@@ -35,13 +41,15 @@ The demo runs the life of the pipeline with a pinned clock: freeze 2024, build i
 
 `build_forward.sh` runs all of it. If a check fails, the live page is left alone.
 
-**Attribution.** An opportunity counts when its account had a paid touch in the 90 days before it was created. It is credited once, at the strongest tier: the primary contact filled a form, somebody else at the account did, or the account only showed intent signals.
+**Attribution.** An opportunity counts when its account had a paid touch in the 90 days before it was created. It is credited once, at the strongest tier: the primary contact filled a form, somebody else at the account did, or the account only showed intent signals. The latest touch of that tier gets the credit. Self-serve customers have no opportunity, so their earliest paid form fill does.
 
 **Closed quarters.** `freeze_history.py` turns the past into data once, so a later rule change cannot rewrite it. `lock_quarter.py` then snapshots each quarter's spend and leads after it closes. Opportunities and revenue on those leads keep moving.
 
-**Money.** Every split uses the largest-remainder method, so parts always add back to the source total to the cent.
+**Money.** Every split uses the largest-remainder method, so parts always add back to the source total to the cent. Platform credits are negative spend and are split the same way.
 
-**Reconciliation.** `reconcile.py` reads the numbers back out of the finished page and compares the raw rows with every total the build produced, for every segment, channel and quarter. The demo runs about 2,700 comparisons.
+**CAC.** Finance books whole months, while spend runs to the cutoff. Every CAC divides by its customers the spend of the same booked months, so a month in progress cannot make it look worse.
+
+**Reconciliation.** `reconcile.py` reads the numbers back out of the finished page and compares its rows with every total the build produced, for every segment, channel and quarter. It then adds up the raw source rows on its own, without the pipeline's loaders, and compares spend, leads and revenue with the page. The last demo build runs about 2,900 comparisons. Opportunities have no raw total to compare with, because which of them count is the attribution rule itself.
 
 The rules are written out in `METHODOLOGY.md`, which is also a tab on the page. Segments, routing, channel rules, credit, economics and thresholds are all in `config.py`.
 
@@ -58,5 +66,6 @@ Tabs that depended on other internal feeds (media plan, keywords, creative, geog
 ## Limits
 
 - A blended CAC ceiling over several segments depends on the customer mix in view. Pick one segment for a firm answer.
-- Monthly spend charts keep the built segments when you move a single row to another segment on the Raw Data tab.
+- Spend numbers typed into the page are spread over months, conversion points and ad formats in the proportions of the built data. Typed leads, opportunities, wins and revenue change only the summary tiles and the ranking.
+- A credit or restatement that arrives after its quarter is locked is not picked up. That is what the lock is for.
 - Edits and moved rows are saved in the browser only.

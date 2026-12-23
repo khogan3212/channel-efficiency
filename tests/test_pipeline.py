@@ -149,6 +149,61 @@ class Pipeline(unittest.TestCase):
             self.assertEqual(facts(now, q), facts(self.may, q), q)
         self.assertEqual(weekly_check.changed(self.may["REAL_DATA"], now["REAL_DATA"], ["Q1 2025"]), [])
 
+    def test_leads_are_fetched_by_response_date(self):
+        """Somebody added to a campaign long ago who responds now is a lead now, before and after the quarter is locked."""
+        h = Home(self.tmp.name, "early-members")
+        moved = set()
+
+        def added_long_ago(r):
+            if "2025-01-01" <= r["responded_date"] <= "2025-03-31" and r["created_date"] < "2025-04-10" and r["id"][-1] in "27":
+                moved.add(r["id"])
+                return dict(r, created_date="2024-06-03T15:00:00Z")
+            return r
+        h.edit("campaign_members.csv", added_long_ago)
+        self.assertGreater(len(moved), 40)
+        h.run("freeze_history.py", "2024-12-31", "--as-of", "2025-03-31")
+        h.build("2025-04-10", "2025-04-11")
+        self.assertEqual(facts(h.data(), "Q1 2025"), facts(self.april, "Q1 2025"))
+        h.run("lock_quarter.py", "Q1 2025")
+        h.edit("campaign_members.csv", lambda r: None if r["id"] in moved else r)          # and then deleted in the CRM
+        h.build("2025-05-18", "2025-05-19")
+        self.assertEqual(facts(h.data(), "Q1 2025"), facts(self.may, "Q1 2025"))
+
+    def test_a_platform_credit_lowers_spend(self):
+        h = self.branch("credit")
+        credit = ["2025-05-05", "programmatic", "na_en_awareness_tofu_accounts", "", "Display", "-5000.00"]
+        path = os.path.join(h.src, "ad_spend.csv")
+        with open(path, "a") as f:
+            f.write(",".join(credit) + "\n")
+        h.build("2025-05-18", "2025-05-19")                                                # reconcile.py runs inside
+        spend = lambda d, q: round(sum(c["spend"] for qs in d["REAL_DATA"].values() for c in qs[q].values()), 2)
+        self.assertEqual(round(spend(self.may, "Q2 2025") - spend(h.data(), "Q2 2025"), 2), 5000)
+        self.assertEqual(spend(self.may, "Q1 2025"), spend(h.data(), "Q1 2025"))
+
+    def test_reconcile_adds_up_the_raw_sources_itself(self):
+        """The page is left alone and the sources change under it: only a check against the raw rows can notice."""
+        def spend(r):
+            return dict(r, spend="%.2f" % (float(r["spend"]) + 1)) if r["date"] == "2025-05-02" and r["platform"] == "meta" else r
+
+        def lead(r):
+            return [r, dict(r, id=r["id"] + "x")] if r["responded_date"] == "2025-05-02" else r
+
+        def paid(r):
+            return dict(r, revenue="%.2f" % (float(r["revenue"]) + 50)) if r["month"] == "2025-04" else r
+        h = self.branch("raw")
+        for file, change in (("ad_spend.csv", spend), ("campaign_members.csv", lead), ("revenue_monthly.csv", paid)):
+            h.edit(file, change)
+        p = h.run("reconcile.py", today="2025-05-19", ok=False)
+        self.assertEqual(p.returncode, 1)
+        for name in ("spend", "leads", "revenue"):
+            self.assertIn("MISMATCH " + name, p.stdout)
+
+    def test_the_sample_page_is_the_current_build(self):
+        with open(self.home.page, encoding="utf-8") as f:
+            page = f.read().replace("var IS_SAMPLE = false;", "var IS_SAMPLE = true;")     # this home reads a copy of the data
+        with open(os.path.join(CODE, "sample-dashboard.html"), encoding="utf-8") as f:
+            self.assertTrue(page == f.read(), "run ./run_demo.sh and copy demo/channel-efficiency-dashboard.html to sample-dashboard.html")
+
     def test_an_open_quarter_does_follow_its_sources(self):
         h = self.branch("open")
         h.edit("ad_spend.csv", lambda r: dict(r, spend="%.2f" % (float(r["spend"]) * 3)) if r["date"] >= "2025-04-01" else r)

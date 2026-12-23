@@ -17,31 +17,37 @@ shape; nothing downstream changes. Credentials belong in the environment, never 
   ad_formats             {channel: {ad or creative id: format}}
 
 `as_of` is the day the question is asked. A live source answers as of now; the sample files carry dated changes, so
-the demo can show what a refresh saw in April and what it sees in May."""
+the demo can show what a refresh saw in April and what it sees in May.
+
+`raw_rows` hands a source over untouched. Only reconcile.py uses it, to add up totals that owe nothing to the functions
+above. With real sources, point it at a separate export of the same systems."""
 import csv
 import os
 
 import paths
+from attribution import local_date
 
 
-def _csv(name):
+def raw_rows(name):
     with open(os.path.join(paths.SOURCE, name), newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
-def campaign_members(created_lo, as_of):
-    lo, hi = created_lo.isoformat(), as_of.isoformat()
-    rows = {r["id"]: r for r in _csv("campaign_members.csv") if lo <= r["created_date"][:10] <= hi}
-    for e in _csv("crm_edits.csv"):                       # someone changed the record later
-        if e["edited_on"] <= hi and e["member_id"] in rows:
+def campaign_members(response_lo, as_of):
+    """Every member that responded on or after response_lo and existed on the as-of day. The lower bound is the RESPONSE
+    date, the date a lead is counted on: a member can be added to a campaign months before it responds."""
+    rows = {r["id"]: r for r in raw_rows("campaign_members.csv")
+            if local_date(r["responded_date"] or r["created_date"]) >= response_lo and local_date(r["created_date"]) <= as_of}
+    for e in raw_rows("crm_edits.csv"):                   # someone changed the record later
+        if e["edited_on"] <= as_of.isoformat() and e["member_id"] in rows:
             rows[e["member_id"]][e["field"]] = e["value"]
     return sorted(rows.values(), key=lambda r: r["id"])
 
 
 def opportunities(as_of):
     out = []
-    for r in _csv("opportunities.csv"):
-        if r["created_date"][:10] > as_of.isoformat():
+    for r in raw_rows("opportunities.csv"):
+        if local_date(r["created_date"]) > as_of:
             continue
         if not r["close_date"] or r["close_date"] > as_of.isoformat():
             r["stage"], r["close_date"] = "Evaluation", ""      # not closed yet on that day
@@ -51,22 +57,22 @@ def opportunities(as_of):
 
 def primary_contacts():
     out = {}
-    for r in _csv("contact_roles.csv"):
+    for r in raw_rows("contact_roles.csv"):
         if r["is_primary"].lower() == "true":
             out.setdefault(r["opportunity_id"], set()).add(r["contact_id"])
     return out
 
 
 def account_names():
-    return {r["id"]: r["name"] for r in _csv("accounts.csv")}
+    return {r["id"]: r["name"] for r in raw_rows("accounts.csv")}
 
 
 def revenue_monthly(last_month):
-    return [r for r in _csv("revenue_monthly.csv") if r["month"] <= last_month]
+    return [r for r in raw_rows("revenue_monthly.csv") if r["month"] <= last_month]
 
 
 def ad_spend(lo, hi):
-    return [r for r in _csv("ad_spend.csv") if lo.isoformat() <= r["date"] <= hi.isoformat()]
+    return [r for r in raw_rows("ad_spend.csv") if lo.isoformat() <= r["date"] <= hi.isoformat()]
 
 
 def ad_formats():

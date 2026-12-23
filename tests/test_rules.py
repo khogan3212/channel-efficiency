@@ -1,5 +1,7 @@
 """Attribution, routing, spend splits: the rules on their own, no files."""
+import ast
 import os
+import pathlib
 import sys
 import unittest
 from datetime import date, timedelta
@@ -9,6 +11,7 @@ import apply_method_c
 import attribution as A
 import build_monthly_spend
 import cm_convspend
+import cm_finance_forward
 import config
 import money
 from build_dashboard import md_to_html, render
@@ -52,6 +55,12 @@ class Tie(unittest.TestCase):
         self.assertEqual(A.tie_opp(ts, OPP, {"C1"})[1]["id"], "c")
         self.assertEqual(A.tie_opp(ts[::-1], OPP, {"C1"})[1]["id"], "c")
 
+    def test_a_primary_credit_goes_to_the_primary_contacts_own_touch(self):
+        own, other = touch(40, id="own", ch="Paid Search"), touch(2, contact="C2", id="colleague")
+        tier, t = A.tie_opp([own, touch(60, id="older"), other], OPP, {"C1"})
+        self.assertEqual((tier, t["id"]), ("primary", "own"))
+        self.assertEqual(A.tie_opp([own, other], OPP, {"C9"})[1]["id"], "colleague")          # account-only: the latest of all
+
     def test_unknown_format_is_borrowed_from_the_same_channel_only(self):
         t = touch(3, fmt="Unknown")
         self.assertEqual(A.tie_format(t, [t, touch(9, fmt="Carousel")], OPP), "Carousel")
@@ -73,6 +82,20 @@ class Fields(unittest.TestCase):
                              ("LinkedIn", "paid-social", "LinkedIn Ads"), ("newsletter", "sponsored-email", "Other Paid"),
                              ("", "", None), ("null", "undefined", None), ("partner-site", "", None)):
             self.assertEqual(A.channel_of(src, med), ch, (src, med))
+
+    def test_unpaid_mediums_never_count_whatever_the_source(self):
+        for src in ("linkedin", "facebook", "instagram", "reddit", "youtube", "google"):
+            for med in ("social", "organic-social", "organic_social", "email", "newsletter", "referral", "non-paid", ""):
+                self.assertIsNone(A.channel_of(src, med), (src, med))
+
+    def test_paid_mediums_in_any_spelling(self):
+        for src, med, ch in (("linkedin", "paid_social", "LinkedIn Ads"), ("facebook", "PaidSocial", "Meta Ads"), ("instagram", "cpc", "Meta Ads"),
+                             ("google-ads", "pmax", "Paid Search"), ("bing", "cpc", "Paid Search"), ("reddit", "paid-social", "Other Paid"),
+                             ("signal-workflow", "paid-signal", "Programmatic")):
+            self.assertEqual(A.channel_of(src, med), ch, (src, med))
+
+    def test_every_channel_has_a_default_segment(self):
+        self.assertEqual(set(config.CHANNEL_DEFAULT_SEGMENT), set(config.CHANNELS))
 
     def test_routing(self):
         self.assertEqual(A.route_segment("Enterprise Sales", "rep-101", "M1"), "ENT")       # the team beats the rep
@@ -106,6 +129,25 @@ class Spend(unittest.TestCase):
         self.assertEqual(money.split(100, {"a": 1, "b": 1, "c": 1}), {"a": 33.34, "b": 33.33, "c": 33.33})
         for amount in (0.01, 0.05, 99.99, 1234.57):
             self.assertEqual(round(sum(money.split(amount, {"a": 3, "b": 7, "c": 11, "d": 0}).values()), 2), amount)
+
+    def test_a_credit_is_split_like_a_charge(self):
+        for amount in (-0.01, -100, -1234.57):
+            parts = money.split(amount, {"a": 3, "b": 7, "c": 11})
+            self.assertEqual(round(sum(parts.values()), 2), amount)
+            self.assertEqual(parts, {k: -v for k, v in money.split(-amount, {"a": 3, "b": 7, "c": 11}).items()})
+
+    def test_method_c_carries_a_credit_with_and_without_leads(self):
+        rows = [dict(spend("a", -30), seg="COM"), dict(spend("c", -7, ch="Programmatic"), seg="COM"),
+                dict(spend("c", 9, cp="Other", ch="Programmatic"), seg="COM")]
+        out, _ = apply_method_c.redistribute(rows, [lead("a", "COM", "Webinar", 2), lead("a", "COM", "Guide", 1)])
+        self.assertEqual({(r["camp"], r["cp"]): r["spend"] for r in out},
+                         {("a", "Webinar"): -20, ("a", "Guide"): -10, ("c", "Guide"): -7, ("c", "Other"): 9})
+
+    def test_stage_shares_survive_a_credit_that_almost_cancels_the_quarter(self):
+        month = [{"seg": "COM", "ch": "Meta Ads", "camp": "plain", "month": "2025-02", "spend": 100}]
+        detail = [dict(spend("plain", 100, cp="Guide"), seg="COM"), dict(spend("plain", -99, cp="Demo Request"), seg="COM")]
+        share = build_monthly_spend.shares(month, detail, ("seg", "month"))["COM"]["2025-02"]
+        self.assertTrue(all(0 <= v <= 1 for v in share.values()), share)
 
     def test_spend_follows_the_campaigns_leads(self):
         mix = cm_convspend.lead_mix([lead("Camp X", "COM", "Guide", 3), lead("camp x", "SELF", "Guide", 1)])
@@ -145,6 +187,22 @@ class Spend(unittest.TestCase):
         detail = [dict(spend("plain", 60, cp="Guide"), seg="COM"), dict(spend("plain", 20, cp="Other"), seg="COM")]
         self.assertEqual(build_monthly_spend.shares(month, detail, ("seg", "month")),
                          {"COM": {"2025-02": {"TOFU": 0, "MOFU": 0.75, "BOFU": 0}}})
+
+
+class Customers(unittest.TestCase):
+    def test_self_serve_credit_goes_to_the_earliest_form_fill(self):
+        ts = [dict(touch(d, id="M%d" % d, ch=ch), acct="NEW", cp="Guide", camp="c", src="s", med="m")
+              for d, ch in ((95, "Programmatic"), (60, "Paid Search"), (5, "Meta Ads"))]
+        got = cm_finance_forward.classify(date(2025, 1, 1), OPP, OPP, ts, {}, {"NEW": OPP}, {})
+        self.assertEqual((got["NEW"]["ch"], got["NEW"]["match"]), ("Paid Search", "self-serve"))        # day 95 is outside the window
+
+
+class Code(unittest.TestCase):
+    def test_no_unused_imports(self):
+        for path in sorted(pathlib.Path(A.__file__).parent.glob("*.py")):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            names = {(a.asname or a.name).split(".")[0] for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+            self.assertEqual(names - {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}, set(), path.name)
 
 
 class Page(unittest.TestCase):

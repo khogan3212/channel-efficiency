@@ -2,6 +2,7 @@
 """Realized and expected revenue from finance actuals, per segment x channel.
  Managed customers    = accounts with a credited opportunity. Segment, channel and tier are the opportunity's own.
  Self-serve customers = accounts with no recent opportunity whose first spend came 0 to 90 days after a paid form fill.
+                        The EARLIEST such form fill gets the credit: it is the one that brought the account in.
  Win-backs            = older customers who return after a gap of $0 months. Only revenue after the return counts.
 
  realized = revenue actually booked since acquisition         run-rate = realized / months with revenue (active only)
@@ -71,7 +72,7 @@ def classify(lo, hi, as_of, touches, credit, first, ledger):
         if A.opp_segment(o["record_type"]) and not A.is_test_record(o["name"]) and (
                 lo <= A.local_date(o["created_date"]) <= hi or (closed and lo <= date.fromisoformat(closed) <= hi)):
             managed.add(o["account_id"])
-    for t in sorted(touches, key=lambda t: (t["date"], t["id"])):
+    for t in sorted(touches, key=lambda t: (t["date"], t["id"])):          # oldest first: the first match is kept
         a, fs = t["acct"], first.get(t["acct"])
         if not fs or t["workflow"] or a in managed or a in out:
             continue
@@ -141,7 +142,7 @@ def write_finance(customers, last):
             month(acq_m)["runrate" + s] += runrate
             month(acq_m)["tenwsum" + s] += runrate * tenure
         status, name = "Active" if active else "Churned", names.get(a, a)
-        rev_detail.append({"n": name, "seg": seg, "ch": ch, "cp": cp, "camp": c["camp"], "match": c["match"],
+        rev_detail.append({"id": a, "n": name, "seg": seg, "ch": ch, "cp": cp, "camp": c["camp"], "match": c["match"],
                            "realized": total, "rm": c["booked"], "runrate": runrate, "tenure": tenure,
                            "expected": round(runrate * max(0, config.ECONOMICS[seg]["life"] - tenure)),
                            "st": status, "q": acq_q, "m": acq_m})

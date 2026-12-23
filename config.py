@@ -38,15 +38,19 @@ CHANNELS = ["Paid Search", "LinkedIn Ads", "Meta Ads", "Programmatic", "Other Pa
 PLATFORMS = {"google_ads": "Paid Search", "linkedin": "LinkedIn Ads", "meta": "Meta Ads", "programmatic": "Programmatic"}
 BLANK_UTM = {"undefined", "null", "none", "[utm_source]", "[utm_medium]"}
 
-# Checked in order, first match wins. A rule matches when ANY of its conditions does. channel None = not paid, drop it.
+# A touch is paid only when a word of its utm_medium says so: one of these, or any word that starts with "paid". Organic
+# social (linkedin / social) and email (linkedin / email) therefore never count, whatever the source. An unpaid word wins.
+PAID_MEDIUM_WORDS = {"cpc", "ppc", "cpm", "cpv", "pmax", "display", "retargeting", "sponsored"}
+UNPAID_MEDIUM_WORDS = {"organic", "referral", "non", "not"}
+
+# Which paid channel it is. Checked in order, first match wins. A rule matches when ANY of its conditions does.
 CHANNEL_RULES = [
-    {"channel": None,           "medium_has": ["referral", "organic"]},
     {"channel": "LinkedIn Ads", "source_has": ["linkedin"]},
     {"channel": "Meta Ads",     "source_has": ["facebook", "instagram", "meta"]},
     {"channel": "Other Paid",   "source_has": ["youtube", "reddit"], "medium_is": ["paid-video"]},
-    {"channel": "Paid Search",  "source_is": ["google", "bing"], "medium_is": ["cpc"], "medium_has": ["paid-search"]},
+    {"channel": "Paid Search",  "source_is": ["google", "google-ads", "bing"], "medium_is": ["cpc", "ppc", "pmax"], "medium_has": ["paid-search"]},
     {"channel": "Programmatic", "source_is": ["signal-workflow", "display-network"], "medium_has": ["paid-signal", "paid-display"]},
-    {"channel": "Other Paid",   "medium_has": ["paid", "sponsored"]},
+    {"channel": "Other Paid",   "medium_has": [""]},                                     # any other paid medium
 ]
 # Account-level intent signal, not a form fill. It can support an opportunity but it is never a lead.
 WORKFLOW_SIGNAL = {"source": "signal-workflow", "medium": "paid-signal"}
@@ -69,7 +73,8 @@ CREDIT = {"primary": 1.0, "account-only": 0.6, "influenced": 0.2}
 TAXONOMY = {"separator": "_", "segment_position": 1, "tokens": {"cm": "COM", "en": "ENT", "ss": "SELF"}}
 CAMPAIGN_SEGMENT = {("Paid Search", "legacy search - category"): "COM"}            # hand map for older names
 SEGMENT_KEYWORDS = [("enterprise", "ENT"), ("trial", "SELF"), ("signup", "SELF")]
-CHANNEL_DEFAULT_SEGMENT = {"Paid Search": "SELF", "LinkedIn Ads": "ENT", "Meta Ads": "COM", "Programmatic": "COM"}
+CHANNEL_DEFAULT_SEGMENT = {"Paid Search": "SELF", "LinkedIn Ads": "ENT", "Meta Ads": "COM", "Programmatic": "COM",
+                           "Other Paid": "COM"}
 
 # ---- funnel stage -----------------------------------------------------------------------------------------------
 STAGES = ["TOFU", "MOFU", "BOFU"]

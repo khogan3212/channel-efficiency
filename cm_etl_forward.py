@@ -31,7 +31,7 @@ def resolve(row, formats):
     if not ch or not d:
         return None
     camp = (utm or row["campaign_name"]).strip()
-    return {"id": row["id"], "created": row["created_date"][:10], "date": d, "q": W.qlabel(d), "ch": ch,
+    return {"id": row["id"], "date": d, "q": W.qlabel(d), "ch": ch,
             "seg": A.route_segment(row["routed_team"], row["routed_rep"], row["id"]),
             "cp": A.cpoint(row["campaign_type"]), "fmt": formats.of(ch, camp, content, W.qlabel(d)),
             "workflow": A.is_workflow(src, med), "acct": row["account_id"], "contact": row["contact_id"],
@@ -42,7 +42,7 @@ def run(lo, hi, as_of, spend_rows, out_dir, suffix):
     tie_lo = lo - timedelta(days=config.TIE_WINDOW_DAYS)
     formats = A.Formats(spend_rows, sources.ad_formats())
     touches = [t for t in (resolve(r, formats) for r in sources.campaign_members(tie_lo, as_of)) if t]
-    touches = [t for t in member_lock.apply(touches, tie_lo) if tie_lo <= t["date"] <= hi]
+    touches = [t for t in member_lock.apply(touches) if tie_lo <= t["date"] <= hi]
 
     res = defaultdict(lambda: dict.fromkeys(COUNTS, 0))      # (seg, q, ch)
     mat = defaultdict(lambda: dict.fromkeys(COUNTS, 0))      # (seg, ch, cp)

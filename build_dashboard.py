@@ -108,7 +108,7 @@ def blocks():
                       for s, ms in paths.jload(paths.build("trend_rev.json")).items()},
     }
     for var in ("OPP_DETAIL", "LEAD_DETAIL", "SPEND_DETAIL", "REV_DETAIL", "SELF_DETAIL",
-                "SPEND_MONTHLY", "SPEND_MONTHLY_CH", "SPEND_STAGE_MO", "SPEND_STAGE_MO_CH"):
+                "SPEND_MONTHLY_CH", "SPEND_STAGE_MO_CH"):
         out[var] = paths.jload(paths.build(var.lower() + ".json"))
     return out
 

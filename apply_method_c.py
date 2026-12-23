@@ -35,11 +35,10 @@ def redistribute(spend_rows, lead_rows):
         mix = seg_mix.get((ch, seg, nz(camp), q)) or camp_mix.get((ch, nz(camp), q))
         tier = 1 if mix else 2
         mix = mix or chan_mix.get((ch, q))
-        if not mix:
-            mix, tier = landing, 3
         total = sum(landing.values())
-        tiers[tier] += total
-        for cp, amt in money.split(total / 100, mix).items():
+        parts = money.split(total / 100, mix) if mix else {cp: c / 100 for cp, c in landing.items() if c}
+        tiers[tier if mix else 3] += total
+        for cp, amt in parts.items():
             out[(ch, seg, camp, cp, fmt, q)] += round(amt * 100)
     rows = [dict(zip(("ch", "seg", "camp", "cp", "fmt", "q"), k), spend=v / 100)
             for k, v in sorted(out.items(), key=lambda kv: (-kv[1], kv[0]))]
