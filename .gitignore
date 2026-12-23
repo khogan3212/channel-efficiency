@@ -1,0 +1,20 @@
+# secrets
+.env*
+*.pem
+*token*.json
+*credentials*
+*auth*.json
+# generated
+/demo/
+/build/
+/frozen_snapshot/
+/locked/
+/data_lock.json
+/data_cutoff.json
+/channel-efficiency-dashboard.html
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

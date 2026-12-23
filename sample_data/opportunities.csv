@@ -1,0 +1,308 @@
+id,name,account_id,record_type,created_date,close_date,stage,total_amount,monthly_budget,contract_start,contract_end
+OPP00001,Quartz Dental 3 - New Business,ACC01453,New Business - Enterprise,2024-05-26T20:56:00Z,2024-07-23,Closed Won,118850,9904,2024-07-28,2025-07-28
+OPP00002,Maple Analytics - New Business,ACC00256,New Business - Commercial,2024-04-05T11:29:00Z,2024-07-05,Closed Lost,32081,2673,2024-07-10,2025-07-10
+OPP00003,Larch Lending - New Business,ACC00566,New Business - Enterprise,2024-04-08T15:44:00Z,,Evaluation,99130,,2024-04-13,2025-04-13
+OPP00004,Juniper Kitchens - New Business,ACC00328,New Business - Enterprise,2024-05-07T04:07:00Z,2024-06-09,Closed Won,38811,3234,2024-06-14,2025-06-14
+OPP00005,Ochre Instruments 2 - New Business,ACC00888,New Business - Commercial,2024-07-02T02:54:00Z,,Discovery,22682,,2024-07-07,2025-07-07
+OPP00006,Juniper Energy - New Business,ACC00547,New Business - Enterprise,2024-04-26T00:31:00Z,,Discovery,52129,4344,2024-05-01,2025-05-01
+OPP00007,Fjord Bakery 3 - New Business,ACC01407,New Business - Commercial,2024-07-06T23:54:00Z,2024-10-14,Closed Won,29444,2454,2024-10-19,2025-10-19
+OPP00008,Tidal Bakery - New Business,ACC00550,New Business - Commercial,2024-06-04T20:41:00Z,2024-07-17,Closed Lost,20700,1725,2024-07-22,2025-07-22
+OPP00009,Fjord Roofing - New Business,ACC00285,New Business - Commercial,2024-05-20T11:51:00Z,2024-07-12,Closed Won,22168,,2024-07-17,2025-07-17
+OPP00010,Sable Outfitters - New Business,ACC00551,New Business - Enterprise,2024-04-18T16:55:00Z,,Discovery,82361,6863,2024-04-23,2025-04-23
+OPP00011,Kestrel Studios 2 - New Business,ACC01016,New Business - Commercial,2024-07-10T02:50:00Z,2024-08-27,Closed Lost,25563,2130,2024-09-01,2025-09-01
+OPP00012,Nimbus Studios - New Business,ACC00487,New Business - Enterprise,2024-04-27T13:44:00Z,,Evaluation,58737,,2024-05-02,2025-05-02
+OPP00013,Vesper Roofing - New Business,ACC00331,New Business - Commercial,2024-04-28T03:49:00Z,2024-08-08,Closed Won,42076,3506,2024-08-13,2025-08-13
+OPP00014,Umber Fabrication 2 - New Business,ACC00894,New Business - Commercial,2024-05-11T14:06:00Z,2024-07-16,Closed Lost,51616,4301,2024-07-21,2025-07-21
+OPP00015,Contest Studios 2 - New Business,ACC01023,New Business - Commercial,2024-05-01T11:30:00Z,2024-07-21,Closed Lost,42512,3543,2024-07-26,2025-07-26
+OPP00016,Harbor Dental - New Business,ACC00011,New Business - Commercial,2024-05-07T15:56:00Z,2024-07-28,Closed Lost,27012,2251,2024-08-02,2025-08-02
+OPP00017,Harbor Security - New Business,ACC00476,New Business - Commercial,2024-07-24T10:35:00Z,2024-08-13,Closed Won,33078,2756,2024-08-18,2025-08-18
+OPP00018,Contest Optics - New Business,ACC00026,New Business - Commercial,2024-05-11T17:23:00Z,,Discovery,24438,2036,2024-05-16,2025-05-16
+OPP00019,Harbor Dental 3 - New Business,ACC01307,New Business - Commercial,2024-05-12T19:05:00Z,2024-08-03,Closed Lost,14539,,2024-08-08,2025-08-08
+OPP00020,Sable Foods - New Business,ACC00336,New Business - Commercial,2024-05-11T15:08:00Z,2024-08-15,Closed Won,15881,1323,2024-08-20,2025-08-20
+OPP00021,Maple Fabrication - New Business,ACC00337,New Business - Commercial,2024-08-18T13:03:00Z,2024-11-06,Closed Lost,39094,3258,2024-11-11,2025-11-11
+OPP00022,Sable Logistics - New Business,ACC00308,New Business - Commercial,2024-05-15T01:33:00Z,2024-06-24,Closed Lost,8713,726,2024-06-29,2025-06-29
+OPP00023,Larch Logistics 2 - New Business,ACC00658,New Business - Enterprise,2024-05-26T08:38:00Z,,Discovery,139426,11619,2024-05-31,2025-05-31
+OPP00024,Zephyr Textiles - New Business,ACC00629,New Business - Commercial,2024-08-20T06:15:00Z,2024-10-21,Closed Won,12688,1057,2024-10-26,2025-10-26
+OPP00025,Maple Learning - New Business,ACC00523,New Business - Commercial,2024-05-22T16:51:00Z,,Proposal,26746,,2024-05-27,2025-05-27
+OPP00026,Cobalt Textiles - New Business,ACC00343,New Business - Commercial,2024-08-18T12:31:00Z,2024-11-12,Closed Lost,24469,2039,2024-11-17,2025-11-17
+OPP00027,Contest Energy - New Business,ACC00344,New Business - Commercial,2024-06-09T13:16:00Z,,Evaluation,62013,5168,2024-06-14,2025-06-14
+OPP00028,Yarrow Energy 3 - New Business,ACC01308,New Business - Commercial,2024-06-09T10:34:00Z,2024-07-14,Closed Won,17076,1423,2024-07-19,2025-07-19
+OPP00029,Nimbus Kitchens 2 - New Business,ACC01030,New Business - Commercial,2024-05-24T16:48:00Z,2024-07-29,Closed Won,26057,2171,2024-08-03,2025-08-03
+OPP00030,Willow Bakery 3 - New Business,ACC01465,New Business - Commercial,2024-06-24T17:14:00Z,2024-07-16,Closed Won,31797,,2024-07-21,2025-07-21
+OPP00031,Fjord Learning 2 - New Business,ACC01161,New Business - Commercial,2024-05-23T12:57:00Z,2024-07-04,Closed Lost,22292,1858,2024-07-09,2025-07-09
+OPP00032,Larch Fabrication - New Business,ACC00036,New Business - Commercial,2024-07-18T07:19:00Z,2024-09-23,Closed Won,22424,1869,2024-09-28,2025-09-28
+OPP00033,Larch Dental 2 - New Business,ACC00663,New Business - Enterprise,2024-08-23T10:41:00Z,,Discovery,90478,,2024-08-28,2025-08-28
+OPP00034,Quartz Kitchens - New Business,ACC00634,New Business - Commercial,2024-05-27T17:22:00Z,2024-07-10,Closed Lost,19482,,2024-07-15,2025-07-15
+OPP00035,Dune Logistics - New Business,ACC00001,New Business - Commercial,2024-06-03T01:47:00Z,2024-07-19,Closed Won,23282,1940,2024-07-24,2025-07-24
+OPP00036,Cobalt Bakery 2 - New Business,ACC00665,New Business - Enterprise,2024-05-29T23:26:00Z,2024-08-25,Closed Lost,61431,,2024-08-30,2025-08-30
+OPP00037,Pebble Lending - New Business,ACC00347,New Business - Commercial,2024-07-02T13:04:00Z,2024-07-20,Closed Lost,20927,,2024-07-25,2025-07-25
+OPP00038,Sable Optics - New Business,ACC00349,New Business - Commercial,2024-07-03T00:04:00Z,,Discovery,36295,,2024-07-08,2025-07-08
+OPP00039,Vesper Learning - New Business,ACC00350,New Business - Commercial,2024-08-25T15:48:00Z,2024-09-15,Closed Lost,29663,,2024-09-20,2025-09-20
+OPP00040,Russet Fabrication - New Business,ACC00311,New Business - Commercial,2024-06-26T00:27:00Z,,Discovery,27590,,2024-07-01,2025-07-01
+OPP00041,Pebble Instruments - New Business,ACC00283,New Business - Commercial,2024-08-01T04:49:00Z,2024-09-24,Closed Lost,25494,2125,2024-09-29,2025-09-29
+OPP00042,Yarrow Kitchens 3 - New Business,ACC01310,New Business - Commercial,2024-08-29T20:14:00Z,2024-11-01,Closed Won,25700,2142,2024-11-06,2025-11-06
+OPP00043,Fjord Software 2 - New Business,ACC00942,New Business - Commercial,2024-06-13T05:20:00Z,2024-08-17,Closed Won,31334,2611,2024-08-22,2025-08-22
+OPP00044,Cobalt Hospitality - New Business,ACC00383,New Business - Enterprise,2024-07-01T00:49:00Z,,Evaluation,56359,4697,2024-07-06,2025-07-06
+OPP00045,Willow Robotics 3 - New Business,ACC01314,New Business - Enterprise,2024-06-23T10:22:00Z,2024-08-24,Closed Won,112320,,2024-08-29,2025-08-29
+OPP00046,Amber Lending - New Business,ACC00356,New Business - Commercial,2024-09-12T12:24:00Z,,Proposal,27669,,2024-09-17,2025-09-17
+OPP00047,Quartz Software 2 - New Business,ACC01050,New Business - Commercial,2024-08-19T02:10:00Z,2024-11-11,Closed Won,17895,1491,2024-11-16,2025-11-16
+OPP00048,Willow Robotics 2 - New Business,ACC00666,New Business - Commercial,2024-07-01T04:23:00Z,,Evaluation,58965,4914,2024-07-06,2025-07-06
+OPP00049,Indigo Kitchens 3 - New Business,ACC01471,New Business - Commercial,2024-09-19T00:48:00Z,2024-11-04,Closed Lost,17631,1469,2024-11-09,2025-11-09
+OPP00050,Nimbus Payroll - New Business,ACC00392,New Business - Commercial,2024-07-09T20:13:00Z,2024-09-27,Closed Won,35994,3000,2024-10-02,2025-10-02
+OPP00051,Indigo Clinics 3 - New Business,ACC01316,New Business - Commercial,2024-10-11T06:07:00Z,,Proposal,29068,,2024-10-16,2025-10-16
+OPP00052,Amber Fabrication - New Business,ACC00637,New Business - Commercial,2024-08-31T14:44:00Z,2024-12-09,Closed Lost,27610,2301,2024-12-14,2025-12-14
+OPP00053,Dune Learning 2 - New Business,ACC00739,New Business - Commercial,2024-10-06T17:55:00Z,,Evaluation,22911,,2024-10-11,2025-10-11
+OPP00054,Willow Marine - New Business,ACC00558,New Business - Enterprise,2024-09-07T18:44:00Z,2024-11-19,Closed Won,42534,3545,2024-11-24,2025-11-24
+OPP00055,Birch Studios 2 - New Business,ACC00677,New Business - Commercial,2024-09-07T03:12:00Z,2024-12-14,Closed Won,29953,,2024-12-19,2025-12-19
+OPP00056,Harbor Clinics 3 - New Business,ACC01476,New Business - Commercial,2024-07-15T00:13:00Z,,Discovery,31911,,2024-07-20,2025-07-20
+OPP00057,Latest Marine - New Business,ACC00359,New Business - Commercial,2024-07-19T07:14:00Z,2024-09-23,Closed Lost,27990,2332,2024-09-28,2025-09-28
+OPP00058,Dune Robotics - New Business,ACC00238,New Business - Commercial,2024-08-21T09:07:00Z,2024-11-15,Closed Won,42168,3514,2024-11-20,2025-11-20
+OPP00059,Willow Fabrication - New Business,ACC00640,New Business - Commercial,2024-07-25T21:43:00Z,2024-09-18,Closed Lost,17910,1493,2024-09-23,2025-09-23
+OPP00060,Umber Bakery 2 - New Business,ACC00784,New Business - Enterprise,2024-07-26T04:06:00Z,2024-10-13,Closed Lost,49232,,2024-10-18,2025-10-18
+OPP00061,Amber Bakery - New Business,ACC00360,New Business - Commercial,2024-07-22T18:01:00Z,2024-09-04,Closed Won,17883,1490,2024-09-09,2025-09-09
+OPP00062,Kestrel Textiles - New Business,ACC00559,New Business - Enterprise,2024-10-23T05:03:00Z,2025-01-15,Closed Lost,72805,6067,2025-01-20,2026-01-20
+OPP00063,Amber Software - New Business,ACC00362,New Business - Commercial,2024-08-07T04:30:00Z,2024-08-25,Closed Lost,30284,2524,2024-08-30,2025-08-30
+OPP00064,Garnet Outfitters - New Business,ACC00641,New Business - Commercial,2024-08-07T02:34:00Z,2024-08-28,Closed Lost,24630,,2024-09-02,2025-09-02
+OPP00065,Amber Robotics 2 - New Business,ACC00785,New Business - Enterprise,2024-07-27T20:27:00Z,2024-09-21,Closed Won,159911,13326,2024-09-26,2025-09-26
+OPP00066,Tidal Analytics 3 - New Business,ACC01439,New Business - Enterprise,2024-08-17T20:53:00Z,2024-10-09,Closed Lost,104856,8738,2024-10-14,2025-10-14
+OPP00067,Umber Lending - New Business,ACC00367,New Business - Commercial,2024-08-10T03:03:00Z,2024-11-22,Closed Lost,45854,,2024-11-27,2025-11-27
+OPP00068,Indigo Analytics 2 - New Business,ACC00912,New Business - Commercial,2024-10-23T07:19:00Z,2025-01-27,Closed Lost,21689,1807,2025-02-01,2026-02-01
+OPP00069,Cobalt Security - New Business,ACC00369,New Business - Commercial,2024-09-07T11:48:00Z,2024-11-17,Closed Won,32072,2673,2024-11-22,2025-11-22
+OPP00070,Contest Software - New Business,ACC00332,New Business - Enterprise,2024-08-10T13:36:00Z,2024-09-19,Closed Lost,81935,,2024-09-24,2025-09-24
+OPP00071,Zephyr Analytics 2 - New Business,ACC01061,New Business - Commercial,2024-10-03T00:26:00Z,,Evaluation,49804,,2024-10-08,2025-10-08
+OPP00072,Russet Security - New Business,ACC00563,New Business - Commercial,2024-08-22T03:06:00Z,,Discovery,24767,,2024-08-27,2025-08-27
+OPP00073,Amber Outfitters - New Business,ACC00642,New Business - Commercial,2024-11-08T14:20:00Z,2025-01-09,Closed Lost,8764,,2025-01-14,2026-01-14
+OPP00074,Maple Optics - New Business,ACC00376,New Business - Commercial,2024-11-22T11:35:00Z,2025-02-21,Closed Won,22965,,2025-02-26,2026-02-26
+OPP00075,Contest Roofing 2 - New Business,ACC01184,New Business - Commercial,2024-10-16T08:50:00Z,,Evaluation,37979,,2024-10-21,2025-10-21
+OPP00076,Tidal Studios - New Business,ACC00329,New Business - Commercial,2024-10-20T08:19:00Z,,Proposal,37256,3105,2024-10-25,2025-10-25
+OPP00077,Maple Foods - New Business,ACC00265,New Business - Commercial,2024-10-26T15:19:00Z,2024-11-16,Closed Lost,35693,,2024-11-21,2025-11-21
+OPP00078,Nimbus Software 2 - New Business,ACC00792,New Business - Enterprise,2024-09-04T08:26:00Z,2024-11-07,Closed Won,53967,,2024-11-12,2025-11-12
+OPP00079,Juniper Studios - New Business,ACC00502,New Business - Commercial,2024-11-01T22:13:00Z,2024-12-21,Closed Lost,39517,,2024-12-26,2025-12-26
+OPP00080,Willow Textiles 3 - New Business,ACC01359,New Business - Commercial,2024-09-14T08:43:00Z,2024-11-07,Closed Lost,28803,2400,2024-11-12,2025-11-12
+OPP00081,Yarrow Lending 2 - New Business,ACC00696,New Business - Enterprise,2024-11-29T08:34:00Z,2025-02-05,Closed Won,67415,5618,2025-02-10,2026-02-10
+OPP00082,Umber Optics - New Business,ACC00503,New Business - Commercial,2024-09-22T07:21:00Z,2024-11-30,Closed Lost,35773,,2024-12-05,2025-12-05
+OPP00083,Elm Freight 3 - New Business,ACC01320,New Business - Enterprise,2024-09-16T01:23:00Z,2024-12-09,Closed Lost,41286,3441,2024-12-14,2025-12-14
+OPP00084,Umber Freight - New Business,ACC00567,New Business - Enterprise,2024-12-01T07:18:00Z,2025-01-05,Closed Lost,59756,4980,2025-01-10,2026-01-10
+OPP00085,Birch Robotics 2 - New Business,ACC00697,New Business - Enterprise,2024-12-01T00:39:00Z,2024-12-25,Closed Lost,79641,6637,2024-12-30,2025-12-30
+OPP00086,Latest Freight - New Business,ACC00568,New Business - Enterprise,2024-09-18T09:03:00Z,,Discovery,57191,4766,2024-09-23,2025-09-23
+OPP00087,Fjord Optics 3 - New Business,ACC01482,New Business - Commercial,2024-09-15T06:05:00Z,2024-12-18,Closed Won,23369,1947,2024-12-23,2025-12-23
+OPP00088,Larch Instruments - New Business,ACC00394,New Business - Commercial,2024-09-29T13:02:00Z,2024-12-15,Closed Won,41265,3439,2024-12-20,2025-12-20
+OPP00089,Latest Kitchens - New Business,ACC00527,New Business - Commercial,2024-09-23T23:15:00Z,,Discovery,22643,1887,2024-09-28,2025-09-28
+OPP00090,Larch Kitchens - New Business,ACC00443,New Business - Enterprise,2024-09-24T05:56:00Z,,Discovery,52924,4410,2024-09-29,2025-09-29
+OPP00091,Russet Analytics 2 - New Business,ACC00657,New Business - Enterprise,2024-12-21T05:40:00Z,,Evaluation,67952,,2024-12-26,2025-12-26
+OPP00092,Umber Energy 2 - New Business,ACC00700,New Business - Enterprise,2024-09-27T12:41:00Z,2024-11-25,Closed Lost,58754,,2024-11-30,2025-11-30
+OPP00093,Tidal Energy - New Business,ACC00051,New Business - Commercial,2024-12-24T21:26:00Z,2025-01-25,Closed Lost,32039,,2025-01-30,2026-01-30
+OPP00094,Contest Hospitality 3 - New Business,ACC01365,New Business - Commercial,2024-10-16T18:47:00Z,2025-01-26,Closed Lost,28306,,2025-01-31,2026-01-31
+OPP00095,Harbor Foods - New Business,ACC00390,New Business - Commercial,2024-10-20T15:38:00Z,2025-01-05,Closed Won,37633,3136,2025-01-10,2026-01-10
+OPP00096,Zephyr Outfitters 3 - New Business,ACC01327,New Business - Commercial,2024-10-20T10:57:00Z,,Proposal,38374,3198,2024-10-25,2025-10-25
+OPP00097,Quartz Lending - New Business,ACC00255,New Business - Commercial,2024-11-05T15:59:00Z,,Discovery,29825,2485,2024-11-10,2025-11-10
+OPP00098,Latest Hospitality 2 - New Business,ACC00703,New Business - Enterprise,2025-01-16T14:46:00Z,,Evaluation,69732,5811,2025-01-21,2026-01-21
+OPP00099,Fjord Fabrication - New Business,ACC00510,New Business - Commercial,2024-11-02T09:59:00Z,2025-01-04,Closed Lost,25197,2100,2025-01-09,2026-01-09
+OPP00100,Amber Bakery 2 - New Business,ACC01008,New Business - Commercial,2025-01-18T23:21:00Z,2025-04-17,Closed Won,18182,1515,2025-04-22,2026-04-22
+OPP00101,Nimbus Marine 2 - New Business,ACC00798,New Business - Enterprise,2024-10-20T13:06:00Z,,Evaluation,79480,6623,2024-10-25,2025-10-25
+OPP00102,Umber Kitchens - New Business,ACC00397,New Business - Commercial,2025-01-20T19:21:00Z,2025-04-17,Closed Lost,27653,2304,2025-04-22,2026-04-22
+OPP00103,Birch Analytics - New Business,ACC00573,New Business - Enterprise,2024-10-16T12:49:00Z,2024-12-23,Closed Lost,142423,11869,2024-12-28,2025-12-28
+OPP00104,Elm Roofing 2 - New Business,ACC00801,New Business - Commercial,2025-01-14T01:17:00Z,2025-04-26,Closed Won,22102,1842,2025-05-01,2026-05-01
+OPP00105,Amber Roofing 2 - New Business,ACC00861,New Business - Enterprise,2024-10-21T14:29:00Z,2024-11-24,Closed Won,80015,,2024-11-29,2025-11-29
+OPP00106,Birch Hospitality - New Business,ACC00400,New Business - Commercial,2024-10-31T02:02:00Z,2024-12-20,Closed Won,33341,2778,2024-12-25,2025-12-25
+OPP00107,Tidal Software 2 - New Business,ACC00862,New Business - Enterprise,2024-11-24T01:32:00Z,,Evaluation,49944,4162,2024-11-29,2025-11-29
+OPP00108,Quartz Software - New Business,ACC00402,New Business - Enterprise,2024-10-23T08:50:00Z,2024-12-17,Closed Won,137857,,2024-12-22,2025-12-22
+OPP00109,Yarrow Software - New Business,ACC00154,New Business - Commercial,2024-11-12T13:23:00Z,,Discovery,27630,2303,2024-11-17,2025-11-17
+OPP00110,Amber Clinics - New Business,ACC00577,New Business - Enterprise,2025-01-24T10:32:00Z,2025-03-12,Closed Won,82489,,2025-03-17,2026-03-17
+OPP00111,Juniper Roofing 2 - New Business,ACC00719,New Business - Enterprise,2024-10-31T00:58:00Z,2024-11-18,Closed Won,88320,7360,2024-11-23,2025-11-23
+OPP00112,Dune Clinics - New Business,ACC00384,New Business - Commercial,2025-02-05T02:09:00Z,2025-03-30,Closed Won,19033,1586,2025-04-04,2026-04-04
+OPP00113,Sable Lending 2 - New Business,ACC00938,New Business - Commercial,2024-12-04T17:15:00Z,2024-12-27,Closed Lost,44543,3712,2025-01-01,2026-01-01
+OPP00114,Russet Hospitality 3 - New Business,ACC01329,New Business - Enterprise,2024-11-12T09:05:00Z,2024-12-21,Closed Lost,25377,,2024-12-26,2025-12-26
+OPP00115,Amber Freight - New Business,ACC00405,New Business - Commercial,2025-02-01T08:56:00Z,2025-04-16,Closed Won,16458,1371,2025-04-21,2026-04-21
+OPP00116,Vesper Optics - New Business,ACC00581,New Business - Enterprise,2024-11-08T20:58:00Z,,Discovery,103034,,2024-11-13,2025-11-13
+OPP00117,Maple Textiles - New Business,ACC00462,New Business - Commercial,2025-01-01T21:08:00Z,,Proposal,24418,,2025-01-06,2026-01-06
+OPP00118,Harbor Hospitality 2 - New Business,ACC01090,New Business - Commercial,2024-11-10T15:38:00Z,2025-02-06,Closed Lost,31158,2596,2025-02-11,2026-02-11
+OPP00119,Pebble Dental 3 - New Business,ACC01472,New Business - Commercial,2025-01-02T10:28:00Z,2025-03-18,Closed Lost,18865,,2025-03-23,2026-03-23
+OPP00120,Maple Security 2 - New Business,ACC00712,New Business - Commercial,2024-11-29T22:25:00Z,2025-02-25,Closed Won,11634,,2025-03-02,2026-03-02
+OPP00121,Tidal Hospitality 2 - New Business,ACC00714,New Business - Enterprise,2024-11-14T01:04:00Z,2025-01-01,Closed Won,61035,5086,2025-01-06,2026-01-06
+OPP00122,Amber Textiles - New Business,ACC00514,New Business - Commercial,2025-02-07T00:52:00Z,2025-03-04,Closed Lost,24005,,2025-03-09,2026-03-09
+OPP00123,Zephyr Dental - New Business,ACC00515,New Business - Commercial,2025-02-18T12:11:00Z,2025-03-08,Closed Lost,20780,,2025-03-13,2026-03-13
+OPP00124,Zephyr Analytics - New Business,ACC00413,New Business - Commercial,2024-12-25T13:05:00Z,,Evaluation,18483,1540,2024-12-30,2025-12-30
+OPP00125,Juniper Hospitality 3 - New Business,ACC01430,New Business - Enterprise,2025-02-11T18:54:00Z,2025-03-15,Closed Won,125961,,2025-03-20,2026-03-20
+OPP00126,Indigo Foods 2 - New Business,ACC00716,New Business - Commercial,2025-02-22T11:57:00Z,2025-03-31,Closed Won,22564,,2025-04-05,2026-04-05
+OPP00127,Harbor Energy 2 - New Business,ACC01094,New Business - Commercial,2025-01-18T09:27:00Z,2025-04-21,Closed Lost,31909,,2025-04-26,2026-04-26
+OPP00128,Contest Hospitality 2 - New Business,ACC00717,New Business - Enterprise,2025-01-19T23:11:00Z,,Evaluation,87888,,2025-01-24,2026-01-24
+OPP00129,Sable Dental 2 - New Business,ACC00943,New Business - Commercial,2024-11-29T22:23:00Z,,Proposal,32733,,2024-12-04,2025-12-04
+OPP00130,Russet Software - New Business,ACC00140,New Business - Commercial,2024-12-12T09:05:00Z,2025-01-31,Closed Lost,31373,,2025-02-05,2026-02-05
+OPP00131,Indigo Logistics 2 - New Business,ACC00813,New Business - Enterprise,2024-12-03T03:30:00Z,2025-02-11,Closed Won,74422,,2025-02-16,2026-02-16
+OPP00132,Kestrel Outfitters 2 - New Business,ACC01097,New Business - Commercial,2024-12-01T17:22:00Z,2025-01-19,Closed Won,18162,,2025-01-24,2026-01-24
+OPP00133,Elm Lending - New Business,ACC00585,New Business - Commercial,2024-12-12T14:59:00Z,2025-01-06,Closed Lost,39459,3288,2025-01-11,2026-01-11
+OPP00134,Willow Bakery 2 - New Business,ACC00817,New Business - Enterprise,2025-03-01T03:37:00Z,2025-04-09,Closed Lost,64515,5376,2025-04-14,2026-04-14
+OPP00135,Pebble Foods - New Business,ACC00422,New Business - Commercial,2025-02-05T00:56:00Z,2025-04-14,Closed Won,23993,,2025-04-19,2026-04-19
+OPP00136,Harbor Instruments - New Business,ACC00589,New Business - Enterprise,2024-12-17T10:13:00Z,,Discovery,78700,,2024-12-22,2025-12-22
+OPP00137,Cobalt Foods 2 - New Business,ACC00868,New Business - Enterprise,2025-01-11T16:50:00Z,2025-04-06,Closed Lost,90602,7550,2025-04-11,2026-04-11
+OPP00138,Elm Marine 2 - New Business,ACC01108,New Business - Commercial,2025-01-13T16:35:00Z,2025-03-01,Closed Lost,20877,,2025-03-06,2026-03-06
+OPP00139,Pebble Roofing - New Business,ACC00517,New Business - Commercial,2025-04-02T08:23:00Z,2025-04-22,Closed Lost,33283,,2025-04-27,2026-04-27
+OPP00140,Yarrow Foods 2 - New Business,ACC00728,New Business - Enterprise,2024-12-28T17:26:00Z,2025-02-20,Closed Lost,51160,4263,2025-02-25,2026-02-25
+OPP00141,Garnet Hospitality 3 - New Business,ACC01333,New Business - Commercial,2024-12-29T18:27:00Z,2025-01-23,Closed Lost,28837,,2025-01-28,2026-01-28
+OPP00142,Garnet Learning - New Business,ACC00431,New Business - Commercial,2025-04-01T15:19:00Z,2025-04-27,Closed Lost,19624,,2025-05-02,2026-05-02
+OPP00143,Maple Marine - New Business,ACC00591,New Business - Enterprise,2025-04-10T22:14:00Z,2025-06-19,Closed Lost,78607,6551,2025-06-24,2026-06-24
+OPP00144,Indigo Lending 2 - New Business,ACC00923,New Business - Commercial,2025-01-24T17:46:00Z,2025-05-06,Closed Won,29174,2431,2025-05-11,2026-05-11
+OPP00145,Willow Lending 2 - New Business,ACC01111,New Business - Commercial,2025-01-25T08:54:00Z,2025-05-03,Closed Lost,17793,,2025-05-08,2026-05-08
+OPP00146,Nimbus Bakery - New Business,ACC00593,New Business - Commercial,2025-02-09T21:37:00Z,2025-04-10,Closed Lost,18884,,2025-04-15,2026-04-15
+OPP00147,Cobalt Optics 2 - New Business,ACC00734,New Business - Enterprise,2025-02-09T23:23:00Z,2025-04-08,Closed Won,59988,4999,2025-04-13,2026-04-13
+OPP00148,Latest Robotics - New Business,ACC00594,New Business - Enterprise,2025-01-27T09:39:00Z,2025-04-15,Closed Lost,84957,7080,2025-04-20,2026-04-20
+OPP00149,Maple Lending 2 - New Business,ACC00736,New Business - Enterprise,2025-01-21T13:49:00Z,2025-03-11,Closed Lost,69048,5754,2025-03-16,2026-03-16
+OPP00150,Dune Bakery 2 - New Business,ACC00737,New Business - Commercial,2025-04-16T02:00:00Z,2025-07-12,Closed Won,14189,,2025-07-17,2026-07-17
+OPP00151,Amber Payroll 3 - New Business,ACC01336,New Business - Enterprise,2025-04-15T12:57:00Z,2025-07-17,Closed Won,139019,11585,2025-07-22,2026-07-22
+OPP00152,Amber Foods - New Business,ACC00499,New Business - Commercial,2025-04-16T14:19:00Z,2025-05-31,Closed Lost,12311,,2025-06-05,2026-06-05
+OPP00153,Juniper Optics - New Business,ACC00434,New Business - Commercial,2025-04-08T01:13:00Z,2025-06-14,Closed Lost,12233,1019,2025-06-19,2026-06-19
+OPP00154,Dune Hospitality 2 - New Business,ACC00955,New Business - Commercial,2025-01-23T21:49:00Z,2025-03-12,Closed Won,27858,2322,2025-03-17,2026-03-17
+OPP00155,Pebble Software - New Business,ACC00435,New Business - Commercial,2025-04-18T22:57:00Z,2025-06-01,Closed Lost,37161,3097,2025-06-06,2026-06-06
+OPP00156,Yarrow Analytics 2 - New Business,ACC00702,New Business - Commercial,2025-04-25T23:03:00Z,2025-07-15,Closed Lost,19249,1604,2025-07-20,2026-07-20
+OPP00157,Juniper Outfitters 2 - New Business,ACC00958,New Business - Commercial,2025-02-21T17:27:00Z,,Discovery,26634,,2025-02-26,2026-02-26
+OPP00158,Garnet Studios 3 - New Business,ACC01368,New Business - Commercial,2025-02-10T13:44:00Z,2025-04-09,Closed Lost,62680,5223,2025-04-14,2026-04-14
+OPP00159,Maple Software - New Business,ACC00595,New Business - Commercial,2025-02-26T10:08:00Z,2025-03-31,Closed Won,28577,2381,2025-04-05,2026-04-05
+OPP00160,Yarrow Clinics 2 - New Business,ACC00837,New Business - Commercial,2025-03-19T03:19:00Z,2025-05-14,Closed Won,20661,,2025-05-19,2026-05-19
+OPP00161,Dune Fabrication - New Business,ACC00439,New Business - Commercial,2025-03-21T14:36:00Z,2025-06-08,Closed Lost,19344,,2025-06-13,2026-06-13
+OPP00162,Quartz Optics - New Business,ACC00597,New Business - Enterprise,2025-02-14T04:14:00Z,2025-04-11,Closed Won,103150,,2025-04-16,2026-04-16
+OPP00163,Birch Learning - New Business,ACC00440,New Business - Commercial,2025-05-04T04:32:00Z,,Evaluation,22883,,2025-05-09,2026-05-09
+OPP00164,Yarrow Marine 3 - New Business,ACC01341,New Business - Commercial,2025-03-02T15:22:00Z,2025-05-21,Closed Won,42216,3518,2025-05-26,2026-05-26
+OPP00165,Sable Freight - New Business,ACC00441,New Business - Enterprise,2025-05-05T14:39:00Z,2025-07-21,Closed Won,57781,4815,2025-07-26,2026-07-26
+OPP00166,Harbor Hospitality - New Business,ACC00442,New Business - Commercial,2025-04-29T09:21:00Z,2025-07-06,Closed Lost,22816,,2025-07-11,2026-07-11
+OPP00167,Zephyr Lending 2 - New Business,ACC00960,New Business - Commercial,2025-02-08T05:37:00Z,2025-04-24,Closed Lost,23878,,2025-04-29,2026-04-29
+OPP00168,Kestrel Marine - New Business,ACC00425,New Business - Commercial,2025-02-04T15:15:00Z,2025-03-29,Closed Lost,38763,3230,2025-04-03,2026-04-03
+OPP00169,Garnet Marine 2 - New Business,ACC01126,New Business - Commercial,2025-02-06T05:28:00Z,2025-04-22,Closed Lost,19902,,2025-04-27,2026-04-27
+OPP00170,Sable Instruments - New Business,ACC00444,New Business - Commercial,2025-02-26T19:35:00Z,2025-03-25,Closed Won,15640,,2025-03-30,2026-03-30
+OPP00171,Harbor Energy - New Business,ACC00446,New Business - Commercial,2025-02-28T10:33:00Z,,Proposal,21118,,2025-03-05,2026-03-05
+OPP00172,Larch Learning - New Business,ACC00522,New Business - Commercial,2025-05-16T13:24:00Z,,Evaluation,20570,,2025-05-21,2026-05-21
+OPP00173,Indigo Outfitters 2 - New Business,ACC00961,New Business - Commercial,2025-02-28T22:24:00Z,2025-05-06,Closed Lost,14458,1205,2025-05-11,2026-05-11
+OPP00174,Tidal Optics - New Business,ACC00448,New Business - Commercial,2025-04-07T07:37:00Z,,Proposal,16390,,2025-04-12,2026-04-12
+OPP00175,Nimbus Instruments 3 - New Business,ACC01419,New Business - Commercial,2025-02-23T22:11:00Z,,Discovery,26217,2185,2025-02-28,2026-02-28
+OPP00176,Fjord Clinics - New Business,ACC00452,New Business - Commercial,2025-02-26T17:46:00Z,2025-04-17,Closed Lost,37537,,2025-04-22,2026-04-22
+OPP00177,Yarrow Bakery 2 - New Business,ACC01119,New Business - Commercial,2025-05-22T01:18:00Z,2025-08-25,Closed Won,25810,2151,2025-08-30,2026-08-30
+OPP00178,Yarrow Robotics 2 - New Business,ACC00833,New Business - Enterprise,2025-04-13T15:22:00Z,,Evaluation,39452,3288,2025-04-18,2026-04-18
+OPP00179,Zephyr Clinics 2 - New Business,ACC00871,New Business - Enterprise,2025-02-20T03:49:00Z,,Discovery,58417,4868,2025-02-25,2026-02-25
+OPP00180,Ochre Security 2 - New Business,ACC00742,New Business - Commercial,2025-05-11T06:20:00Z,2025-06-22,Closed Lost,30708,,2025-06-27,2026-06-27
+OPP00181,Larch Clinics - New Business,ACC00617,New Business - Enterprise,2025-05-27T15:40:00Z,2025-07-24,Closed Lost,114072,9506,2025-07-29,2026-07-29
+OPP00182,Willow Optics 2 - New Business,ACC00872,New Business - Enterprise,2025-03-03T23:49:00Z,2025-05-07,Closed Lost,48696,4058,2025-05-12,2026-05-12
+OPP00183,Garnet Logistics 3 - New Business,ACC01318,New Business - Enterprise,2025-03-27T16:05:00Z,2025-04-26,Closed Won,59555,4963,2025-05-01,2026-05-01
+OPP00184,Birch Learning 2 - New Business,ACC01088,New Business - Commercial,2025-05-29T15:30:00Z,2025-06-29,Closed Won,13728,,2025-07-04,2026-07-04
+OPP00185,Sable Textiles - New Business,ACC00098,New Business - Commercial,2025-04-18T06:22:00Z,2025-06-21,Closed Lost,18025,,2025-06-26,2026-06-26
+OPP00186,Pebble Energy - New Business,ACC00524,New Business - Commercial,2025-05-23T12:30:00Z,2025-07-29,Closed Won,67258,5605,2025-08-03,2026-08-03
+OPP00187,Indigo Logistics 3 - New Business,ACC01461,New Business - Commercial,2025-04-18T01:37:00Z,,Evaluation,26281,2190,2025-04-23,2026-04-23
+OPP00188,Juniper Software 2 - New Business,ACC00743,New Business - Enterprise,2025-05-24T12:58:00Z,2025-08-12,Closed Lost,71608,5967,2025-08-17,2026-08-17
+OPP00189,Willow Security - New Business,ACC00525,New Business - Commercial,2025-06-09T14:24:00Z,2025-08-26,Closed Won,23735,1978,2025-08-31,2026-08-31
+OPP00190,Harbor Software 2 - New Business,ACC01259,New Business - Commercial,2025-04-09T18:42:00Z,2025-05-10,Closed Lost,16756,,2025-05-15,2026-05-15
+OPP00191,Fjord Learning - New Business,ACC00513,New Business - Commercial,2025-03-13T20:34:00Z,2025-04-25,Closed Lost,63300,5275,2025-04-30,2026-04-30
+OPP00192,Kestrel Security 2 - New Business,ACC00838,New Business - Enterprise,2025-03-15T22:57:00Z,2025-04-10,Closed Lost,40369,3364,2025-04-15,2026-04-15
+OPP00193,Dune Security 3 - New Business,ACC01475,New Business - Commercial,2025-04-01T04:37:00Z,,Proposal,25182,2098,2025-04-06,2026-04-06
+OPP00194,Nimbus Studios 2 - New Business,ACC01135,New Business - Commercial,2025-06-12T00:28:00Z,2025-09-19,Closed Won,16040,,2025-09-24,2026-09-24
+OPP00195,Birch Energy - New Business,ACC00459,New Business - Commercial,2025-03-18T15:47:00Z,2025-06-20,Closed Lost,33646,2804,2025-06-25,2026-06-25
+OPP00196,Zephyr Marine - New Business,ACC00604,New Business - Enterprise,2025-06-26T01:06:00Z,2025-08-23,Closed Lost,105547,,2025-08-28,2026-08-28
+OPP00197,Dune Studios 2 - New Business,ACC01136,New Business - Commercial,2025-04-10T00:58:00Z,2025-05-15,Closed Won,28829,2402,2025-05-20,2026-05-20
+OPP00198,Tidal Energy 3 - New Business,ACC01347,New Business - Commercial,2025-04-24T22:25:00Z,2025-07-26,Closed Lost,24966,2080,2025-07-31,2026-07-31
+OPP00199,Harbor Robotics - New Business,ACC00461,New Business - Commercial,2025-05-16T07:43:00Z,,Proposal,22132,,2025-05-21,2026-05-21
+OPP00200,Contest Payroll 2 - New Business,ACC00841,New Business - Enterprise,2025-04-12T14:52:00Z,2025-06-26,Closed Lost,55664,,2025-07-01,2026-07-01
+OPP00201,Nimbus Roofing 2 - New Business,ACC01139,New Business - Commercial,2025-04-08T08:41:00Z,2025-07-06,Closed Lost,34871,,2025-07-11,2026-07-11
+OPP00202,Elm Hospitality - New Business,ACC00528,New Business - Commercial,2025-06-26T19:43:00Z,,Proposal,40798,3400,2025-07-01,2026-07-01
+OPP00203,Tidal Studios 2 - New Business,ACC00977,New Business - Commercial,2025-04-22T16:07:00Z,,Proposal,17321,1443,2025-04-27,2026-04-27
+OPP00204,Vesper Kitchens - New Business,ACC00467,New Business - Commercial,2025-04-07T19:48:00Z,2025-07-15,Closed Lost,32396,,2025-07-20,2026-07-20
+OPP00205,Larch Freight - New Business,ACC00469,New Business - Commercial,2025-04-18T13:56:00Z,2025-07-08,Closed Lost,25131,,2025-07-13,2026-07-13
+OPP00206,Yarrow Studios 2 - New Business,ACC01005,New Business - Enterprise,2025-05-12T03:26:00Z,2025-08-17,Closed Won,35887,2991,2025-08-22,2026-08-22
+OPP00207,Kestrel Payroll 2 - New Business,ACC00978,New Business - Commercial,2025-06-29T20:21:00Z,,Proposal,34475,2873,2025-07-04,2026-07-04
+OPP00208,Nimbus Freight - New Business,ACC00606,New Business - Commercial,2025-06-30T21:52:00Z,,Proposal,47046,3921,2025-07-05,2026-07-05
+OPP00209,Birch Optics 2 - New Business,ACC00754,New Business - Enterprise,2025-04-13T01:53:00Z,2025-05-10,Closed Won,107672,8973,2025-05-15,2026-05-15
+OPP00210,Dune Freight 3 - New Business,ACC01349,New Business - Commercial,2025-04-11T08:05:00Z,2025-04-30,Closed Lost,41435,3453,2025-05-05,2026-05-05
+OPP00211,Ochre Dental 2 - New Business,ACC00874,New Business - Commercial,2025-04-21T20:31:00Z,2025-05-26,Closed Lost,32977,,2025-05-31,2026-05-31
+OPP00212,Indigo Hospitality - New Business,ACC00608,New Business - Enterprise,2025-05-22T13:38:00Z,2025-08-14,Closed Won,28935,,2025-08-19,2026-08-19
+OPP00213,Kestrel Logistics 3 - New Business,ACC01352,New Business - Enterprise,2025-05-01T10:48:00Z,2025-07-27,Closed Won,56673,,2025-08-01,2026-08-01
+OPP00214,Fjord Foods 2 - New Business,ACC00875,New Business - Enterprise,2025-04-23T18:26:00Z,2025-06-23,Closed Lost,99565,,2025-06-28,2026-06-28
+OPP00215,Juniper Clinics - New Business,ACC00473,New Business - Commercial,2025-04-27T02:29:00Z,2025-06-17,Closed Won,29696,,2025-06-22,2026-06-22
+OPP00216,Latest Textiles 2 - New Business,ACC00756,New Business - Commercial,2025-04-27T11:15:00Z,2025-07-29,Closed Lost,53882,4490,2025-08-03,2026-08-03
+OPP00217,Ochre Energy - New Business,ACC00535,New Business - Commercial,2025-06-19T22:19:00Z,,Proposal,35406,,2025-06-24,2026-06-24
+OPP00218,Dune Dental 2 - New Business,ACC00876,New Business - Enterprise,2025-05-30T17:16:00Z,2025-08-24,Closed Won,118034,,2025-08-29,2026-08-29
+OPP00219,Birch Software 2 - New Business,ACC00878,New Business - Enterprise,2025-05-07T02:16:00Z,2025-06-23,Closed Won,84283,,2025-06-28,2026-06-28
+OPP00220,Harbor Studios 2 - New Business,ACC00879,New Business - Enterprise,2025-05-27T14:47:00Z,2025-09-05,Closed Lost,71229,5936,2025-09-10,2026-09-10
+OPP00221,Birch Marine - New Business,ACC00537,New Business - Commercial,2025-05-19T06:20:00Z,,Proposal,16449,1371,2025-05-24,2026-05-24
+OPP00222,Pebble Clinics 2 - New Business,ACC00987,New Business - Commercial,2025-05-19T03:28:00Z,2025-08-08,Closed Won,18355,1530,2025-08-13,2026-08-13
+OPP00223,Garnet Marine - New Business,ACC00478,New Business - Commercial,2025-05-20T05:09:00Z,,Discovery,20821,,2025-05-25,2026-05-25
+OPP00224,Ochre Lending - New Business,ACC00481,New Business - Commercial,2025-05-24T18:06:00Z,2025-06-17,Closed Won,21764,,2025-06-22,2026-06-22
+OPP00225,Tidal Kitchens - New Business,ACC00614,New Business - Commercial,2025-06-08T03:58:00Z,,Proposal,24381,2032,2025-06-13,2026-06-13
+OPP00226,Garnet Textiles 2 - New Business,ACC00881,New Business - Enterprise,2025-06-02T09:46:00Z,2025-08-22,Closed Lost,158241,,2025-08-27,2026-08-27
+OPP00227,Latest Payroll 2 - New Business,ACC01152,New Business - Commercial,2025-06-25T03:49:00Z,2025-10-05,Closed Lost,10927,,2025-10-10,2026-10-10
+OPP00228,Ochre Studios 2 - New Business,ACC00775,New Business - Commercial,2025-06-11T16:39:00Z,,Evaluation,40565,,2025-06-16,2026-06-16
+OPP00229,Sable Roofing - New Business,ACC00245,New Business - Commercial,2025-06-27T03:21:00Z,,Evaluation,40816,3401,2025-07-02,2026-07-02
+OPP00230,Nimbus Roofing - New Business,ACC00491,New Business - Commercial,2025-06-28T19:16:00Z,2025-09-28,Closed Lost,44219,3685,2025-10-03,2026-10-03
+OPP00231,Contest Payroll 3 - New Business,ACC01489,New Business - Enterprise,2024-11-29T04:16:00Z,,Proposal,91315,,2024-12-04,2025-12-04
+OPP00232,Contest Fabrication 3 - New Business,ACC01490,New Business - Enterprise,2024-10-12T14:02:00Z,2024-12-15,Closed Won,69035,5753,2024-12-20,2025-12-20
+OPP00233,Zephyr Energy 3 - New Business,ACC01494,New Business - Commercial,2025-04-29T21:39:00Z,2025-07-13,Closed Lost,27955,2330,2025-07-18,2026-07-18
+OPP00234,Pebble Textiles 2 - New Business,ACC00825,New Business - Enterprise,2024-09-11T11:26:00Z,2024-10-28,Closed Won,77202,,2024-11-02,2025-11-02
+OPP00235,Vesper Analytics 3 - New Business,ACC01496,New Business - Enterprise,2025-03-31T10:33:00Z,2025-04-20,Closed Lost,50322,,2025-04-25,2026-04-25
+OPP00236,Yarrow Dental 3 - New Business,ACC01498,New Business - Enterprise,2024-11-12T07:34:00Z,,Evaluation,51106,,2024-11-17,2025-11-17
+OPP00237,Contest Lending 3 - New Business,ACC01500,New Business - Commercial,2024-05-22T19:35:00Z,,Proposal,31169,2597,2024-05-27,2025-05-27
+OPP00238,Contest Foods 3 - New Business,ACC01501,New Business - Enterprise,2024-12-18T08:37:00Z,2025-03-26,Closed Lost,132317,11026,2025-03-31,2026-03-31
+OPP00239,Fjord Robotics 3 - New Business,ACC01502,New Business - Enterprise,2024-12-15T18:31:00Z,,Evaluation,65780,5482,2024-12-20,2025-12-20
+OPP00240,Indigo Clinics 2 - New Business,ACC00668,New Business - Enterprise,2025-04-27T07:03:00Z,2025-07-28,Closed Lost,25095,2091,2025-08-02,2026-08-02
+OPP00241,Tidal Textiles 2 - New Business,ACC00655,New Business - Enterprise,2024-11-03T08:41:00Z,,Discovery,69577,,2024-11-08,2025-11-08
+OPP00242,Maple Studios 3 - New Business,ACC01503,New Business - Enterprise,2025-02-18T14:33:00Z,,Proposal,68535,,2025-02-23,2026-02-23
+OPP00243,Indigo Marine 3 - New Business,ACC01504,New Business - Enterprise,2024-11-08T13:26:00Z,2025-02-05,Closed Won,32523,2710,2025-02-10,2026-02-10
+OPP00244,Pebble Security - New Business,ACC00364,New Business - Commercial,2024-11-05T05:38:00Z,2025-01-04,Closed Lost,19470,1623,2025-01-09,2026-01-09
+OPP00245,Kestrel Energy 3 - New Business,ACC01508,New Business - Commercial,2025-04-26T15:46:00Z,,Proposal,25591,2133,2025-05-01,2026-05-01
+OPP00246,Russet Logistics 3 - New Business,ACC01511,New Business - Enterprise,2025-05-10T09:29:00Z,,Evaluation,120522,,2025-05-15,2026-05-15
+OPP00247,Amber Logistics 3 - New Business,ACC01512,New Business - Commercial,2024-06-11T13:12:00Z,2024-07-16,Closed Won,17198,1433,2024-07-21,2025-07-21
+OPP00248,Kestrel Foods 3 - New Business,ACC01513,New Business - Enterprise,2024-04-20T02:40:00Z,2024-07-22,Closed Lost,70355,5863,2024-07-27,2025-07-27
+OPP00249,Russet Software 3 - New Business,ACC01436,New Business - Enterprise,2024-09-14T07:27:00Z,2024-10-07,Closed Lost,71703,,2024-10-12,2025-10-12
+OPP00250,Fjord Freight 3 - New Business,ACC01515,New Business - Commercial,2025-05-28T10:14:00Z,2025-06-26,Closed Lost,24156,2013,2025-07-01,2026-07-01
+OPP00251,Pebble Optics 3 - New Business,ACC01518,New Business - Commercial,2025-02-13T17:11:00Z,2025-03-04,Closed Lost,14724,1227,2025-03-09,2026-03-09
+OPP00252,Zephyr Clinics 3 - New Business,ACC01519,New Business - Enterprise,2024-07-13T23:22:00Z,2024-08-25,Closed Won,53024,,2024-08-30,2025-08-30
+OPP00253,Fjord Lending 3 - New Business,ACC01521,New Business - Enterprise,2024-07-12T14:28:00Z,,Discovery,47436,3953,2024-07-17,2025-07-17
+OPP00254,Contest Logistics 3 - New Business,ACC01457,New Business - Enterprise,2025-06-21T22:44:00Z,2025-09-03,Closed Lost,53448,4454,2025-09-08,2026-09-08
+OPP00255,Fjord Foods 3 - New Business,ACC01523,New Business - Enterprise,2024-07-28T03:38:00Z,2024-09-03,Closed Lost,77921,6493,2024-09-08,2025-09-08
+OPP00256,Umber Roofing 3 - New Business,ACC01505,New Business - Commercial,2025-02-25T15:02:00Z,2025-05-10,Closed Won,35329,,2025-05-15,2026-05-15
+OPP00257,Latest Fabrication 3 - New Business,ACC01525,New Business - Enterprise,2024-09-16T03:15:00Z,2024-11-25,Closed Won,70325,,2024-11-30,2025-11-30
+OPP00258,Harbor Studios 3 - New Business,ACC01527,New Business - Commercial,2024-11-28T03:22:00Z,2025-01-23,Closed Lost,55641,,2025-01-28,2026-01-28
+OPP00259,Zephyr Bakery 3 - New Business,ACC01530,New Business - Commercial,2025-01-25T09:20:00Z,2025-04-07,Closed Lost,20897,1741,2025-04-12,2026-04-12
+OPP00260,Vesper Lending 2 - New Business,ACC00763,New Business - Enterprise,2025-04-23T03:05:00Z,2025-05-18,Closed Lost,28991,2416,2025-05-23,2026-05-23
+OPP00261,Quartz Energy 3 - New Business,ACC01532,New Business - Enterprise,2025-03-18T08:47:00Z,2025-04-14,Closed Won,92269,,2025-04-19,2026-04-19
+OPP00262,Russet Lending 3 - New Business,ACC01533,New Business - Enterprise,2025-02-05T19:11:00Z,2025-04-21,Closed Won,49935,,2025-04-26,2026-04-26
+OPP00263,Dune Robotics 3 - New Business,ACC01534,New Business - Enterprise,2024-11-27T04:32:00Z,2025-03-07,Closed Lost,98553,,2025-03-12,2026-03-12
+OPP00264,Zephyr Freight 3 - New Business,ACC01535,New Business - Enterprise,2025-06-18T01:18:00Z,2025-07-27,Closed Lost,66287,,2025-08-01,2026-08-01
+OPP00265,Ochre Instruments 3 - New Business,ACC01536,New Business - Enterprise,2024-12-03T16:54:00Z,2025-03-05,Closed Lost,133181,,2025-03-10,2026-03-10
+OPP00266,Russet Studios 3 - New Business,ACC01537,New Business - Enterprise,2025-03-27T03:21:00Z,2025-05-04,Closed Lost,50595,4216,2025-05-09,2026-05-09
+OPP00267,Elm Studios 3 - New Business,ACC01538,New Business - Enterprise,2024-08-16T21:04:00Z,2024-09-06,Closed Lost,61907,5159,2024-09-11,2025-09-11
+OPP00268,Indigo Learning 3 - New Business,ACC01539,New Business - Enterprise,2025-02-19T01:54:00Z,2025-03-19,Closed Lost,50744,4229,2025-03-24,2026-03-24
+OPP00269,Yarrow Freight 3 - New Business,ACC01540,New Business - Commercial,2025-01-16T09:49:00Z,2025-04-11,Closed Lost,21843,1820,2025-04-16,2026-04-16
+OPP00270,Sable Roofing 3 - New Business,ACC01541,New Business - Commercial,2025-01-15T16:28:00Z,2025-04-15,Closed Lost,64092,5341,2025-04-20,2026-04-20
+OPP00271,Umber Fabrication 3 - New Business,ACC01542,New Business - Enterprise,2024-05-13T22:31:00Z,2024-06-23,Closed Won,62718,,2024-06-28,2025-06-28
+OPP00272,Birch Foods 3 - New Business,ACC01543,New Business - Commercial,2024-05-29T05:28:00Z,2024-07-25,Closed Lost,18253,1521,2024-07-30,2025-07-30
+OPP00273,Juniper Lending 3 - New Business,ACC01544,New Business - Enterprise,2025-04-25T06:36:00Z,2025-07-24,Closed Won,104099,8675,2025-07-29,2026-07-29
+OPP00274,Tidal Outfitters 3 - New Business,ACC01545,New Business - Enterprise,2025-01-19T05:33:00Z,,Proposal,75200,,2025-01-24,2026-01-24
+OPP00275,Vesper Logistics 3 - New Business,ACC01546,New Business - Commercial,2024-09-18T14:16:00Z,2024-11-26,Closed Won,44452,3704,2024-12-01,2025-12-01
+OPP00276,Sable Bakery 3 - New Business,ACC01547,New Business - Commercial,2024-08-23T11:28:00Z,2024-10-11,Closed Lost,20594,1716,2024-10-16,2025-10-16
+OPP00277,Umber Textiles 3 - New Business,ACC01548,New Business - Commercial,2024-07-15T12:17:00Z,2024-10-06,Closed Lost,31025,2585,2024-10-11,2025-10-11
+OPP00278,Ochre Roofing 3 - New Business,ACC01549,New Business - Enterprise,2025-04-16T06:20:00Z,2025-05-29,Closed Lost,88023,7335,2025-06-03,2026-06-03
+OPP00279,Elm Outfitters 3 - New Business,ACC01550,New Business - Commercial,2025-02-09T18:02:00Z,,Proposal,18777,1565,2025-02-14,2026-02-14
+OPP00280,Quartz Lending 3 - New Business,ACC01551,New Business - Enterprise,2025-02-23T14:21:00Z,,Discovery,51715,4310,2025-02-28,2026-02-28
+OPP00281,Maple Analytics 3 - New Business,ACC01552,New Business - Commercial,2024-08-11T01:46:00Z,2024-11-09,Closed Won,25325,,2024-11-14,2025-11-14
+OPP00282,Nimbus Robotics 3 - New Business,ACC01553,New Business - Commercial,2024-12-07T08:14:00Z,,Evaluation,28318,,2024-12-12,2025-12-12
+OPP00283,Indigo Textiles 3 - New Business,ACC01554,New Business - Commercial,2025-02-14T12:27:00Z,2025-05-10,Closed Won,22976,1915,2025-05-15,2026-05-15
+OPP00284,Pebble Learning 3 - New Business,ACC01555,New Business - Enterprise,2024-12-11T05:35:00Z,,Evaluation,68253,,2024-12-16,2025-12-16
+OPP00285,Harbor Payroll 3 - New Business,ACC01556,New Business - Enterprise,2025-01-16T11:21:00Z,2025-03-11,Closed Lost,74032,6169,2025-03-16,2026-03-16
+OPP00286,Ochre Foods 3 - New Business,ACC01557,New Business - Enterprise,2025-02-05T10:29:00Z,,Proposal,42050,3504,2025-02-10,2026-02-10
+OPP00287,Ochre Outfitters 3 - New Business,ACC01558,New Business - Enterprise,2024-12-28T02:06:00Z,2025-04-05,Closed Won,116114,9676,2025-04-10,2026-04-10
+OPP00288,Contest Dental 3 - New Business,ACC01559,New Business - Enterprise,2025-03-27T16:10:00Z,2025-06-09,Closed Lost,78685,,2025-06-14,2026-06-14
+OPP00289,Indigo Analytics 3 - New Business,ACC01560,New Business - Commercial,2024-09-19T12:40:00Z,,Discovery,14261,,2024-09-24,2025-09-24
+OPP00290,Maple Foods 3 - New Business,ACC01561,New Business - Enterprise,2025-01-11T16:01:00Z,,Proposal,67132,5594,2025-01-16,2026-01-16
+OPP00291,Juniper Robotics 3 - New Business,ACC01562,New Business - Enterprise,2025-06-28T06:15:00Z,,Discovery,49603,4134,2025-07-03,2026-07-03
+OPP00292,Vesper Security 3 - New Business,ACC01563,New Business - Enterprise,2024-11-25T16:33:00Z,,Discovery,92741,7728,2024-11-30,2025-11-30
+OPP00293,Kestrel Lending 3 - New Business,ACC01564,New Business - Commercial,2024-12-26T10:01:00Z,,Evaluation,36878,3073,2024-12-31,2025-12-31
+OPP00294,Indigo Studios 3 - New Business,ACC01565,New Business - Commercial,2025-04-18T00:52:00Z,,Evaluation,35423,,2025-04-23,2026-04-23
+OPP00295,Yarrow Fabrication 3 - New Business,ACC01566,New Business - Enterprise,2024-04-06T20:34:00Z,2024-06-22,Closed Won,79227,,2024-06-27,2025-06-27
+OPP00296,Cobalt Kitchens 3 - New Business,ACC01567,New Business - Enterprise,2024-08-19T09:38:00Z,2024-10-18,Closed Won,42551,,2024-10-23,2025-10-23
+OPP00297,Pebble Fabrication 3 - New Business,ACC01568,New Business - Commercial,2025-04-19T21:14:00Z,2025-06-11,Closed Lost,22756,1896,2025-06-16,2026-06-16
+OPP00298,Amber Kitchens 3 - New Business,ACC01569,New Business - Enterprise,2025-05-01T09:15:00Z,2025-06-13,Closed Lost,53543,4462,2025-06-18,2026-06-18
+OPP00299,Test - please ignore 1,ACC00782,New Business - Enterprise,2024-07-10T07:34:00Z,,Discovery,75858,6322,2024-07-15,2025-07-15
+OPP00300,Test - please ignore 2,ACC01316,New Business - Commercial,2024-07-11T15:08:00Z,2024-10-19,Closed Won,36596,3050,2024-10-24,2025-10-24
+OPP00301,Test - please ignore 3,ACC00504,New Business - Commercial,2024-09-16T16:14:00Z,2024-11-28,Closed Lost,50519,4210,2024-12-03,2025-12-03
+OPP00302,Test - please ignore 4,ACC00902,New Business - Commercial,2025-03-29T14:39:00Z,2025-05-15,Closed Lost,21722,,2025-05-20,2026-05-20
+OPP00303,Larch Freight 2 - New Business,ACC01117,New Business - Commercial,2025-01-23T13:06:00Z,,Evaluation,44168,,2025-01-28,2026-01-28
+OPP00304,Pebble Software 2 - New Business,ACC01083,New Business - Commercial,2024-10-16T16:10:00Z,2025-01-06,Closed Lost,45839,3820,2025-01-11,2026-01-11
+OPP00305,Vesper Optics 2 - New Business,ACC01229,New Business - Commercial,2025-01-04T22:47:00Z,2025-02-08,Closed Lost,28773,2398,2025-02-13,2026-02-13
+OPP00306,Birch Textiles 2 - New Business,ACC00925,New Business - Commercial,2024-10-12T06:02:00Z,2024-12-07,Closed Lost,47527,,2024-12-12,2025-12-12
+OPP00307,Quartz Fabrication - New Business,ACC00507,New Business - Commercial,2024-09-26T17:25:00Z,,Evaluation,20619,1718,2024-10-01,2025-10-01
